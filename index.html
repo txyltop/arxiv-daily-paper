@@ -21,7 +21,8 @@ b.onclick=async function(){
  b.disabled=true;say('正在触发…');
  try{
   var r=await fetch('https://api.github.com/repos/'+R+'/actions/workflows/'+W+'/dispatches',{method:'POST',headers:H(t),body:JSON.stringify({ref:'main'})});
-  if(r.status==401||r.status==403||r.status==404){localStorage.removeItem(K);say('token 无效或权限不足(HTTP '+r.status+'),已清除,请重新点击');b.disabled=false;return}
+  if(r.status==401||r.status==403){localStorage.removeItem(K);say('token 无效或权限不足(HTTP '+r.status+'),已清除,请重新点击');b.disabled=false;return}
+  if(r.status==404){say('HTTP 404:仓库里没有 update-today.yml,或这个 token 没有该仓库的 Actions 权限(token 已保留)');b.disabled=false;return}
   if(r.status!=204){say('触发失败 HTTP '+r.status);b.disabled=false;return}
   say('已触发,等待运行…');
   var t0=Date.now();
