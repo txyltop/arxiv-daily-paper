@@ -15,9 +15,10 @@ button.b.g{background:#6c757d}button.b:disabled{opacity:.5;cursor:default}.st{fo
 </style></head><body><div class='w'>
 <p><a href='index.html'>← 全部日期</a></p><h1>在线分析</h1>
 <div class='card'><b>更新今天的论文</b><br>
-<button id='upd' class='btn' style='border:0;cursor:pointer;font-size:1em'>点一下，开始获取今天的论文</button>
+日期 <input type='date' id='upd1'> 到 <input type='date' id='upd2'> <small>(都留空=今天;只填第一个=那一天;两个都填=区间,最多 10 天)</small><br>
+<button id='upd' class='btn' style='border:0;cursor:pointer;font-size:1em'>获取论文</button>
 <span id='updmsg' style='margin-left:8px'></span><br>
-<small>云端抓取今天的论文，之后到<a href='live.html'>在线分析页</a>用你自己的大模型接口生成中文分析。首次点击会让你粘贴一个只有 Actions 写权限的 token，只存在你这个浏览器里。<a href='#' id='updclr'>清除已存的 token</a></small></div>
+<small>第 D 天 = 北京时间前一天 9:00 到 D 日 9:00 提交的论文，相邻两天不重叠；云端抓取，之后到<a href='live.html'>在线分析页</a>用你自己的大模型接口生成中文分析。首次点击会让你粘贴一个只有 Actions 写权限的 token，只存在你这个浏览器里。<a href='#' id='updclr'>清除已存的 token</a></small></div>
 <script>
 (function(){var R='txyltop/arxiv-daily-paper',W='update-today.yml',K='arxiv_dispatch_token';
 var b=document.getElementById('upd'),m=document.getElementById('updmsg');
@@ -27,10 +28,12 @@ document.getElementById('updclr').onclick=function(e){e.preventDefault();localSt
 b.onclick=async function(){
  var t=localStorage.getItem(K);
  if(!t){t=prompt('粘贴只有「Actions: 读写」权限、仅限仓库 '+R+' 的 GitHub token(只保存在本浏览器)');if(!t)return;t=t.trim();localStorage.setItem(K,t)}
+ var d1=document.getElementById('upd1').value,d2=document.getElementById('upd2').value,dv=d1?(d2?d1+'..'+d2:d1):'';
  b.disabled=true;say('正在触发…');
  try{
-  var r=await fetch('https://api.github.com/repos/'+R+'/actions/workflows/'+W+'/dispatches',{method:'POST',headers:H(t),body:JSON.stringify({ref:'main'})});
+  var r=await fetch('https://api.github.com/repos/'+R+'/actions/workflows/'+W+'/dispatches',{method:'POST',headers:H(t),body:JSON.stringify({ref:'main',inputs:{date:dv}})});
   if(r.status==401||r.status==403){localStorage.removeItem(K);say('token 无效或权限不足(HTTP '+r.status+'),已清除,请重新点击');b.disabled=false;return}
+  if(r.status==422){say('HTTP 422:仓库里的 update-today.yml 还是旧版,没有 date 输入。请按我给的新内容替换它');b.disabled=false;return}
   if(r.status==404){say('HTTP 404:仓库里没有 update-today.yml,或这个 token 没有该仓库的 Actions 权限(token 已保留)');b.disabled=false;return}
   if(r.status!=204){say('触发失败 HTTP '+r.status);b.disabled=false;return}
   say('已触发,等待运行…');
@@ -39,7 +42,7 @@ b.onclick=async function(){
    try{var rr=await fetch('https://api.github.com/repos/'+R+'/actions/workflows/'+W+'/runs?per_page=1',{headers:H(t)});var j=await rr.json();var run=j.workflow_runs&&j.workflow_runs[0];
     if(run&&new Date(run.created_at).getTime()>t0-60000){
      if(run.status=='completed'){clearInterval(iv);b.disabled=false;
-      if(run.conclusion=='success'){say('完成。约 1 分钟后 Pages 更新,然后打开 ');m.insertAdjacentHTML('beforeend','<a href="live.html">在线分析页</a>')}
+      if(run.conclusion=='success'){say('完成。约 1 分钟后 Pages 更新,然后打开 ');m.insertAdjacentHTML('beforeend','<a href="live.html'+(d1?'?date='+d1:'')+'">在线分析页</a>')}
       else say('运行失败:'+run.conclusion+'(到 GitHub Actions 页看日志)')}
      else say('运行中…('+Math.round((Date.now()-t0)/1000)+' 秒)')}
    }catch(e){}
@@ -169,7 +172,8 @@ $('exp').onclick=function(){var d=$('day').value,o={date:d,papers:papers.map(fun
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='analysis-'+d+'.json';a.click()};
 async function loadDay(){var d=$('day').value;if(!d){papers=[];draw();return}
  $('daymsg').textContent='加载中…';
- try{var r=await fetch('data/'+d+'.json?t='+Date.now());if(!r.ok)throw new Error('HTTP '+r.status);papers=await r.json();$('daymsg').textContent=papers.length+' 篇,已分析 '+papers.filter(function(p){return getAn(p.id)}).length+' 篇'}
+ try{var r=await fetch('data/'+d+'.json?t='+Date.now());if(!r.ok)throw new Error('HTTP '+r.status);papers=await r.json();var st={};try{var r2=await fetch('data/status.json?t='+Date.now());if(r2.ok)st=(await r2.json())[d]||{}}catch(e){}
+  $('daymsg').textContent=papers.length+' 篇,已分析 '+papers.filter(function(p){return getAn(p.id)}).length+' 篇'+(st.warn?'｜注意:抓取时 '+st.warn+' 个检索请求被限流,可能不全,可重新获取':'')+(st.at?'｜抓取于 '+st.at:'')}
  catch(e){papers=[];$('daymsg').textContent='加载失败:'+e.message}draw()}
 async function loadDays(keep){var days={};try{var r=await fetch('data/index.json?t='+Date.now());if(r.ok)days=await r.json()}catch(e){}
  var ks=Object.keys(days).sort().reverse(),want=keep||(new URLSearchParams(location.search).get('date'))||ks[0];
