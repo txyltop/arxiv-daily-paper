@@ -188,6 +188,7 @@ def main():
     ap.add_argument("--min-score", type=float, default=8)
     ap.add_argument("--date", default=dt.date.today().isoformat())
     ap.add_argument("--no-pdf", action="store_true")
+    ap.add_argument("--bj-day", default="", help="按固定窗口抓某一天:北京时间 前一天9:00 到 当天9:00 提交的论文(不去重、不写 seen.json)")
     ap.add_argument("--scope", choices=["research", "all"], default="research",
                     help="research=只含与课题相关的主题(默认); all=再加 cs.CL/AI/LG 通用方向")
     a = ap.parse_args()
@@ -198,12 +199,17 @@ def main():
     seen = json.load(open(SEEN)) if os.path.exists(SEEN) else {}
     cutoff = (dt.date.fromisoformat(a.date) - dt.timedelta(days=a.days)).isoformat()
     catq = "(" + " OR ".join("cat:" + c for c in CATS) + ")"
+    win = ""
+    if a.bj_day:  # 北京 D-1 09:00 = UTC D-1 01:00;北京 D 09:00 = UTC D 01:00
+        d1 = dt.date.fromisoformat(a.bj_day)
+        win = " AND submittedDate:[%s0100 TO %s0100]" % ((d1 - dt.timedelta(days=1)).strftime("%Y%m%d"), d1.strftime("%Y%m%d"))
+        cutoff = "0000-00-00"
 
     pool = {}
     for topic, kws in TOPICS.items():
         phr = ['all:"%s"' % k.strip() for k, w in kws if w >= 3]
         for i in range(0, len(phr), 8):  # 分批，避免 URL 过长
-            s = catq + " AND (" + " OR ".join(phr[i:i + 8]) + ")"
+            s = catq + " AND (" + " OR ".join(phr[i:i + 8]) + ")" + win
             try:
                 for p in query(s):
                     if p["published"] >= cutoff:
@@ -214,7 +220,7 @@ def main():
 
     ranked = []
     for pid, p in pool.items():
-        if pid in seen:
+        if pid in seen and not a.bj_day:
             continue
         sc = score(p)
         topic, (best, hit) = max(sc.items(), key=lambda kv: kv[1][0])
@@ -262,7 +268,8 @@ def main():
         p["conclusion"] = concl
         p["first_page"] = first_page_text(os.path.join(day, status)) if status.endswith(".pdf") else ""
         p["topic"], p["score"], p["hit"], p["pdf"] = topic, total, hit, status
-        seen[p["id"]] = a.date
+        if not a.bj_day:
+            seen[p["id"]] = a.date
         lines += ["## %d. %s" % (n, p["title"]),
                   "- 得分 %.0f｜主题 %s｜命中：%s" % (total, topic, ", ".join(hit)),
                   "- arXiv：https://arxiv.org/abs/%s｜发表 %s｜%s" % (p["id"], p["published"], ", ".join(p["cats"][:4])),
@@ -278,7 +285,8 @@ def main():
                 "### Conclusion", "", p.get("conclusion") or "（未能从 PDF 自动提取，需手动查看原文）", ""]
     open(os.path.join(day, "原文摘要与结论.md"), "w").write("\n".join(raw))
     json.dump([r[4] for r in ranked], open(os.path.join(day, "candidates.json"), "w"), ensure_ascii=False, indent=1)
-    json.dump(seen, open(SEEN, "w"), indent=0)
+    if not a.bj_day:
+        json.dump(seen, open(SEEN, "w"), indent=0)
     print("候选 %d，入选 %d，写入 %s" % (len(pool), len(ranked), day))
 
 
