@@ -1,0 +1,183 @@
+<!doctype html><html lang='zh'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'><title>在线分析</title>
+<style>body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;margin:0;background:#f5f6f8;color:#222;line-height:1.7}
+.w{max-width:760px;margin:0 auto;padding:12px}h1{font-size:1.3em}a{color:#0a58ca}
+.card{background:#fff;border-radius:10px;padding:14px;margin:12px 0;box-shadow:0 1px 3px #0002}
+.card h2{font-size:1.05em;margin:.2em 0}.tag{display:inline-block;background:#e8eefc;border-radius:10px;padding:0 8px;margin:2px;font-size:.8em}
+.pA{background:#d1f0d8}.pB{background:#fff1c2}.pC{background:#e5e5e5}.pri{display:inline-block;border-radius:4px;padding:0 8px;font-weight:700;margin-right:6px}
+.top{border-left:5px solid #e67e22;background:#fff8ef}.f b{display:block;color:#555;font-size:.85em;margin-top:.6em}
+.btn{display:inline-block;background:#0a58ca;color:#fff;border-radius:6px;padding:6px 14px;margin-top:8px;text-decoration:none}
+details{margin-top:8px}summary{cursor:pointer;color:#0a58ca}small{color:#777}
+input,select,textarea{font:inherit;padding:4px 6px;border:1px solid #bbb;border-radius:6px;max-width:100%;box-sizing:border-box}
+.row{margin:6px 0}.row label{display:inline-block;min-width:4.5em}.row input[type=text],.row input[type=password]{width:min(420px,70%)}
+button.b{background:#0a58ca;color:#fff;border:0;border-radius:6px;padding:6px 14px;cursor:pointer;font-size:1em;margin:4px 4px 0 0}
+button.b.g{background:#6c757d}button.b:disabled{opacity:.5;cursor:default}.st{font-size:.85em;color:#777;margin-left:6px}.err{color:#b00020}
+</style></head><body><div class='w'>
+<p><a href='index.html'>← 全部日期</a></p><h1>在线分析</h1>
+<div class='card'><b>更新今天的论文</b><br>
+<button id='upd' class='btn' style='border:0;cursor:pointer;font-size:1em'>点一下，开始获取今天的论文</button>
+<span id='updmsg' style='margin-left:8px'></span><br>
+<small>云端抓取今天的论文，之后到<a href='live.html'>在线分析页</a>用你自己的大模型接口生成中文分析。首次点击会让你粘贴一个只有 Actions 写权限的 token，只存在你这个浏览器里。<a href='#' id='updclr'>清除已存的 token</a></small></div>
+<script>
+(function(){var R='txyltop/arxiv-daily-paper',W='update-today.yml',K='arxiv_dispatch_token';
+var b=document.getElementById('upd'),m=document.getElementById('updmsg');
+function H(t){return {'Authorization':'Bearer '+t,'Accept':'application/vnd.github+json'}}
+function say(x){m.textContent=x}
+document.getElementById('updclr').onclick=function(e){e.preventDefault();localStorage.removeItem(K);say('已清除')};
+b.onclick=async function(){
+ var t=localStorage.getItem(K);
+ if(!t){t=prompt('粘贴只有「Actions: 读写」权限、仅限仓库 '+R+' 的 GitHub token(只保存在本浏览器)');if(!t)return;t=t.trim();localStorage.setItem(K,t)}
+ b.disabled=true;say('正在触发…');
+ try{
+  var r=await fetch('https://api.github.com/repos/'+R+'/actions/workflows/'+W+'/dispatches',{method:'POST',headers:H(t),body:JSON.stringify({ref:'main'})});
+  if(r.status==401||r.status==403){localStorage.removeItem(K);say('token 无效或权限不足(HTTP '+r.status+'),已清除,请重新点击');b.disabled=false;return}
+  if(r.status==404){say('HTTP 404:仓库里没有 update-today.yml,或这个 token 没有该仓库的 Actions 权限(token 已保留)');b.disabled=false;return}
+  if(r.status!=204){say('触发失败 HTTP '+r.status);b.disabled=false;return}
+  say('已触发,等待运行…');
+  var t0=Date.now();
+  var iv=setInterval(async function(){
+   try{var rr=await fetch('https://api.github.com/repos/'+R+'/actions/workflows/'+W+'/runs?per_page=1',{headers:H(t)});var j=await rr.json();var run=j.workflow_runs&&j.workflow_runs[0];
+    if(run&&new Date(run.created_at).getTime()>t0-60000){
+     if(run.status=='completed'){clearInterval(iv);b.disabled=false;
+      if(run.conclusion=='success'){say('完成。约 1 分钟后 Pages 更新,然后打开 ');m.insertAdjacentHTML('beforeend','<a href="live.html">在线分析页</a>')}
+      else say('运行失败:'+run.conclusion+'(到 GitHub Actions 页看日志)')}
+     else say('运行中…('+Math.round((Date.now()-t0)/1000)+' 秒)')}
+   }catch(e){}
+   if(Date.now()-t0>600000){clearInterval(iv);b.disabled=false;say('超过 10 分钟,请到 GitHub Actions 页查看')}
+  },8000);
+ }catch(e){say('网络错误:'+e);b.disabled=false}
+};})();
+</script>
+<div class='card'><b>大模型接口</b>（只存在本浏览器，不会上传到仓库）
+<div class='row'><label>协议</label><select id='fmt'><option value='openai'>OpenAI 兼容 (chat/completions)</option><option value='anthropic'>Anthropic (messages)</option></select></div>
+<div class='row'><label>接口 URL</label><input type='text' id='url' placeholder='https://api.openai.com/v1'></div>
+<div class='row'><label>模型</label><input type='text' id='model' placeholder='模型名'></div>
+<div class='row'><label>Token</label><input type='password' id='tok' placeholder='sk-…' autocomplete='off'></div>
+<button class='b' id='save'>保存</button><button class='b g' id='test'>测试连接</button><button class='b g' id='clr'>清除全部设置</button><span class='st' id='cfgmsg'></span>
+<div><small>浏览器直接调用该接口，所以接口必须允许跨域 (CORS)。token 存在 localStorage；同一个 github.io 域名下的其他页面理论上能读到它，建议用额度受限的专用 key。</small></div></div>
+<div class='card'><b>日期</b> <select id='day'></select>
+<button class='b g' id='reload'>重新加载列表</button><button class='b' id='all'>分析全部未分析的</button><button class='b g' id='stop' disabled>停止</button>
+<button class='b g' id='top'>选出 Top 1</button><button class='b g' id='exp'>导出分析 JSON</button><span class='st' id='daymsg'></span>
+<div id='topbox'></div></div>
+<div id='list'></div>
+</div>
+<script>
+(function(){
+var C=[["https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/","katex.min.css","katex.min.js","contrib/auto-render.min.js"],
+["https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/","katex.min.css","katex.min.js","contrib/auto-render.min.js"]];
+function ld(u,cb,er){var s=document.createElement('script');s.src=u;s.onload=cb;s.onerror=er;document.head.appendChild(s);}
+function go(i){if(i>=C.length)return;var b=C[i][0];
+ var l=document.createElement('link');l.rel='stylesheet';l.href=b+C[i][1];document.head.appendChild(l);
+ ld(b+C[i][2],function(){ld(b+C[i][3],function(){renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});},function(){go(i+1)})},function(){go(i+1)});}
+go(0);})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var CK='arxiv_llm_cfg',AK='arxiv_an:';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function nl(s){return esc(s).replace(/\n/g,'<br>')}
+function cfg(){try{return JSON.parse(localStorage.getItem(CK)||'{}')}catch(e){return {}}}
+function loadCfg(){var c=cfg();$('fmt').value=c.fmt||'openai';$('url').value=c.url||'';$('model').value=c.model||'';$('tok').value=c.tok||''}
+function readCfg(){return {fmt:$('fmt').value,url:$('url').value.trim(),model:$('model').value.trim(),tok:$('tok').value.trim()}}
+$('save').onclick=function(){localStorage.setItem(CK,JSON.stringify(readCfg()));$('cfgmsg').textContent='已保存'};
+$('clr').onclick=function(){localStorage.removeItem(CK);loadCfg();$('cfgmsg').textContent='已清除'};
+
+var SYS='你是帮博士生追踪 arXiv 的研究助理。研究方向:谱分析、scaling law、训练动力学、随机矩阵、复分析、数据与评测。'
++'只依据给定的标题和摘要写分析,不得编造摘要里没有的内容;需要推断的地方在句末标注“(推断)”;不要假装读过全文。'
++'所有数学符号、指数、下标、希腊字母一律写成 LaTeX 行内公式 $...$,不要用 Unicode 拼公式。全部用中文,摘要翻译要忠实,不是改写。';
+var FIELDS=[['tags','方向标签,3–5 个,用顿号分隔'],['affiliations','作者机构;摘要里没有就写“未知(仅凭摘要无法确定)”'],
+['one_liner','一句话总结'],['why','为什么重要'],['highlights','方法亮点'],['limits','局限性(含是否工程堆叠;论文自陈的局限也写上)'],
+['inspiration','对我的研究方向的启发'],['value','内容价值判断'],['priority','只写一个字母 A、B 或 C(A=建议精读,C=基本无关)'],['abstract_zh','摘要的忠实中文翻译']];
+function prompt(p){
+ var s='论文标题:'+p.title+'\n作者:'+(p.authors||[]).join(', ')+'\n发表日期:'+p.published+'\n摘要:'+p.abstract+'\n\n'
+ +'请按下面的字段输出。每个字段以单独一行的 [[字段名]] 开头,后面是内容;不要输出其他东西,不要用代码块。\n';
+ FIELDS.forEach(function(f){s+='[['+f[0]+']] '+f[1]+'\n'});return s}
+function parse(t){var o={},re=/\[\[(\w+)\]\]/g,m,keys=[],pos=[];
+ while((m=re.exec(t))){keys.push(m[1]);pos.push([m.index,re.lastIndex])}
+ for(var i=0;i<keys.length;i++){o[keys[i]]=t.slice(pos[i][1],i+1<keys.length?pos[i+1][0]:t.length).trim()}
+ var miss=FIELDS.filter(function(f){return !o[f[0]]}).map(function(f){return f[0]});
+ if(miss.length)throw new Error('模型输出缺字段:'+miss.join(','));
+ o.priority=(o.priority.match(/[ABC]/)||['C'])[0];return o}
+
+async function chat(sys,user,maxTok){
+ var c=readCfg();if(!c.url||!c.model||!c.tok)throw new Error('请先填好接口 URL、模型和 token');
+ var u=c.url.replace(/\/+$/,''),h={'Content-Type':'application/json'},body;
+ if(c.fmt=='anthropic'){if(!/\/messages$/.test(u))u+=(/\/v1$/.test(u)?'':'/v1')+'/messages';
+  h['x-api-key']=c.tok;h['anthropic-version']='2023-06-01';h['anthropic-dangerous-direct-browser-access']='true';
+  body={model:c.model,max_tokens:maxTok||4000,system:sys,messages:[{role:'user',content:user}]}}
+ else{if(!/\/chat\/completions$/.test(u))u+='/chat/completions';h['Authorization']='Bearer '+c.tok;
+  body={model:c.model,temperature:0.2,max_tokens:maxTok||4000,messages:[{role:'system',content:sys},{role:'user',content:user}]}}
+ var r;try{r=await fetch(u,{method:'POST',headers:h,body:JSON.stringify(body)})}
+ catch(e){throw new Error('请求没发出去(多半是接口不允许跨域 CORS,或 URL 写错):'+e.message)}
+ var txt=await r.text();if(!r.ok)throw new Error('HTTP '+r.status+' '+txt.slice(0,300));
+ var j=JSON.parse(txt);
+ if(c.fmt=='anthropic')return (j.content||[]).map(function(x){return x.text||''}).join('');
+ return j.choices[0].message.content}
+$('test').onclick=async function(){$('cfgmsg').textContent='测试中…';
+ try{var r=await chat('只回答一个词','回复“好”',20);$('cfgmsg').textContent='连接成功:'+r.slice(0,20)}
+ catch(e){$('cfgmsg').innerHTML='<span class=err>'+esc(e.message)+'</span>'}};
+var LAB=[['one_liner','4. 一句话总结'],['why','5. 为什么重要'],['highlights','6. 方法亮点'],['limits','7. 局限性'],['inspiration','8. 对我的启发'],['value','9. 内容价值判断']];
+var papers=[],stopFlag=false,busy=false;
+function getAn(id){try{return JSON.parse(localStorage.getItem(AK+id)||'null')}catch(e){return null}}
+function setAn(id,a){localStorage.setItem(AK+id,JSON.stringify(a))}
+function mathRender(el,n){n=n||0;if(window.renderMathInElement)window.renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});else if(n<40)setTimeout(function(){mathRender(el,n+1)},500)}
+function card(p,i){
+ var a=getAn(p.id),au=(p.authors||[]),aus=au.slice(0,6).join(', ')+(au.length>6?' 等':'');
+ var h='<div class="card" id="c-'+esc(p.id)+'">';
+ if(a)h+='<span class="pri p'+esc(a.priority)+'">'+esc(a.priority)+'</span>';
+ h+='<small>'+esc(p.published)+'｜得分 '+Math.round(p.score||0)+'｜'+esc(p.topic||'')+'</small><h2>'+(i+1)+'. '+esc(p.title)+'</h2>';
+ if(a){h+='<div>'+a.tags.split(/[、,,;;]/).map(function(t){return t.trim()?'<span class="tag">'+esc(t.trim())+'</span>':''}).join('')+'</div>'
+  +'<div class="f"><b>2. 作者与机构</b>'+esc(aus)+'<br>'+nl(a.affiliations)+'</div>';
+  LAB.forEach(function(l){h+='<div class="f"><b>'+l[1]+'</b>'+nl(a[l[0]])+'</div>'});
+  h+='<details><summary>摘要(中文翻译)</summary><p>'+nl(a.abstract_zh)+'</p></details>'
+  +'<small>由 '+esc(a.model||'')+' 基于摘要生成,未读全文,可能有误。</small><br>'}
+ else h+='<div><small>'+esc(aus)+'</small></div>';
+ h+='<details'+(a?'':' open')+'><summary>英文摘要</summary><p>'+esc(p.abstract)+'</p></details>';
+ h+='<button class="b" data-id="'+esc(p.id)+'">'+(a?'重新分析':'分析这篇')+'</button><span class="st" id="s-'+esc(p.id)+'"></span> '
+  +'<a class="btn" href="https://arxiv.org/abs/'+esc(p.id)+'">在 arXiv 阅读</a></div>';return h}
+function draw(){$('list').innerHTML=papers.length?papers.map(card).join(''):'<div class="card">这一天还没有数据。点上面的“点一下,开始获取今天的论文”,等 1–2 分钟后点“重新加载列表”。</div>';
+ mathRender($('list'));
+ Array.prototype.forEach.call($('list').querySelectorAll('button[data-id]'),function(b){b.onclick=function(){one(b.getAttribute('data-id'))}})}
+async function one(id){
+ var p=papers.filter(function(x){return x.id==id})[0],s=$('s-'+id);if(!p)return;
+ s.textContent='分析中…';
+ try{var t=await chat(SYS,prompt(p),4000);var a=parse(t);a.model=readCfg().model;setAn(id,a);
+  var el=$('c-'+id),i=papers.indexOf(p);var d=document.createElement('div');d.innerHTML=card(p,i);el.replaceWith(d.firstChild);
+  var n=$('c-'+id);mathRender(n);n.querySelector('button[data-id]').onclick=function(){one(id)};return true}
+ catch(e){s.innerHTML='<span class=err>'+esc(e.message)+'</span>';return false}}
+$('all').onclick=async function(){
+ if(busy)return;busy=true;stopFlag=false;$('all').disabled=true;$('stop').disabled=false;
+ var todo=papers.filter(function(p){return !getAn(p.id)}),k=0;
+ for(var i=0;i<todo.length&&!stopFlag;i++){$('daymsg').textContent='分析中 '+(i+1)+'/'+todo.length;
+  if(!(await one(todo[i].id))){$('daymsg').textContent='出错,已停止(见该篇下方提示)';break}k++}
+ if(!stopFlag&&k==todo.length)$('daymsg').textContent='完成,共分析 '+k+' 篇';
+ busy=false;$('all').disabled=false;$('stop').disabled=true};
+$('stop').onclick=function(){stopFlag=true;$('daymsg').textContent='正在停止(当前这篇完成后)…'};
+$('top').onclick=async function(){
+ var L=papers.map(function(p){return [p,getAn(p.id)]}).filter(function(x){return x[1]});
+ if(!L.length){$('topbox').textContent='先分析几篇再选。';return}
+ $('topbox').textContent='选择中…';
+ var u='下面是今天已分析的论文。选出最值得我精读的一篇;如果都不值得,id 写 none。按两行输出:\n[[id]] arXiv 编号\n[[reason]] 理由(中文,说清比其他几篇强在哪,不要凑数)\n\n'
+  +L.map(function(x){return x[0].id+'|'+x[0].title+'|优先级'+x[1].priority+'|'+x[1].one_liner}).join('\n');
+ try{var t=await chat(SYS,u,1500),id=(t.match(/\[\[id\]\]\s*([^\s]+)/)||[])[1],rs=(t.match(/\[\[reason\]\]\s*([\s\S]*)/)||[])[1]||'';
+  var p=papers.filter(function(x){return x.id==id})[0];
+  $('topbox').innerHTML=p?'<div class="card top"><h2>Top 1</h2><p><a href="https://arxiv.org/abs/'+esc(p.id)+'">'+esc(p.title)+'</a></p><p>'+nl(rs.trim())+'</p></div>'
+   :'<div class="card top"><h2>Top 1</h2><p>模型认为今天没有值得精读的。'+nl(rs.trim())+'</p></div>';mathRender($('topbox'))}
+ catch(e){$('topbox').innerHTML='<span class=err>'+esc(e.message)+'</span>'}};
+$('exp').onclick=function(){var d=$('day').value,o={date:d,papers:papers.map(function(p){return {id:p.id,title:p.title,analysis:getAn(p.id)}}).filter(function(x){return x.analysis})};
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='analysis-'+d+'.json';a.click()};
+async function loadDay(){var d=$('day').value;if(!d){papers=[];draw();return}
+ $('daymsg').textContent='加载中…';
+ try{var r=await fetch('data/'+d+'.json?t='+Date.now());if(!r.ok)throw new Error('HTTP '+r.status);papers=await r.json();$('daymsg').textContent=papers.length+' 篇,已分析 '+papers.filter(function(p){return getAn(p.id)}).length+' 篇'}
+ catch(e){papers=[];$('daymsg').textContent='加载失败:'+e.message}draw()}
+async function loadDays(keep){var days={};try{var r=await fetch('data/index.json?t='+Date.now());if(r.ok)days=await r.json()}catch(e){}
+ var ks=Object.keys(days).sort().reverse(),want=keep||(new URLSearchParams(location.search).get('date'))||ks[0];
+ $('day').innerHTML=ks.map(function(k){return '<option value="'+k+'">'+k+'('+days[k]+' 篇)</option>'}).join('')||'<option value="">暂无数据</option>';
+ if(ks.indexOf(want)>=0)$('day').value=want;await loadDay()}
+$('day').onchange=loadDay;$('reload').onclick=function(){loadDays($('day').value)};
+loadCfg();loadDays();
+
+})();
+
+</script></body></html>
