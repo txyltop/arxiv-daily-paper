@@ -1,0 +1,24 @@
+name: update-today
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: update-today
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 抓取并生成原文页
+        run: python3 tools/fetch_raw.py
+      - name: 提交
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "raw $(TZ=Asia/Shanghai date +%F)"
+          git pull --rebase origin main
+          git push
