@@ -1,4 +1,4 @@
- name: update-today
+name: update-today
 on:
   schedule:
     - cron: '10 1 * * *'   # 每天 UTC 01:10 = 北京 09:10,自动抓当天
