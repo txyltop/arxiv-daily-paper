@@ -103,6 +103,14 @@ function parse(t){var o={},re=/\[\[(\w+)\]\]/g,m,keys=[],pos=[];
  if(miss.length)throw new Error('模型输出缺字段:'+miss.join(','));
  o.priority=(o.priority.match(/[ABC]/)||['C'])[0];return o}
 
+async function diagnose(u,e){
+ var loc=/^http:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(u);
+ if(/^http:/i.test(u)&&!loc&&location.protocol=='https:')return '原因:本页是 https,浏览器禁止它访问 http:// 的地址(混合内容)。请改用 https:// 的接口,或走本机转发 http://127.0.0.1:端口/v1。请求地址:'+u;
+ if(!/^https?:\/\//i.test(u))return '原因:URL 要以 https:// 或 http:// 开头。请求地址:'+u;
+ var reach=false;try{await fetch(u,{method:'GET',mode:'no-cors'});reach=true}catch(x){}
+ if(reach)return '原因:服务器能连上,但没有返回允许跨域(CORS)的头,浏览器把响应拦了。办法:跑 cors_proxy.py 并把 URL 改成 http://127.0.0.1:8787/v1;或让服务商开启 CORS。请求地址:'+u;
+ if(loc)return '原因:连不上本机转发。cors_proxy.py 没在你这台电脑上运行,或端口不对。请求地址:'+u;
+ return '原因:连不上这个地址(域名写错、网络不通/需要代理、被广告拦截或安全软件拦截)。可以先在浏览器新标签页直接打开 '+u.replace(/\/chat\/completions$|\/messages$/,'')+' 看能不能访问。请求地址:'+u}
 async function chat(sys,user,maxTok){
  var c=readCfg();if(!c.url||!c.model||!c.tok)throw new Error('请先填好接口 URL、模型和 token');
  var u=c.url.replace(/\/+$/,''),h={'Content-Type':'application/json'},body;
@@ -112,7 +120,7 @@ async function chat(sys,user,maxTok){
  else{if(!/\/chat\/completions$/.test(u))u+='/chat/completions';h['Authorization']='Bearer '+c.tok;
   body={model:c.model,temperature:0.2,max_tokens:maxTok||4000,messages:[{role:'system',content:sys},{role:'user',content:user}]}}
  var r;try{r=await fetch(u,{method:'POST',headers:h,body:JSON.stringify(body)})}
- catch(e){throw new Error('请求没发出去(多半是接口不允许跨域 CORS,或 URL 写错):'+e.message)}
+ catch(e){throw new Error(await diagnose(u,e))}
  var txt=await r.text();if(!r.ok)throw new Error('HTTP '+r.status+' '+txt.slice(0,300));
  var j=JSON.parse(txt);
  if(c.fmt=='anthropic')return (j.content||[]).map(function(x){return x.text||''}).join('');
@@ -129,16 +137,19 @@ function card(p,i){
  var a=getAn(p.id),au=(p.authors||[]),aus=au.slice(0,6).join(', ')+(au.length>6?' 等':'');
  var h='<div class="card" id="c-'+esc(p.id)+'">';
  if(a)h+='<span class="pri p'+esc(a.priority)+'">'+esc(a.priority)+'</span>';
- h+='<small>'+esc(p.published)+'｜得分 '+Math.round(p.score||0)+'｜'+esc(p.topic||'')+'</small><h2>'+(i+1)+'. '+esc(p.title)+'</h2>';
- if(a){h+='<div>'+a.tags.split(/[、,,;;]/).map(function(t){return t.trim()?'<span class="tag">'+esc(t.trim())+'</span>':''}).join('')+'</div>'
-  +'<div class="f"><b>2. 作者与机构</b>'+esc(aus)+'<br>'+nl(a.affiliations)+'</div>';
-  LAB.forEach(function(l){h+='<div class="f"><b>'+l[1]+'</b>'+nl(a[l[0]])+'</div>'});
-  h+='<details><summary>摘要(中文翻译)</summary><p>'+nl(a.abstract_zh)+'</p></details>'
-  +'<small>由 '+esc(a.model||'')+' 基于摘要生成,未读全文,可能有误。</small><br>'}
- else h+='<div><small>'+esc(aus)+'</small></div>';
+ h+='<small>'+esc(p.published)+'｜得分 '+Math.round(p.score||0)+'｜'+esc(p.topic||'')+'</small>'
+  +'<div class="f"><b>1. 标题与链接</b></div><h2><a href="https://arxiv.org/abs/'+esc(p.id)+'">'+(i+1)+'. '+esc(p.title)+'</a></h2>';
+ if(a){
+  h+='<div class="f"><b>2. 作者与机构</b>'+esc(aus)+'<br>'+nl(a.affiliations)+'</div>'
+  +'<div class="f"><b>3. 方向标签</b>'+a.tags.split(/[、,,;;]/).map(function(t){return t.trim()?'<span class="tag">'+esc(t.trim())+'</span>':''}).join('')+'</div>';
+  LAB.forEach(function(l){var v=a[l[0]];if(l[0]=='highlights')v+='(分析基于标题与摘要,未读全文。)';h+='<div class="f"><b>'+l[1]+'</b>'+nl(v)+'</div>'});
+  h+='<div class="f"><b>10. 推荐优先级</b><span class="pri p'+esc(a.priority)+'">'+esc(a.priority)+'</span></div>'
+  +'<details><summary>摘要(中文翻译)</summary><p>'+nl(a.abstract_zh)+'</p></details>'
+  +'<small>由 '+esc(a.model||'')+' 生成,可能有误。</small><br>'}
+ else h+='<div class="f"><b>2. 作者与机构</b>'+esc(aus)+'</div><div class="f"><small>3–10 项(方向标签、一句话总结、为什么重要、方法亮点、局限性、对我的启发、价值判断、优先级)点“分析这篇”后生成</small></div>';
  h+='<details'+(a?'':' open')+'><summary>英文摘要</summary><p>'+esc(p.abstract)+'</p></details>';
  h+='<button class="b" data-id="'+esc(p.id)+'">'+(a?'重新分析':'分析这篇')+'</button><span class="st" id="s-'+esc(p.id)+'"></span> '
-  +'<a class="btn" href="https://arxiv.org/abs/'+esc(p.id)+'">在 arXiv 阅读</a></div>';return h}
+  +'<a class="btn" href="https://arxiv.org/abs/'+esc(p.id)+'">在 arXiv 阅读原文</a></div>';return h}
 function draw(){$('list').innerHTML=papers.length?papers.map(card).join(''):'<div class="card">这一天还没有数据。点上面的“点一下,开始获取今天的论文”,等 1–2 分钟后点“重新加载列表”。</div>';
  mathRender($('list'));
  Array.prototype.forEach.call($('list').querySelectorAll('button[data-id]'),function(b){b.onclick=function(){one(b.getAttribute('data-id'))}})}
