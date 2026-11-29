@@ -1,4 +1,4 @@
-name: update-today
+ name: update-today
 on:
   schedule:
     - cron: '10 1 * * *'   # 每天 UTC 01:10 = 北京 09:10,自动抓当天
@@ -23,6 +23,14 @@ jobs:
         env:
           DATE: ${{ inputs.date }}
         run: python3 tools/fetch_raw.py
+      - name: 云端分析(需要仓库 Secrets,没配就跳过)
+        continue-on-error: true
+        env:
+          LLM_URL: ${{ secrets.LLM_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          LLM_KEY: ${{ secrets.LLM_KEY }}
+          LLM_FORMAT: ${{ secrets.LLM_FORMAT }}
+        run: python3 tools/analyze.py
       - name: 提交
         run: |
           git config user.name "github-actions"
