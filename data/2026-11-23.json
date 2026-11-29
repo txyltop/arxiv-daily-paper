@@ -1,0 +1,292 @@
+[
+ {
+  "id": "2611.29484",
+  "title": "Vanishing Initialization Turns Diagonal Tensor Gradient Flow into Greedy Matching",
+  "abstract": "We study gradient-flow (GF) learning of tensors from vanishing initialization in canonical polyadic (CP) factorization models. For tensors of order $ν\\geq3$ whose targets are diagonal in mode-wise orthonormal bases, we prove that the limiting learning dynamics follows a simple greedy bipartite matching process. Each rank-one component of the model, called an atom, can potentially learn each rank-one component of the target, called a scalar sector. Every atom--sector pair has an initialization-dependent activation clock, representing the time at which the atom would grow to macroscopic size in that sector if the pair evolved in isolation. Processing these clocks in increasing order and selecting a pair whenever neither its atom nor its sector has been selected before determines the sequence of actual learning events. We prove that the GF trajectory converges to the corresponding staircase of learned target components. The task of learning modular addition by a CP model with complex weights falls exactly into this framework after Fourier diagonalization. Its activation clocks are independent and identically distributed, allowing us to combine the GF reduction with known random matching asymptotics and derive an explicit, distribution-free large-system loss curve after time reparametrization. We also obtain an asymptotic formula relating this curve to the original GF training time. For models with real weights, conjugate Fourier modes instead form two-dimensional blocks with richer internal structure. We characterize their rank and border-rank cascade and conjecture that the corresponding GF dynamics follows interleaved multi-stage learning processes.",
+  "published": "2026-11-22",
+  "authors": [
+   "Dmitry Yarotsky",
+   "Eugene Golikov",
+   "Yaroslav Gusev"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 16.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "gradient flow",
+   "learning dynamics"
+  ]
+ },
+ {
+  "id": "2611.29381",
+  "title": "Gaussian Belief Propagation and Periodic Jacobi Matrices on Trees: Spectral Curve, Antibound Poles, and Fixed Points",
+  "abstract": "Diagonal Green functions of a periodic Jacobi operator on a universal covering tree satisfy the scalar Gaussian belief propagation covariance equations on the finite connected loopless base multigraph. At cycle rank at least two, the Green functions continue to simple antibound poles at both Perron values for arbitrary real potentials and nonzero real weights. This proves the conjecture of Christiansen, Simon and Zinchenko. For positive weights the pole result includes self-loops. On loopless graphs the lower pole is the walk-summability threshold. Each energy strictly between it and the spectral bottom has at least two fixed points with positive definite local beliefs. On a connected simple graph, some coefficients yield a compact component of positive solutions exactly when the graph contains two vertex-disjoint connected subgraphs of cycle rank at least two. The covariance curve is generically irreducible, with one sheet per edge subset with no vertex of degree one. For cycle rank at least two and generic real coefficients, the diagonal Green functions, infinite half-tree $m$-functions and the density-of-states Stieltjes transform all have this degree, answering a question of Avni, Breuer and Simon. Then all eigenvalues of the signed Jacobi matrices are antibound poles. Signed principal submatrices classify finite points with nonzero residue of $(\\sum_i V_i) dz$, where $V_i$ are the vertex variances. We give a genus formula. Near zero potentials and unit weights on $K_4$, independently varying the coefficients leaves the cover spectrum an interval. This refutes Avni, Breuer and Simon's conjecture on the density of parameters with all gaps open. In block models, generic irreducibility and a uniqueness criterion extend, and at uniform dimension $p$ the degree can exceed $L^p$ for scalar degree $L$. Part of the scalar theory is formally verified in Lean 4 with Mathlib.",
+  "published": "2026-11-22",
+  "authors": [
+   "Yusuke Watanabe"
+  ],
+  "cats": [
+   "math.SP",
+   "cs.AI",
+   "math-ph"
+  ],
+  "score": 14.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral",
+   "eigenvalue"
+  ]
+ },
+ {
+  "id": "2611.29241",
+  "title": "Fuzzy e-Means: Fuzzy c-Means on Large Data with Moving-Average Mini-Batch Updates",
+  "abstract": "Fuzzy c-means (FCM) gives every point a degree of membership in every cluster. Its standard solver, alternating optimization (AO), needs a full pass over the data per iteration and often many iterations, while methods built for large data stop at a worse objective or still need tens of passes. We run FCM with the optimizer of e-means, a recent mini-batch k-means that keeps moving averages of the number and the sum of the points in each cluster and sets its batch size and step size by scaling laws. The optimizer carries over because an FCM centroid is also a weighted sum divided by a total weight, but this direct transfer fails in two ways: the e-means rule that relocates nearly empty clusters also removes the centroids of small, distant groups, and FCM started from random points can settle in poor local minima. Fuzzy e-means (e-FCM) therefore starts with one pass of e-means with hard assignments and then runs fuzzy moving-average passes without relocation. On 28 configurations with up to 109.5 million points and 16,384 clusters, e-FCM reaches the objective of 25 AO iterations in two to four passes when clusters hold several hundred points or more, 11 to 20 times faster than AO on one-million-point embedding sets with 1,024 clusters. It ends within 0.16% of converged AO on these sets and below converged AO where AO from random points lands in poor minima, but it is slower than AO on small low-dimensional problems, where an AO pass takes milliseconds. Finally, the common fuzzifier m=2 makes the centroids collapse or merge on most high-dimensional sets, and e-FCM can choose the fuzzifier by matching a known overlap at about two passes per candidate value.",
+  "published": "2026-11-22",
+  "authors": [
+   "Paritosh Tiwari",
+   "Punit Rathore"
+  ],
+  "cats": [
+   "cs.LG",
+   "stat.ML"
+  ],
+  "score": 12.0,
+  "topic": "scaling_law",
+  "hit": [
+   "scaling law",
+   "scaling laws"
+  ]
+ },
+ {
+  "id": "2611.29734",
+  "title": "Lightweight Spectral Subspace Filtering for Trojan-Resilient AI Inference Engines",
+  "abstract": "Backdoor attacks pose a significant security threat to deep neural networks (DNNs) deployed on AI inference engines and hardware accelerators. By embedding hidden triggers during training, these attacks induce malicious behavior while maintaining high accuracy on benign inputs. Multi-trigger backdoor attacks are particularly challenging to detect and mitigate because of the distributed and stealthy nature of their effects. To address this challenge, this paper proposes a training-free Spectral Subspace Filtering framework that detects and suppresses backdoor-induced activations by analyzing latent feature representations. Exploiting the geometric separation between benign and malicious feature distributions, the framework employs Singular Value Decomposition (SVD) to identify the dominant malicious subspace and performs inference-time spectral scrubbing through activation projection. This approach suppresses backdoor effects without model retraining, requiring only a small set of triggered samples collected offline. Experimental evaluation across CNN and transformer architectures, including AlexNet, ResNet18, VGG16, MobileNetV2, and Vision Transformer (ViT), demonstrates that the proposed method reduces the attack success rate (ASR) from 94.2-99.8% to an average of 2.07%, while preserving clean accuracy of up to 98.54% with low inference overhead. The framework also demonstrates robustness across varying poisoning rates and multiple concurrent triggers, highlighting its potential as a lightweight runtime defense for enhancing the security and reliability of AI inference engines against backdoor attacks.",
+  "published": "2026-11-22",
+  "authors": [
+   "Soumita Chatterjee",
+   "Sudip Ghosh",
+   "Tamal Ghosh",
+   "Bhargab B. Bhattacharya",
+   "Hafizur Rahaman"
+  ],
+  "cats": [
+   "cs.CR",
+   "cs.AI",
+   "cs.CV",
+   "cs.LG"
+  ],
+  "score": 11.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral",
+   "singular value"
+  ]
+ },
+ {
+  "id": "2611.29600",
+  "title": "Aggregation Dispersion: An Information-Geometric Diagnostic of Oversmoothing in Graph Neural Networks",
+  "abstract": "Message-passing neural networks (MPNNs) learn node representations by iteratively aggregating information from neighbors, but stacking too many layers causes all representations to converge, an effect known as oversmoothing. We propose a geometric perspective on this phenomenon. At each depth $k$, the propagation operator assigns to every node $v$ a walk distribution $p_v^{(k)}$, a probability distribution over source nodes. These walk distributions form a point cloud on the probability simplex, whose contraction to a single point characterizes complete mixing of the propagation operator, and thus oversmoothing. To measure this contraction, we use the Fisher-Rao metric, the unique Riemannian metric on the simplex invariant up to scale under sufficient statistics, whose scaled chordal distance under the square-root embedding $p \\mapsto \\sqrt{p}$ is the Hellinger distance. The resulting diagnostic, the aggregation dispersion $D_k$, is the variance of the embedded point cloud on the unit sphere. We prove that: (i) $D_k = 0$ if and only if the $k$-th step propagation matrix has rank one, a necessary and sufficient condition for complete operator mixing; (ii) $D_k$ is non-increasing with depth; (iii) the spectral gap of the propagation matrix controls the rate of this decay; and (iv) for contractive MPNNs, the aggregation dispersion upper-bounds the representation dispersion up to graph- and initialization-dependent constants. Across 14 model configurations and 11 datasets, $D_k$ attains the highest mean absolute Pearson correlation with test accuracy across depths among eight diagnostics ($|r| = 0.721$, using log-transformed diagnostic values), numerically comparable to the post-training effective rank ($|r| = 0.688$), while requiring no training.",
+  "published": "2026-11-22",
+  "authors": [
+   "Abdessalam Ed-dib",
+   "Amine Mohamed Aboussalah"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 7.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral",
+   "effective rank"
+  ]
+ },
+ {
+  "id": "2611.29179",
+  "title": "Extensive-Rank Matrix Denoising Under i.i.d. Non-Gaussian Noise",
+  "abstract": "We study extensive-rank matrix denoising for rotationally invariant signals corrupted by i.i.d. non-Gaussian noise. To exploit both the signal spectrum and the entrywise noise prior, we consider an orthogonal approximate message passing (OAMP) algorithm that alternates between a rotationally invariant spectral estimator and an entrywise denoiser. At each OAMP iteration, we conjecture a high-dimensional Gaussian equivalence property: the entrywise module admits an effective additive scalar Gaussian channel, whereas the spectral module behaves as if corrupted by i.i.d. Gaussian noise of matching variance. Under this conjecture, we formulate a state evolution (SE) recursion for the effective noise variances of both modules. Numerical simulations confirm that the SE predictions closely track the empirical mean-square errors. For robust principal component analysis (PCA), we apply this OAMP algorithm and characterize its recovery phase diagram via SE. Numerical results show that OAMP achieves a larger recovery region than several existing methods.",
+  "published": "2026-11-22",
+  "authors": [
+   "Zhuohang He",
+   "Qun Chen",
+   "Junjie Ma",
+   "Haochuan Zhang",
+   "Xiaojun Yuan"
+  ],
+  "cats": [
+   "cs.IT",
+   "cond-mat.dis-nn",
+   "math.ST"
+  ],
+  "score": 7.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "high-dimensional",
+   "phase diagram"
+  ]
+ },
+ {
+  "id": "2611.29395",
+  "title": "BQDNA: Multi-Head Binary Spherical Quantization for Genomic Sequence Modeling",
+  "abstract": "Decoding biological information from long, repetitive DNA remains challenging. Genomic language models (gLMs) often follow the conventional language-model pretrain-and-adapt paradigm. However, the lack of inherent semantic segmentation and prior rules makes hand-crafted tokenizers like k-mer and BPE suboptimal. We introduce context-aware \\textbf{BQVAE} for scalar quantization of DNA and \\textbf{BQDNA}, an autoregressive gLM supporting multi-head codebooks. Comprehensive experiments reveal that: (1) unique training dynamics of vector quantization in DNA space, including the importance of alignment between training corpus and downstream data. (2) superior performance of BQVAE over hand-crafted tokenizers and vanilla VQVAE. (3) remarkable cross-species generalization capability of BQDNA, which achieves state-of-the-art performance with merely 0.1B multi-species training for BQVAE and 1 epoch training on hg38 for BQDNA, outperforming gLMs pretrained with 10$\\sim$100x more tokens. Our findings underscore the potential of learned vector quantization for genomic sequence representation. Code is available at https://github.com/Sophie10001b/BQDNA",
+  "published": "2026-11-22",
+  "authors": [
+   "Xudong Wang",
+   "Siwei Cheng",
+   "Haozhe Hu"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI",
+   "q-bio.GN"
+  ],
+  "score": 6.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "training dynamics"
+  ]
+ },
+ {
+  "id": "2611.29579",
+  "title": "From Learning Rates to Rotational Schedules: Finite-Horizon Theory on the Sphere",
+  "abstract": "How should step sizes be scheduled across a finite training horizon? Cosine and warmup-stable-decay (WSD) schedules are widely adopted in large-scale pretraining, yet their effect on optimization also depends on parameter norms. Normalization can make parameter groups scale invariant, so that the loss depends only on their direction, while their norms still affect how fast the parameters rotate. In this work, we formulate schedule design directly in the space of rotational motion. Working within a geodesically convex spherical setting, we derive a last-iterate convergence guarantee for arbitrary rotational schedules that separates their overall scale from their distribution over time. We derive the unique schedule that minimizes this bound and prove that it approaches linear decay as the horizon grows. Empirically, our rotational interpretation and idealized spherical analysis provide useful predictions for LLM pretraining in practice, including schedule comparisons missed by existing analyses. Our analysis predicts schedule ordering across model scales for both vanilla (Adam, Muon) and Hyperball-style (AdamH, MuonH) optimizers. Our Hyperball experiments support the predicted strong performance of linear LR decay and confirm our prediction that WSD underperforms in this setting. Accounting for parameter norm dynamics, we predict instead the strong performance of WSD for Adam and Muon shown in practice. Guided by our theoretical insights, we also derive a new LR schedule for Adam and Muon, which improves over the established cosine and WSD schedules. All in all, these results support the use of rotational dynamics to understand, predict, and ultimately guide scheduling in LLM pretraining.",
+  "published": "2026-11-22",
+  "authors": [
+   "Jacopo Graldi",
+   "Antonio Orvieto",
+   "Anastasia Koloskova"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI",
+   "stat.ML"
+  ],
+  "score": 5.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "warmup-stable-decay"
+  ]
+ },
+ {
+  "id": "2611.29588",
+  "title": "How Multi-Timescale Memory Cools Optimization: Theory and Evidence from AdEMAMix",
+  "abstract": "Augmenting AdamW with multiple momentum timescales improves large language model pretraining, yet the mechanism driving these gains remains poorly understood. We identify an interaction between multi-timescale optimizer memory and the geometry of normalized networks: memory changes parameter norms and thereby controls how fast parameters rotate. Starting from exact norm dynamics under decoupled weight decay, we show that the parameter norm depends on the temporal correlation of the updates, with weight decay controlling how long these correlations influence optimization. We show how an independently weighted slow momentum can substantially increase the norm of parameters, while contributing negligible power to the instantaneous update, therefore acting as an endogenous annealing schedule. We study this mechanism in AdEMAMix for language-model pretraining. Controlled interventions show that this scheduling mechanism has clear practical consequences and is an important factor behind AdEMAMix's advantage over AdamW.",
+  "published": "2026-11-22",
+  "authors": [
+   "Jacopo Graldi",
+   "Antonio Orvieto",
+   "Anastasia Koloskova"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI",
+   "stat.ML"
+  ],
+  "score": 5.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "annealing",
+   "language model pretraining"
+  ]
+ },
+ {
+  "id": "2611.29303",
+  "title": "From Vanishing Gradients to Recursive Self-Improvement: Evaluating the Most Influential Papers in Large Language Model Evolution (1997-2026)",
+  "abstract": "The rapid proliferation of Large Language Model (LLM) research makes it increasingly difficult to distinguish incremental refinements from true paradigm shifts. This review evaluates 22 of the most influential publications spanning nearly three decades (1997-2026), organized through a causal, chronologically anchored taxonomy centered on the author's birth year (1999). Beginning \"before 1999\" with how recurrent neural networks (RNNs) forgot earlier context (much like forgetting Chapter 1 by the time a reader reaches Chapter 9), we trace how Long Short-Term Memory (LSTM) networks introduced a \"bouncer\" mechanism of forget, input, and output gates to selectively preserve long-term memory. We then examine how Word2Vec turned language into vector mathematics (king - male + female ~ queen), why sequential RNNs hit a parallelization wall, and how the Transformer's all-to-all attention weights launched the modern LLM era alongside a quadratic bottleneck. Next, we analyze why scaling parameters alone leaves capacity under-trained unless data scales equally (Chinchilla), how Reinforcement Learning from Human Feedback (RLHF) left alignment superficial, and how that gap compounded into adversarial jailbreaks and single-direction refusal subspaces (J-space), where instructing a model not to think of a restricted concept surfaces it much like the human \"red ball\" paradox. Finally, we synthesize the current state of AI (2024-2026), encompassing recursive model collapse, autonomous reasoning-model jailbreak agents, machine-speed agentic intrusions, and closed-loop recursive self-improvement (AIDE^2).",
+  "published": "2026-11-22",
+  "authors": [
+   "Saadh Jawwadh"
+  ],
+  "cats": [
+   "cs.CL",
+   "cs.AI"
+  ],
+  "score": 4.0,
+  "topic": "scaling_law",
+  "hit": [
+   "chinchilla"
+  ]
+ },
+ {
+  "id": "2611.29201",
+  "title": "Why flattening the P-value histogram works: a theory of the standard-deviation optimization in tensor-decomposition-based unsupervised feature extraction",
+  "abstract": "Background: Tensor-decomposition-based unsupervised feature extraction (TD-based UFE) selects genes by attributing P-values to the components of a gene singular vector under a null normal distribution. The standard deviation sigma of this distribution is unknown and is chosen so that the histogram of the P-values of the genes that are not selected becomes as flat as possible. This heuristic has worked well in practice but has had no theoretical justification. Results: We prove, for a model of signal, mean expression and noise, that the higher-order singular value decomposition has a component that reproduces the experimental design, that the components of its gene singular vector belonging to background genes are approximately normal with standard deviation sigma_0 = sqrt(d)/s, where d is the noise variance and s the singular value, and that signal genes separate from the background even when they form a positive fraction of all genes. We derive the limit of the objective function of the flattening and prove, by a computer-assisted argument based on interval arithmetic, that for 100 histogram bins, Benjamini-Hochberg level 0.01 and every fraction of background genes between 0.1 and 0.99, the limit has a unique minimizer within 1.1% of sigma_0. We formalize the practice of taking the valley to the right of the peak of the objective as a maximum-drop rule and prove that the resulting estimator is consistent up to this bounded bias. Conclusions: Flattening the P-value histogram estimates the noise level of the background genes, with a small and bounded systematic bias, provided that the signals are strong enough to be detected individually and that the noise variances of background genes are nearly equal.",
+  "published": "2026-11-22",
+  "authors": [
+   "Y-h. Taguchi",
+   "Turki Turki"
+  ],
+  "cats": [
+   "stat.ME",
+   "stat.AP",
+   "stat.ML"
+  ],
+  "score": 3.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "singular value"
+  ]
+ },
+ {
+  "id": "2611.29837",
+  "title": "Cumulants, Partitions, and Generalizations of Pólya's Characterization of the Normal Distribution",
+  "abstract": "Let $X_1,X_2$ be independent, identically distributed random variables with finite variance. Pólya (1923) proved the celebrated result that if $\\sqrt{2}X_1 =^L X_1+X_2$ then $X_1$ is normally distributed. Pólya's theorem has been extended in many ways, e.g., to the case of random coefficients $R_1,R_2$ such that, under certain regularity conditions, if $(R_1^2+R_2^2)^{1/2}X_1 =^L R_1X_1+R_2X_2$, then $X_1$ is normally distributed. In this article, Pólya's theorem is generalized {\\it via} the combinatorics of $Π_n$, the set-partitions of $\\{1,\\ldots,n\\}$. Let $X_j,R_j$, $j=1,\\ldots,n$, be mutually independent random variables, where $X_1,\\ldots,X_n$ are identically distributed. For each $ν\\in Π_n$, a random variable $W_ν$ is constructed from $\\{X_j,R_j, j=1,\\ldots,n\\}$ and, subject to regularity conditions, the normality of $X_1$ is deduced from functional equations involving linear combinations of the characteristic functions of the $W_ν$. For $n = 3$, the $W_ν$ are $(R_1^2+R_2^2+R_3^2)^{1/2}X_1$, $(R_1^2+R_2^2)^{1/2}X_1+R_3X_3$, $(R_1^2+R_3^2)^{1/2}X_1+R_2X_2$, $R_1X_1+(R_2^2+R_3^2)^{1/2}X_2$, and $R_1X_1+R_2X_2+R_3X_3$, corresponding to the partitions $123$, $12|3$, $13|2$, $1|23$, and $1|2|3$, respectively. By modifying the regularity conditions, we also obtain characterizations of some contaminated normal distributions. A characterization of the exponential distribution through the minimum of a random sample leads us consider mutually independent random variables $X_j\\ge0$, $R_j>0$, $j=1,\\ldots,n$, where $X_1,\\ldots,X_n$ are identically distributed. For each $ν\\inΠ_n$ a random variable $\\tilde{W}_ν$ is constructed from $\\{X_j,R_j, j=1,\\ldots,n\\}$ and, subject to regularity conditions, the exponentiality of $X_1$ is derived from functional equations based on linear combinations of the survival functions of the $\\tilde{W}_ν$, $ν\\inΠ_n$.",
+  "published": "2026-11-22",
+  "authors": [
+   "Armine Bagyan",
+   "Donald Richards"
+  ],
+  "cats": [
+   "math.PR",
+   "math.ST"
+  ],
+  "score": 3.0,
+  "topic": "complex_analysis_zeta",
+  "hit": [
+   "functional equation"
+  ]
+ },
+ {
+  "id": "2611.29340",
+  "title": "DeciForm: Incorporating Task Structure into Decision Models",
+  "abstract": "Decision models unify candidate selection, Boolean judgment, and numerical scoring within a single model. Their answer spaces nevertheless carry different structures: classification candidates form an unordered set, while numerical scores have an intrinsic order and distance. We introduce Deciform, which incorporates these distinctions into computation and supervision. Candidate-free queries and isolated candidate branches support consistent classification under reordering. A log--spherical objective trains candidate probabilities, while a decimal-prefix readout combines individual-value and interval-weighted cumulative supervision for numerical scoring. Shared adapters, task-private residuals, and output-channel gains support joint adaptation. On a shared 15,000-request test set, Deciform improves all three decision metrics on Qwen and ModernBERT; source-normalized errors support the Score gains across the data mixture. Canonicalized joint encoding also eliminates tested order flips, while isolation further improves prediction metrics. Separate objective studies and main-configuration ablations examine the classification and numerical components. After one epoch of MIND-small adaptation, Deciform improves multi-positive news ranking on both backbones. These results support matching encoding and supervision to answer-space structure within a unified decision interface.",
+  "published": "2026-11-22",
+  "authors": [
+   "Qiuyu Tian",
+   "Haojie Yin",
+   "Yingce Xia",
+   "Youyong Kong",
+   "Zequn Liu"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI"
+  ],
+  "score": 3.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "data mixture"
+  ]
+ },
+ {
+  "id": "2611.29127",
+  "title": "Group-Balanced Supervised Fine-Tuning for Knowledge-Intensive Domains",
+  "abstract": "Supervised fine-tuning (SFT) weights every supervised token equally, so on knowledge-dense corpora the loss budget follows token count rather than importance: on a legal QA benchmark, citation strings absorb 81% of the supervised loss weight budget while the answers being taught absorb 5%. We present Group-Balanced SFT (GB-SFT), which equalizes the loss budget across the semantic roles of tokens within a target sequence. With one tunable dial and one structural switch, GB-SFT contains standard SFT, class- and span-level balancing as corners whose geometry we characterize exactly. On benchmarks in law, medicine, code, and mathematics, we show across model families that: (i) GB- SFT injects new knowledge better than uniform SFT, pointwise token weighting, memory editing, and matched-budget data mixing; (ii) it matches the injection of masking out everything but the knowledge payload while retaining the citation recall that masking destroys (0.98 vs. 0.38); and (iii) role-aware grouping carries the gain: label-free partitions recover at most a third of it, an LLM tagger nearly all where the groups are lexically distinctive; and and (iv) the budget governs what fine-tuning breaks as well as what it learns, acting as a monotone lever on the safety-guardrail erosion SFT causes, at matched task accuracy. We release two new contamination-controlled knowledge-injection benchmarks with validated ground truth.",
+  "published": "2026-11-22",
+  "authors": [
+   "Mark Heimann",
+   "Bruno Jacob"
+  ],
+  "cats": [
+   "cs.CL",
+   "cs.AI"
+  ],
+  "score": 3.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "data mixing"
+  ]
+ }
+]
