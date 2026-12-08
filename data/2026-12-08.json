@@ -1,0 +1,323 @@
+[
+ {
+  "id": "2612.10249",
+  "title": "HERA: High Effective Rank Adaptation via Kronecker-Structured Bases for Parameter-Efficient Fine-Tuning",
+  "abstract": "Parameter-Efficient Fine-Tuning (PEFT) methods adapt large language models to downstream tasks by updating only a small number of parameters. Although LoRA is widely adopted for its simplicity and efficiency, its low-rank constraint may limit the expressive capacity of updates, particularly for complex reasoning tasks. Existing high-rank variants alleviate this bottleneck, but often rely on restricted update structures, offer limited adaptability of update directions, or incur increased memory overhead. In this paper, we propose HERA, a novel adaptation method that enables high effective rank updates while maintaining a low parameter count. Viewing the update weight through the lens of Singular Value Decomposition (SVD), we decouple the delta weight into an input basis, spectral scaling, and an output basis. To reduce parameter counts and keep the computational overhead moderate, we parameterize the input and output basis with Kronecker products of smaller matrices, while freezing the input module during training. Furthermore, to avoid concentration on only a few dominant directions, we introduce a regularization constraint on the spectral coefficients to explicitly enhance the effective rank. Experiments on mathematical and commonsense reasoning tasks across Gemma-7B, LLaMA-3-8B, and Qwen2.5-14B demonstrate the effectiveness of HERA.",
+  "published": "2026-12-07",
+  "authors": [
+   "Changya Li",
+   "Xiaotong Zhang",
+   "Haotian Gao",
+   "Feng Zhang",
+   "Hongjian Gan",
+   "Han Liu"
+  ],
+  "cats": [
+   "cs.LG",
+   "stat.ML"
+  ],
+  "score": 25.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral",
+   "singular value",
+   "effective rank"
+  ]
+ },
+ {
+  "id": "2612.11435",
+  "title": "Latent Depth Recursion Reveals Post-Training Dynamics in Multimodal LLMs",
+  "abstract": "Recent work has shown that frozen large language models (LLMs) can correct their own predictions by re-executing a block of their own layers. Prior methods exploit this recursive structure at inference time, either by searching for the right block to repeat or by training a router to select one. These evaluations target pretrained or instruction-tuned LLMs, whereas deployed models undergo a longer training pipeline that adds multimodal continual pretraining, supervised fine-tuning, and reinforcement learning. We investigate whether the recursive structure that these methods rely on survives this pipeline. We measure a recursion budget, the fraction of instances that the default forward pass gets wrong but some recursion route gets right, by exhaustively evaluating every route in a small, closed recursion family. Tracking it across the training stages of several LLM and multimodal LLM (MLLM) families, we find that the budget is large in pretrained models and shrinks along the pipeline, and what remains becomes harder to reach. Test-time routing methods that improve the pretrained LLM give little or no gain after post-training. One reason is that post-training has already internalized part of the recursive structure into the default forward pass. On instances it newly solves, we find its hidden-state updates align with the best recursion route more than with null routes. Instead of recovering recursion at test time, we thus propose recursion-aware post-training, which adds a fixed per-category recursion route to the training forward pass as an inductive bias. At the same parameter count, it outperforms standard GSPO in reasoning and perception categories, though it requires one model per category and the category at inference.",
+  "published": "2026-12-07",
+  "authors": [
+   "Sanghwan Kim",
+   "Kristiyan Sakalyan",
+   "Leo Schwinn",
+   "Quentin Bouniot",
+   "Zeynep Akata"
+  ],
+  "cats": [
+   "cs.CL"
+  ],
+  "score": 18.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "training dynamics"
+  ]
+ },
+ {
+  "id": "2612.10697",
+  "title": "Beyond Surface Fairness: A Bidirectional, Attribute-Level Diagnostic Framework for Measuring Implicit Bias in Generative LLMs",
+  "abstract": "This paper proposes an attribute-level diagnostic framework to measure bidirectional implicit bias in generative LLMs. We use identity prior-free prompts to elicit implicit stereotyped associations in open-ended generation across four gender-related axes. We find that such associations are bidirectional: models reinforce stereotypical associations, while debiasing can also induce anti-stereotypical overcorrection.To diagnose this phenomenon, we introduce Stereotype-Hit Rate (SHR) and Fairness Score(FS), which quantify directional stereotype prevalence and distributional balance from empirical generation statistics rather than intrinsic association signals. Across baseline and debiased variants, our results show that improved aggregate performance does not necessarily indicate reduced attribute-level bias. Together,SHR and FS provide an attribute-level view of fairness, exposing directional shifts that conventional aggregate evaluations may overlook and offering a diagnostic basis for future debiasing methods to evaluate and optimize attributespecific behavior rather than relying solely on global balance.",
+  "published": "2026-12-07",
+  "authors": [
+   "Bob Jinyuan Chen",
+   "Sebastian Binnewies"
+  ],
+  "cats": [
+   "cs.CL"
+  ],
+  "score": 16.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "implicit bias"
+  ]
+ },
+ {
+  "id": "2612.10204",
+  "title": "A Scaling Law for Injected Knowledge over Occurrence Frequency, Model Size, and Token Budget",
+  "abstract": "When constructing a training corpus, it is crucial to know in advance how many occurrences are needed for specific knowledge, such as model self-identity or developer metadata. We study this question for three atomic relations---city of birth, employer, and year of birth---using four-way forced-choice accuracy as a proxy task. We quantify the required number of occurrences, measuring knowledge acquisition accuracy as a function of three variables: the occurrence frequency $F$ of the target knowledge in the training corpus, the total number of training tokens $N$, and the model size $M$. We inject synthetic facts about pseudo-word entities, verified absent from the base corpus so that acquired knowledge can come only from the injections, into FineWeb-Edu across a wide range of occurrence frequencies, each occurrence written as a distinct paraphrase. We then pretrain Qwen3-style models from scratch across various model sizes and token budgets. The fitted law is a Gompertz sigmoid in $\\log_{10}F$, where the frequency at which accuracy rises from its fitted floor is set by the tokens-per-parameter ratio $N/M$ and grows with this ratio. Fitted only on runs of at most $500$B tokens and $8$B parameters, the frozen law predicts held-out runs on each axis: accuracy at $1$T tokens across three model sizes, the accuracy of a $14$B model, and acquisition at frequencies up to $F=2{,}000$. Across all test cases, predictions remain within an RMSE of $0.073$, a margin comparable to the seed-to-seed variation. If the law can be fitted and validated on a small-scale sweep in a given setup, inverting it gives the number of occurrences required for a target accuracy at a planned model size and token budget.",
+  "published": "2026-12-07",
+  "authors": [
+   "Teppei Suzuki"
+  ],
+  "cats": [
+   "cs.CL",
+   "cs.LG"
+  ],
+  "score": 15.0,
+  "topic": "scaling_law",
+  "hit": [
+   "scaling law"
+  ]
+ },
+ {
+  "id": "2612.11042",
+  "title": "TAIL: Efficient Task-Specific Fine-Tuning Data Selection via Token-Level Attention-Guided In-Context Learning",
+  "abstract": "Task-specific fine-tuning improves the practical utility of large language models, but training on the full task dataset can be computationally expensive. Data selection aims to reduce this cost while preserving downstream performance by selecting a compact training subset. However, existing methods often rely on costly procedures, whose overhead can offset or even exceed the savings from reduced fine-tuning. To reduce selection overhead while preserving the benefits of data selection, we introduce TAIL, an efficient task-specific fine-tuning data selection framework based on **T**oken-level **A**ttention-guided **I**n-context **L**earning. TAIL scores each candidate sample by comparing the target model's teacher-forced log-likelihood of a query response with and without the candidate as a demonstration. This forward-only comparison utilizes in-context learning as a probe to provide a lightweight token-level utility signal. Since response tokens differ in their dependence on the candidate demonstration and informativeness, TAIL further aggregates token-level utilities with attention-guided weights, emphasizing response tokens that attend more strongly to the candidate demonstration. Extensive experiments across various settings show that TAIL improves or matches downstream performance compared with state-of-the-art baselines. TAIL also substantially improves selection efficiency, achieving a 7.16$\\times$ speedup in data selection and reducing peak GPU memory usage by 51.45\\% in a representative setting.",
+  "published": "2026-12-07",
+  "authors": [
+   "Kaiyuan Tian",
+   "Linbo Qiao",
+   "Gongqingjian Jiang",
+   "Baihui Liu",
+   "Yifu Gao",
+   "Shanshan Li"
+  ],
+  "cats": [
+   "cs.CL",
+   "cs.AI"
+  ],
+  "score": 15.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "downstream performance",
+   "data selection"
+  ]
+ },
+ {
+  "id": "2612.11518",
+  "title": "A Unified Merge Calculus for Learning-Rate Scaling on Neural Computation Graphs",
+  "abstract": "Learning-rate selection is one of the most consequential and repeatedly tuned decisions in modern deep learning, and the ability to transfer it quickly across widths, depths, and architectures can substantially reduce the cost of scaling new models. Existing transfer laws explain width through maximal-update parameterization and depth through depth-based scaling laws, but many modern architectures are better described as neural computation graphs with heterogeneous merge rules rather than by depth alone. We develop a unified merge calculus for learning-rate scaling on such graphs. Its central object is a graph-aware complexity coefficient that combines local merge semantics with global path structure and induces a $-1/2$ power law for the target learning-rate scale. We further show that depth alone is generally insufficient once merge semantics vary across architecture families. We validate the framework on controlled graph families and lightweight representative architectures covering uniform sum, residual-aware sum, concat, weighted fusion, and hybrid designs. Across these settings, the resulting graph coefficients organize optimal learning rates more effectively than depth alone and support practical learning-rate transfer.",
+  "published": "2026-12-07",
+  "authors": [
+   "Haosong Zhang",
+   "Shenxi Wu",
+   "Zhiyuan Che",
+   "Xi Chen",
+   "Wei Lin",
+   "Yichi Zhang"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 13.0,
+  "topic": "scaling_law",
+  "hit": [
+   "scaling law",
+   "scaling laws",
+   "power law"
+  ]
+ },
+ {
+  "id": "2612.11315",
+  "title": "Post-training LLMs could have parameter updates with power-law decayed spectra under Hadamard division",
+  "abstract": "Large language models (LLMs) have demonstrated strong performance across diverse tasks. A typical training process of LLMs includes pre-training and post-training, where full fine-tuning parameters in pre-trained LLMs during post-training incurs substantial computational costs. To reduce the costs, parameter-efficient fine-tuning methods such as low-rank adaptation represents parameter updates with low-rank matrices. However, whether this representation captures the structure of parameter updates observed in post-trained LLMs remains underexplored. By examining 138,884 modules across 42 pairs of pre-trained and post-trained LLMs, here we show that the parameter updates are of high rank and that Hadamard division between parameter update and elementwise power of pre-trained parameters possesses power-law decayed spectra with decay exponents larger than 3, implying that it has low numerical rank. Built on this finding, we introduce HaFT, which formulates parameter updates as Hadamard product between the power of pre-trained parameters and learnable low-rank matrices. On several benchmarks, HaFT matches or exceeds the performance of full fine-tuning while reducing peak GPU memory usage by 67.13%-79.95%. Under memory-constrained settings, HaFT achieves training throughput up to 46.14x higher than full fine-tuning. This work helps build a more sustainable and energy-efficient post-training process for LLMs by optimizing the performance-cost trade-off.",
+  "published": "2026-12-07",
+  "authors": [
+   "Qiushi Huang",
+   "Yu Zhang",
+   "Yang Chen",
+   "Shuhao Chen",
+   "Haonan Hu",
+   "Yunhao Gou",
+   "Bo Wu",
+   "Tom Ko",
+   "Yuhua Qian",
+   "Lilian Tang",
+   "Qiang Yang"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI"
+  ],
+  "score": 12.0,
+  "topic": "scaling_law",
+  "hit": [
+   "power-law"
+  ]
+ },
+ {
+  "id": "2612.10677",
+  "title": "Population-Driven Evaluation for Automated Local Intrinsic Dimension Estimator Design",
+  "abstract": "Developing local intrinsic dimension (LID) estimators that remain accurate across diverse data geometries and finite-sample conditions is a challenging task that requires substantial domain expertise and extensive experimentation. Large language model (LLM)-driven evolutionary program search offers a promising approach to automating this process, where evaluators play a crucial role in guiding program selection and revision. However, LID estimation accuracy depends on factors such as neighborhood scale, sampling density, noise, and data geometry, making aggregate fitness scores insufficient to capture the strengths and weaknesses of different programs. To address this limitation, we introduce PopEvo, a population-feedback-driven evaluator that leverages comparisons between current and historical programs to provide informative fitness signals and feedback for program evolution. By examining programs with different inductive biases, PopEvo identifies complementary strengths, shared limitations, and capabilities lost during evolution. Experiments on the public LID-Benchmarks suite demonstrate that PopEvo improves estimators evolved from ESS, FLIPD, and LIDL, reducing FLIPD's Macro MAE by up to 28.7%. Its effectiveness is further validated across three LLM backbones and downstream adversarial example detection, where PopEvo-evolved ESS improves mean ROC-AUC by 2.17, 0.36, and 0.92 percentage points on MNIST, SVHN, and CIFAR-10, respectively. Overall, our findings highlight the value of population-based feedback for evolving more accurate LID estimators.",
+  "published": "2026-12-07",
+  "authors": [
+   "Chuhan Wang",
+   "Bokai Guo",
+   "Jingwen Fu"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI"
+  ],
+  "score": 12.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "intrinsic dimension"
+  ]
+ },
+ {
+  "id": "2612.10927",
+  "title": "When Momentum Becomes Stale: Avoidable Forgetting in Muon at Language Model Data Switches",
+  "abstract": "Staged pretraining changes the data mixture at known boundaries, but the optimizer's momentum still summarizes the previous mixture. We study what this stale momentum does under Muon when a data source is removed. Its share of the update input decays geometrically, but its effect on the update lasts far longer: ten updates after a web-to-Python switch at width 2048 the stale part is about a third of the input yet changes the update by about the update's full norm, whereas under normalization alone its effect would stay at its input share. In our main configuration Muon also forgets the removed web text more than AdamW at equal progress on code. We trace the persistence to Muon's orthogonalization: finite Newton-Schulz iteration saturates the response to strong stale directions, so the stale contribution stays long while the stale input shrinks, and a proposition for orthogonal blocks makes the linear and saturated regimes precise. Interventions support this account. In four models, shrinking the stored momentum is much weaker than shrinking its contribution to the update, and a pre-registered counterfactual that changes only how fast the stale contribution's length decays recovers about 60% of the benefit of clearing. In practice, clearing only Muon's matrix momentum at the switch, a known zero-cost operation, lowers endpoint web loss by about 0.13 nats per token without hurting code loss and holds on public checkpoints from 360M to 7B parameters, most clearly when a source is removed completely. Automatic detection of the switch failed, so the remedy applies at known boundaries. The main claims rest on pre-registered tests; Appendix A lists every registered decision, including the failed ones.",
+  "published": "2026-12-07",
+  "authors": [
+   "Yanxi Xu",
+   "Geng-Ming Jiang"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 12.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "muon"
+  ]
+ },
+ {
+  "id": "2612.11262",
+  "title": "Universality in LLM representations",
+  "abstract": "It was recently observed that the inner representations of LLMs processing inputs in semantic correspondence, such as translations, develop a similar neighborhood structure, namely, they become ``locally aligned''. However, we still lack an understanding of what information drives the observed convergence between such semantically equivalent representations. Under the Renormalization Group framework from Statistical Mechanics, we decompose the neural activity of LLMs into different length scales along the token axis, finding that the representation similarity between translations is consistent with the mathematical structure of large-scale universality in physics: LLM neural activity from intermediate layers shows strong signatures of scale invariance, and the information shared between translated sentences is encoded in large-scale patterns of neural activity that extend across many tokens. By describing inner LLM representations as critical systems from Statistical Mechanics, our findings open new perspectives on the encoding of meaning in machines, and possibly minds and brains.",
+  "published": "2026-12-07",
+  "authors": [
+   "Santiago Acevedo",
+   "Giulio Biroli",
+   "Alessandro Laio",
+   "Marco Baroni"
+  ],
+  "cats": [
+   "cs.LG",
+   "cond-mat.stat-mech",
+   "cs.CL"
+  ],
+  "score": 11.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "universality"
+  ]
+ },
+ {
+  "id": "2612.10917",
+  "title": "Quantum Spectral Adapter: Parameter-Efficient Fine-Tuning of Large Language Models via Spectral-Block Parameterized Quantum Circuits",
+  "abstract": "Spectral parameter-efficient fine-tuning exploits the spectral structure of pretrained weights to guide task-specific updates, enabling more effective use of a limited trainable parameter budget. However, broader spectral coverage increases the parameter cost of joint dense transformations. We introduce a multi-block spectral adaptation framework that partitions the leading singular directions into contiguous blocks. Its classical implementation, the Multi-Block Spectral Adapter (MBSA), employs Cayley-parameterized orthogonal transformations to adapt these blocks independently. Building on MBSA, we propose the Quantum Spectral Adapter (QSA), which uses paired parameterized quantum circuits to construct compact real-valued spectral blocks through two-sided transformations of frozen singular-value matrices. A shared initialization-compensation mechanism preserves the pretrained mapping at initialization. Experiments using classical simulation show that both methods outperform three classical and four quantum-assisted PEFT baselines on CPsyCoun dialogue-generation text-overlap metrics and on CH-R1-Math strict answer matching. MBSA achieves the lowest perplexity on all three datasets. QSA uses the fewest trainable parameters among all evaluated methods, with a 92.19\\% reduction relative to MBSA at matched spectral coverage, while maintaining perplexity close to the second-best method.",
+  "published": "2026-12-07",
+  "authors": [
+   "Zhaoqun Sun",
+   "Ningyi Xie",
+   "Jinshan Zhang",
+   "Jiaqi Liu",
+   "Wending Zhao"
+  ],
+  "cats": [
+   "quant-ph",
+   "cs.LG"
+  ],
+  "score": 10.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral"
+  ]
+ },
+ {
+  "id": "2612.11551",
+  "title": "High-dimensional moderate deviations and Gaussian bootstrap over rectangles",
+  "abstract": "In this paper, we establish Cramér-type relative Gaussian approximations over high-dimensional rectangles for both ordinary sums and coordinatewise self-normalized sums, together with the corresponding Gaussian multiplier bootstrap. Our starting point is a simple replication device that turns an additive high-dimensional central limit theorem over rectangles into a relative approximation for a rare rectangular exit. Under an arbitrary correlation matrix, we derive joint dimension and tail-level ranges for bounded and sub-Weibull (\\(ψ_γ\\), \\(γ\\ge 1\\)) vectors for both sums, and for self-normalized sums under finite-moment envelope conditions, and we show that the finite-moment exponent is sharp up to logarithmic factors. Under a fixed one-sided correlation gap, we obtain improved ranges, replace envelope moments by marginal moments for self-normalized sums, and recover the classical scalar moderate-deviation ranges for one-sided and absolute maxima uniformly in dimension. Under a two-sided correlation gap, we further recover the bounded-observation error rate at nearby positive thresholds under a finite third envelope moment. We also establish relative consistency of the Gaussian multiplier bootstrap over rectangles and relative size validity for same-sample multiplier critical values, and extend both the sampling and bootstrap bounds to finite polyhedra.",
+  "published": "2026-12-07",
+  "authors": [
+   "Victor Chernozhukov",
+   "Denis Chetverikov"
+  ],
+  "cats": [
+   "math.ST",
+   "econ.EM"
+  ],
+  "score": 10.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "high-dimensional"
+  ]
+ },
+ {
+  "id": "2612.11048",
+  "title": "Contrastive Influence Score for Improving Midtraining on Multimodal Understanding",
+  "abstract": "Multimodal midtraining extends a pretrained checkpoint with further image, video and audio data. Influence-based selection ranks training samples by how closely their gradients align with a reference gradient on high-quality held-out data. Applying this approach to multimodal midtraining raises two challenges: reference gradients are biased by side information such as media, prompts and answer formats, and score levels differ across task categories, so global ranking distorts the data composition. We address these challenges with contrastive influence scoring and bucketed filtering. For each reference sample, we construct a corrupted answer with the same media, prompt and format. Subtracting the corrupted-answer gradient from the correct-answer gradient cancels their shared bias. Under the paper's assumptions, this contrastive reference is proportional to the negative gradient of the two-answer Group Relative Policy Optimization (GRPO) objective, so high-scoring training samples imitate a GRPO update. Bucketed filtering ranks samples within each task category and retains the same share of each bucket's model-input tokens. The contrastive reference changes score correlations with judged correctness from negative to positive across all six multimodal domains; ranking within buckets further improves agreement while preserving the data composition. We apply the filter to image data during midtraining of the mixture-of-experts model MM-35B-A3B. Across 20 image benchmarks, the fitted unfiltered learning curve requires about 1.7 times as many updates to match the filtered run's performance at 60 updates. On the dense model MM-8B, keeping the top half and top quarter yields about 4% and 9% lower image benchmark perplexity, respectively.",
+  "published": "2026-12-07",
+  "authors": [
+   "Siyu Chen",
+   " James",
+   " Auden",
+   " Steveyves",
+   "Yonglong Tian"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 7.0,
+  "topic": "scaling_law",
+  "hit": [
+   "learning curve"
+  ]
+ },
+ {
+  "id": "2612.10720",
+  "title": "Small Steps or Many Trees? An Exact Theory of Boosting in High Dimensions",
+  "abstract": "Gradient boosting is tuned with rules of thumb found by trial and error: use a small learning rate, fit each tree on a random subsample of the data, and stop early. We explain these rules when the number of features grows in proportion to the number of samples. With linear base learners, boosting acts on the data only through the eigenvalues and eigenvectors of the sample covariance matrix, and we derive its exact test accuracy with random matrix theory. The formula shows that the learning rate is not a regularizer: it only scales the noise added by a randomized base learner. Hence subsampling helps at small learning rates and hurts at large ones, and averaging $M$ randomized trees per round is equivalent to dividing the learning rate by $M$. We confirm this equivalence for XGBoost, LightGBM and CatBoost on 13 datasets. Averaging $M$ trees per round needs $M$ times fewer rounds, which speeds up distributed training, where every round requires synchronizing the machines: in a simulation with 10 machines and 100\\,ms of latency, training is up to 7.7 times faster. We extend the theory to logistic boosting, AdaBoost, greedy feature selection and trees on real data.",
+  "published": "2026-12-07",
+  "authors": [
+   "Malik Tiomoko"
+  ],
+  "cats": [
+   "stat.ML",
+   "cs.LG",
+   "math.ST"
+  ],
+  "score": 7.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "random matrix"
+  ]
+ },
+ {
+  "id": "2612.11472",
+  "title": "Suppressed Visual Representations Resurge via Knowledge Internalization in Multimodal Reinforcement Learning",
+  "abstract": "Visual modality suppression poses a significant challenge in multimodal reinforcement learning. Images carry rich scene information, yet their representations often develop more slowly than those learned from low-dimensional structured inputs and therefore receive progressively lower attention during fusion. Existing methods mitigate this imbalance through training schedules, gradient modulation, representation-level constraints, and modality dropout, but the training dynamics that progressively suppress visual learning remain insufficiently understood. We identify a self-reinforcing loop consistent with this suppression: attention weights directly scale visual-encoder gradients, so lower visual attention can weaken parameter updates and slow representation learning, while the resulting representations may receive still lower attention, potentially driving visual-encoder gradients into dormancy. To break this loop, we propose Visual Resurgence, which casts task-relevant knowledge from the early-dominant structured modality as an auxiliary prediction target for a perceptual pathway that does not access the dominant modality. The resulting prediction error supplies gate-bypassing gradients, while dominant-modality masking and ranking supervision promote attention reallocation toward vision, thereby preventing visual-gradient dormancy and sustaining visual-encoder learning. Highway-driving experiments show that our method sustains visual-encoder gradients, restores visual attention, and improves reward without gradient monitoring or rescaling. When both the dominant structured input and the external safety shield are removed at deployment, our method degrades more gracefully than the baseline, suggesting that its perceptual representations retain task-relevant knowledge.",
+  "published": "2026-12-07",
+  "authors": [
+   "Yanping Wu",
+   "Zhihao Lin",
+   "Lin Wu",
+   "Lanjin Wang",
+   "Chongfeng Wei"
+  ],
+  "cats": [
+   "cs.CV",
+   "cs.AI"
+  ],
+  "score": 6.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "training dynamics"
+  ]
+ }
+]
