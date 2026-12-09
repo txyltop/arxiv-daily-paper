@@ -1,0 +1,298 @@
+[
+ {
+  "id": "2612.13303",
+  "title": "Compressing Lean Proofs into Faithful and Concise Human Mathematical Language: A Case Study on the Riemann Hypothesis",
+  "abstract": "Levent Alpoge's Lean proof of the Riemann Hypothesis, written with Claude, is a breakthrough that a computer has checked, yet no person can read it: about 71k lines of code and 30k declarations. We want mathematicians to grasp how it proves the Riemann Hypothesis, its key ideas and how they fit together, while still being able to follow any step correctly when they need to. Our starting point is that understanding is compression for a particular reader. Writing this as a rate distortion problem, we identify four choices that must be made before any compression counts as an explanation: in what language, for which reader, at what level of detail, and how much at a time. We set the reader to be a mathematics graduate student, simulated by AI models when we test the explanations, and compress the proof twice. The first compression breaks it into digestible units, the Proof Breakdown: 113 theorems, each summed up in one paragraph from which a model can rebuild its proof, and each written out in full and checked by rebuilding it in Lean. The second, built on the first, is global, the Proof Roadmap: seven boxes that walk through the whole argument at a glance, explain the steps no one would guess, and link each box to the theorems behind it. Along the way, the Lean check found 32 minor issues in the original's names and documentation, none of them a logical error that affect correctness.",
+  "published": "2026-12-08",
+  "authors": [
+   "Zhou Ziheng",
+   "Demetri Terzopoulos",
+   "Ying Nian Wu"
+  ],
+  "cats": [
+   "cs.AI"
+  ],
+  "score": 20.0,
+  "topic": "complex_analysis_zeta",
+  "hit": [
+   "riemann hypothesis"
+  ]
+ },
+ {
+  "id": "2612.12802",
+  "title": "Capturing Inter-Task Reinforcement Learning Dynamics for Adaptive Task-Sampling",
+  "abstract": "Multi-Task Reinforcement Learning (MTRL) trains a single agent on multiple tasks simultaneously, potentially improving performance and sample efficiency through positive transfer. However, MTRL suffers from imbalanced learning: tasks progress at different rates and may interfere with one another. Prior work addresses this problem using specialized task-sampling strategies that prescribe, a priori, how experience should be allocated across tasks. We instead argue that task-sampling strategies should be learned directly from data. For that end, we introduce DynATS, a learned sampler that captures inter-task learning Dynamics for Adaptive Task Sampling. DynATS is trained across sets of tasks using Evolution Strategies to maximize the performance of the multi-task agent as a whole. On MTRL problems, DynATS outperforms existing sampling strategies in sample efficiency, on average. By construction, DynATS transfers seamlessly across task distributions and domains. We transfer a learned sampler trained only on discrete, grid-based task sets to unseen task sets from the same distribution and to unseen continuous-control tasks in MuJoCo and Meta-World, demonstrating that the learned strategies can generalize beyond the environments on which they were trained.",
+  "published": "2026-12-08",
+  "authors": [
+   "Rodrigo Coelho",
+   "Ahmed Hendawy",
+   "Georg Kruse",
+   "Carlo D'Eramo"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI"
+  ],
+  "score": 19.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "learning dynamics"
+  ]
+ },
+ {
+  "id": "2612.13581",
+  "title": "Label noise improves implicit regularization in linear networks for matrix sensing",
+  "abstract": "We study how stochasticity affects implicit regularization in two-layer linear networks for matrix sensing. We compare full-batch gradient descent with stochastic gradient descent with additional label noise, using the same data and large initialization. For a low rank target, we prove that deterministic gradient descent does not recover the true matrix, while SGD with label noise achieves recovery to arbitrarily small error. The proof relies on the over-parameterization of two-layer linear networks, and we provide empirical results studying how the effect changes with depth.",
+  "published": "2026-12-08",
+  "authors": [
+   "Arthur Stéphanovitch",
+   "Austin Stromme"
+  ],
+  "cats": [
+   "cs.LG",
+   "stat.ML"
+  ],
+  "score": 16.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "implicit regularization"
+  ]
+ },
+ {
+  "id": "2612.12665",
+  "title": "ProcessLID: Step-wise Internal Reward in LLM Reasoning via Local Intrinsic Dimension",
+  "abstract": "Accurate step-level correctness signals are key to reliable LLM mathematical reasoning. Prior work either invokes external judges or Process Reward Models at inference time, incurring heavy compute, or leverages internal representations but yields outcome-level signals without step-wise granularity. We introduce ProcessLID, a training-free, representation-based method grounded in local intrinsic dimension that produces step-level correctness signals. Across six models on four math benchmarks, ProcessLID attains the state-of-the-art step-level and outcome-level performance and remains competitive in inference-time settings. Lastly, we provide analyses explaining the effectiveness of our methodology.",
+  "published": "2026-12-08",
+  "authors": [
+   "Langxing Bai",
+   "Fan Yin",
+   "Jiao Sun",
+   "Kai-Wei Chang"
+  ],
+  "cats": [
+   "cs.AI",
+   "cs.LG"
+  ],
+  "score": 12.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "intrinsic dimension"
+  ]
+ },
+ {
+  "id": "2612.13412",
+  "title": "Order, Exposure, or Support? Disentangling Curriculum Effects on Grokking",
+  "abstract": "Grokking is when a network generalizes abruptly, long after it has fit its training set, and curricula can delay it by orders of magnitude. A curriculum changes, at once, the order of examples, how often each is seen (exposure), and which examples the optimizer has seen recently (support). We define each as a function of the training step and vary them separately on six algorithmic tasks. With every example's exposure fixed, sorting the data by difficulty still prevents the transition within the step budget on most of them (on fewer at lower accuracy thresholds), while sorting within each epoch costs at most $1.9\\times$ with our main difficulty keys (sorting GCD by its label is an exception). At fixed exposure the delay grows with the length of the sorted stretches: on modular addition it sets in at stretches of about 22 steps, a length that Adam's momentum timescale does not move and stronger weight decay shortens. Small random subsets of the data also delay the transition when each is held long enough, and difficulty-selected subsets of the same size, dwell time and repetition count delay it more. On every task where the global sort blocks the transition, replaying examples drawn from the whole training set restores it, the sooner the larger the replayed fraction, while replaying only examples already seen restores it only late. The difficulty bias of the recent data stream ranks the transition times of held-out schemes: Harrell's $C = 0.65$ over the weight-decay window we named in advance, and 0.72 over an epoch, a window we chose after the block-length runs. These results are consistent with curricula acting on grokking through the support they create. We release every run with per-step logs.",
+  "published": "2026-12-08",
+  "authors": [
+   "Varun Kotte"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 12.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "grokking"
+  ]
+ },
+ {
+  "id": "2612.13092",
+  "title": "Parameter Recovery of Parallel-Residual Transformers under Finite Precision: Attack on Pythia-14M",
+  "abstract": "Existing black-box parameter-extraction attacks on multilayer Transformers require 64-to-128-bit target arithmetic, and published multilayer residual-decoupling attacks evaluate only simplified, randomly initialized models. Lowering target inference to standard 32-bit (FP32) precision on a real pretrained language model introduces severe rounding noise, deep-stack ill-conditioning, and trained weight pathologies that break prior probing methods. Focusing on low-precision inference, real pretrained weights, and complete Transformer backbone recovery, we present the first complete black-box parameter recovery of a real pretrained Transformer backbone in native 32-bit precision. Targeting the parallel-residual GPT-NeoX / Pythia family with zero ground-truth leakage, our low-order algebraic and multi-scale refinement framework recovers the complete 6-layer backbone of unmodified EleutherAI/pythia-14m and scales 32-bit synthetic extraction up to 24 layers. Beyond end-to-end recovery, we establish three general results for finite-precision Transformer extraction: (i) we map module-level recoverability limits below 32-bit precision, proving that sub-32-bit failures stem strictly from online target rounding and overflow rather than offline solver precision; (ii) we prove that ultra-slow rotary position embeddings induce a finite-context near-symmetry whose elementary parameter deviations cancel during normal inference; and (iii) comparing real Pythia-14M against matched random models, we show that larger trained weight norms aid extraction above rounding noise, whereas learned weight structure imposes a substantial extraction tax.",
+  "published": "2026-12-08",
+  "authors": [
+   "Yantian Shen",
+   "Yi Chen",
+   "Anyu Wang",
+   "Xiaoyun Wang"
+  ],
+  "cats": [
+   "cs.CR",
+   "cs.LG"
+  ],
+  "score": 12.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "pythia"
+  ]
+ },
+ {
+  "id": "2612.13349",
+  "title": "Virial Identities for types I-IV Weyl Fermions",
+  "abstract": "Weyl quasiparticles in condensed matter are classified into types I--IV by an effective tetrad whose overtilted sectors are described by non-Hermitian Hamiltonians. We derive stationary virial (dilation) identities directly from the first-order tetrad action, together with the conserved bilinear current and the biorthogonal pairing it induces. The identity separates an explicit tetrad-gradient term from a defect of the operator domain, which is a real-space boundary term in a finite sample and a regulator-edge term for a momentum cutoff. For constant real tetrads the Hamiltonian is pseudo-Hermitian with respect to the temporal-block metric, which fixes the real and complex spectral sectors of the four types. An exactly solvable slab with chiral-bag walls verifies the identity at the level of wavefunctions: the boundary term equals the eigenvalue, and the current-derived pairing proves essential in the quasi-Hermitian sector, where the level spacing is enhanced by the temporal tetrad component and becomes a direct measure of it. A reflecting wall exists only when the normal component of the tilt velocity is smaller than the Fermi velocity; along the tilt axis of a type-II node only current-transmitting identifications remain, the finite-geometry counterpart of the one-way character of a type-I--type-II analog horizon. We also treat smooth type-I--type-II and type-I--type-III interfaces and Landau levels, for which the identity yields an exact scaling relation, an edge sum rule with the boundary term equal to the force on the wall, and a quadratic dependence of the quantum-oscillation frequency on the chemical potential.",
+  "published": "2026-12-08",
+  "authors": [
+   "E. A. Teplyakov",
+   "V. A. Chuchalin",
+   "H. Fan",
+   "Z. Z. Alisultanov"
+  ],
+  "cats": [
+   "cond-mat.str-el",
+   "cond-mat.dis-nn"
+  ],
+  "score": 8.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral",
+   "eigenvalue"
+  ]
+ },
+ {
+  "id": "2612.13295",
+  "title": "Characterizing the Geometric and Temporal Organization of Emotion in Neural Representation Spaces",
+  "abstract": "Emotion is encoded in the internal representations of language models, yet how it is organized and what shapes its structure remain poorly understood. We investigate whether different views of emotion give rise to distinct representational geometries and how these structures evolve through conversation. We train BERT, DistilBERT, MiniLM, and RoBERTa under three complementary objectives: discrete categories (State), continuous affective dimensions (Continuous), and conversational context (Dynamic), evaluating them across five datasets against pretrained and non-affective baselines. We find that emotional information is broadly accessible through linear decoding, with tuned nonlinear probes yielding only a marginal average gain of 0.006 macro-F1. However, accessibility does not imply uniform geometry. Training compresses pretrained representations (intrinsic dimensionality 18.6) to varying degrees: State (6.4), Dynamic (8.1), and Continuous (11.2), with Continuous consistently retaining higher dimensionality than State. Non-affective dialogue-act supervision produces comparable compactness, suggesting that compression is not emotion-specific, while emotional content remains distinguishable (0.345 versus 0.220 macro-F1 at similar dimensionality). Finally, conversational representations exhibit reproducible temporal drift, but this organization is more closely associated with dialogue position than emotional change. Together, these findings show how representation objectives shape the geometry of learned representations while distinguishing general structural properties from the emotional information they encode.",
+  "published": "2026-12-08",
+  "authors": [
+   "Agampreet Saini",
+   "Bayan Abusalameh",
+   "Rahul Kumar Singh",
+   "Erik Cambria"
+  ],
+  "cats": [
+   "cs.CL"
+  ],
+  "score": 6.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "intrinsic dimension"
+  ]
+ },
+ {
+  "id": "2612.12358",
+  "title": "Precision As You Need: A Stochastic-Computing Mixture-of-Precision Neural Network Accelerator",
+  "abstract": "Arithmetic precision is a primary lever for saving energy and reducing latency in deep neural network (DNN) inference, but on conventional binary hardware it is a spatial resource: every supported width needs its own compute unit, so accelerators expose only a few coarse precision levels and fine-grained mixed precision stays out of reach. We present PaYN, an algorithm-hardware co-design that makes precision temporal through stochastic computing (SC), which encodes a value in the density of a bit stream and multiplies two streams with a single gate. Precision becomes how long a stream runs: one datapath exposes 128 selectable stream lengths, and every computation group can take its own. At the algorithm level, a two-phase offline calibration allocates stream length per group under a compute budget -- first from measured reconstruction error, then fine-tuned against end-to-end loss -- and emits a compact threshold table from which inference selects each group's length using a cheap operand statistic with no retraining and no online search. At the hardware level, PaYN formalizes and expands the design space of the SC systolic array, and restructures the array to amortize the stream-staging registers and per-stream accumulators that dominate prior SC designs; the array terminates each group's stream at its selected length. Implemented at the register-transfer level in TSMC 22 nm and evaluated across convolutional, diffusion, world-model, and language workloads, PaYN improves perplexity over uniform SC at every matched target on language models. Holding perplexity within 1.10x of FP16, it cuts stream compute by 60-74%. On 14B, at 1.03x of FP16, it reaches a 2.0x energy-delay product (EDP) reduction over a binary-parallel INT8 array. At 6.58 bits, it spends 19-24% less energy than a W6A6 integer array on all four language models, at 1.03-1.09x of FP16 perplexity.",
+  "published": "2026-12-08",
+  "authors": [
+   "Haoran Jin",
+   "Barry Lyu",
+   "Kangqi Zhang",
+   "Jirong Yang",
+   "Soren Walther",
+   "Jonathan Postelnik",
+   "Qiuyi Ding",
+   "Justin Shin",
+   "Cheng Chiu",
+   "Aaron Xiong",
+   "Nathan Bleier"
+  ],
+  "cats": [
+   "cs.AR",
+   "cs.AI"
+  ],
+  "score": 5.0,
+  "topic": "scaling_law",
+  "hit": [
+   "compute budget"
+  ]
+ },
+ {
+  "id": "2612.13104",
+  "title": "Noise Features as a Regularization Mechanism in Random Forests: A Population Analysis of Tree Complexity and MDI",
+  "abstract": "Recent works have empirically shown improved predictive performance when random forests are trained on feature sets augmented with independent noise variables. In this paper, we provide a theoretical analysis of this paradoxical phenomenon for the population version of Breiman's random forest, assuming that the data distribution follows a linear regression model. We explain the improved performance via the implicit regularization at work when adding noise features, in conjunction with the initial feature subsampling mechanism inside random forests. First, we prove that tree complexity decreases in random forests when input noise features are added to the input, thus establishing rigorously a regularization phenomenon. Second, we study the Mean Decrease in Impurity (MDI), a well-known tree-based variable importance measure, which corresponds to the variance explained by random forests. We prove that in some extreme cases, the MDI of the strongest input variable decreases, thus showing in another manner the regularization phenomenon. Our analysis is based on the fact that tree complexity and MDI can be modeled using Markov chains and branching processes, well-studied stochastic processes. A by-product of our analysis shows that adding noise variables to the input can help detect features with positive but low predictive strength. Experiments validate our theoretical analysis outside linear models, and show that adding noise features can help predictive performance on noisy real-world data sets.",
+  "published": "2026-12-08",
+  "authors": [
+   "Florian Soonaye",
+   "Rafael Pinot",
+   "Erwan Scornet"
+  ],
+  "cats": [
+   "stat.ML",
+   "cs.LG"
+  ],
+  "score": 5.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "linear regression",
+   "implicit regularization"
+  ]
+ },
+ {
+  "id": "2612.13082",
+  "title": "OpticsLab: Can LLM Agents Run Laboratory Experiments?",
+  "abstract": "Rapid advances in reasoning and agentic capabilities are pushing large language models (LLMs) across the frontiers of science, even prompting claims of AI-assisted solutions to Millennium Prize Problems such as Navier-Stokes and the Riemann Hypothesis. Yet in experimental science a sound argument is not enough: answers must be won at the bench from noisy, imperfect instruments under a finite budget, and reported with an error bar that covers the truth. Moving evaluation from reasoning to hands-on experimentation, we introduce OpticsLab, an interactive benchmark testing whether LLM agents can run laboratory experiments. OpticsLab simulates tabletop optics through a fast four-layer forward-physics engine that covers geometric routing, wave propagation, light--matter interaction, and detection, while injecting six classes of real-world imperfections: fabrication tolerances, mount offsets, actuator backlash, thermal drift, detector noise, and irreversible optical damage. Spanning 20 laboratory topics grounded in published experiments, monographs, and metrology standards, the benchmark procedurally instantiates tasks under hidden physical states that serve directly as verifiable ground truth, enabling deterministic grading without an LLM judge. Expert protocols reviewed by optics specialists solve 92-100% of each topic's instances. We further validate the simulator against real laboratory data: calibrated on one measurement, it accurately predicts a second, held-out measurement. Evaluating 18 closed- and open-weight LLMs shows that running laboratory experiments remains far from solved: even the best-performing model we evaluated, Claude Opus-5.5, passes only around half of the tasks under strict calibration and scores zero when assembling complex setups from scratch on our hardest topic, while smaller open-weight models barely succeed at all.",
+  "published": "2026-12-08",
+  "authors": [
+   "Hongjin Qian",
+   "Jingsong Gao",
+   "Lei Xiong",
+   "Yuyang Hu",
+   "Guanting Dong",
+   "Yutao Zhu",
+   "Zhicheng Dou",
+   "Zheng Liu"
+  ],
+  "cats": [
+   "cs.AI",
+   "cs.CE",
+   "cs.CL"
+  ],
+  "score": 5.0,
+  "topic": "complex_analysis_zeta",
+  "hit": [
+   "riemann hypothesis"
+  ]
+ },
+ {
+  "id": "2612.12941",
+  "title": "Advancing broad learning through structured feature generation",
+  "abstract": "Deep neural networks achieve strong performance in big data scenarios, while requiring extensive iterative parameter optimization, making them inefficient and suboptimal in scarce data scenarios. Broad Learning System (BLS) has gained popularity as an efficient, effective, and incremental learning model. BLS relies on independent and identically distributed random feature generation. Although efficient, the literature has shown that this approach can lead to suboptimal and redundant representations. This paper introduces Structured BLS (SBLS), a novel reinterpretation of BLS components. SBLS enhances latent features by incorporating a structured random basis, which provides a beneficial inductive bias that promotes neuronal specialization to learn specific patterns in the data while reducing the redundancy issue of the classic BLS. Experimental results in various classification and regression datasets demonstrate that SBLS outperforms BLS in terms of performance, robustness to noise, and interpretability, while remaining efficient and easy to deploy. Our findings emphasize the need for focused feature generation through random weights in neural networks and reservoir computing. In fact, we are transitioning from a chaotic to a controlled exploration of patterns. Moreover, we illustrate how our approach can incorporate task-specific knowledge into neuron behavior by design. SBLS has practical implications for real-world applications that involve data scarcity. By refining the way randomness is exploited in neural networks, our work challenges the conventional wisdom that improved performance requires deeper architectures or complex optimization strategies. Instead, we show that intelligent feature generation can unlock significant gains at minimal additional cost",
+  "published": "2026-12-08",
+  "authors": [
+   "Mario Mallea",
+   "Àngela Nebot",
+   "Francisco Mugica"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI"
+  ],
+  "score": 4.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "random feature"
+  ]
+ },
+ {
+  "id": "2612.13282",
+  "title": "Rotate to Merge: Uncovering and Resolving Subspace Conflicts in Model Merging",
+  "abstract": "Model merging integrates task-specific models by combining their parameter updates, but cross-task interference can degrade the merged model. Alignment between complete task vectors provides only an aggregate measure of compatibility: positive and negative interactions between individual singular components can offset one another, concealing local conflicts even when overall alignment is favorable. In this work, we propose Rotate to Merge (R2M) which mitigates these conflicts by coordinating interactions between singular components before merging. Specifically, R2M jointly learns orthogonal rotations of the left and right singular vectors under a singular value weighted alignment objective. This objective explicitly encourages pairwise directional agreement on both the input and output sides, with component magnitudes determining the contribution of each interaction. We optimize these rotations on the orthogonal manifold, maintaining within-task orthonormality throughout optimization. We further introduce energy-aware aggregation to balance task contributions by reducing the relative influence of high-magnitude updates. Extensive experimental results demonstrate that R2M obtains new state-of-the-art performance in two benchmarks across different number of tasks and model architectures.",
+  "published": "2026-12-08",
+  "authors": [
+   "Xiaorui Zhao",
+   "Jian-Fang Hu",
+   "Wei-Hong Li"
+  ],
+  "cats": [
+   "cs.CV",
+   "cs.AI"
+  ],
+  "score": 3.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "singular value"
+  ]
+ },
+ {
+  "id": "2612.12979",
+  "title": "Observation-Guided Test-Time Refinement in Singularity Space",
+  "abstract": "Representation choice plays a crucial role in learning-based systems, from training to prediction. Yet more attention is given to the model's architecture than to the representation of its predictions. Deep learning-based systems often generate predictions that are difficult for humans to interpret and correct without retraining or introducing additional learned modules. In this work, we ask two questions: Can a prediction be refined at test time using only the available observation? And does a degraded observation, known only at test time, hold enough information to reliably support the refinement? We study these questions through the inverse reconstruction problem for viscous Burgers shocks, introduced in Singularity Space (arXiv:2607.10930). Singularity Space is a generative framework that represents signals through a compact set of complex-plane singularities. An adaptive coarse-to-fine test-time refinement algorithm is applied to the predicted singularity set in a refinement subspace, indirectly correcting localization and scale errors, without modifying the model. We identify this subspace by applying singular value decomposition to the training singularity sets, without access to the underlying partial differential equation or its parameterization and, through coordinate perturbation, determine how strongly observations guide the refinement. We demonstrate this with 64 observations under 10% noise unseen during training. After refinement, the mean reconstruction error L2 is reduced by 8.7x, an improvement of 1.6x over the Fourier Neural Operator baseline. In the zero-shot setting with 8 observations, the mean error is reduced by 2x. This demonstrates the potential of models with interpretable structured representations to improve reconstruction performance at test time, even under degraded observations unseen during training.",
+  "published": "2026-12-08",
+  "authors": [
+   "Eli Bar-Yosef",
+   "Eli Turkel",
+   "Amir Averbuch"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI",
+   "eess.SP"
+  ],
+  "score": 3.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "singular value"
+  ]
+ }
+]
