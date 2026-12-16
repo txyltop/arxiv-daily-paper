@@ -1,1 +1,331 @@
-[]
+[
+ {
+  "id": "2612.24604",
+  "title": "Scaling Laws for Speech-Only Language Models",
+  "abstract": "Recent unified speech tokenisers are designed to capture paralinguistic and acoustic cues alongside linguistic content, allowing speech-only language models (spoken LMs) to model not only what is said but also how it is spoken, without text supervision. Yet when one next-token objective must jointly model multiple scales of abstraction, from local acoustics to global linguistic structure, it remains unclear how spoken LMs scale with compute $C$ or compare with text LMs. Following an IsoFLOP approach across over 50 model configurations trained from scratch on speech drawn from a 7M-hour corpus, we first show that validation loss is a reliable proxy for core linguistic, vocal, and acoustic properties. Building on this link, we derive neural scaling laws describing how loss improves with capacity $N$ and data $D$, revealing a capacity-hungry regime ($N^* \\propto C^{0.70}$ vs. $D^* \\propto C^{0.34}$) that makes spoken LMs increasingly data-efficient at scale compared to text LMs. We validate extrapolation by training compute-optimal spoken LMs up to 7B parameters, predicting loss within 0.25% error and matching or surpassing text-initialised spoken LMs. Finally, comparing against text LMs trained on transcripts of the same corpus, we show that spoken and text LMs follow distinct scaling trajectories, with spoken LMs requiring orders of magnitude more compute to reach comparable linguistic accuracy.",
+  "published": "2026-12-15",
+  "authors": [
+   "Adel Moumen",
+   "Eeshan Gunesh Dhekane",
+   "Dan Busbridge",
+   "Tatiana Likhomanenko",
+   "Zakaria Aldeneh",
+   "Jie Chi",
+   "Maureen de Seyssel"
+  ],
+  "cats": [
+   "cs.CL",
+   "cs.AI"
+  ],
+  "score": 49.0,
+  "topic": "scaling_law",
+  "hit": [
+   "scaling law",
+   "scaling laws",
+   "neural scaling",
+   "compute-optimal"
+  ]
+ },
+ {
+  "id": "2612.23526",
+  "title": "Non-asymptotic dynamical mean field theory of Langevin algorithms in the spiked matrix model",
+  "abstract": "We study discrete-time Langevin dynamics with a soft spherical constraint in the rank-one spiked Wigner model, starting from a random initialization. Classical dynamical mean field theory (DMFT), which takes the large-$N$ limit at each fixed time, fails to capture signal recovery from such an initialization, as the initial overlap of order $N^{-1/2}$ vanishes in the limit, and the limiting overlap remains zero at every finite time. To overcome this limitation, we develop a non-asymptotic theory of DMFT based on a spectral representation of the dynamics. For every fixed signal strength $λ>1$ and sufficiently small step size $γ$, we identify a critical inverse temperature $β_c(γ,λ)$ above which the dynamics achieve weak recovery within $O(\\log N)$ iterations with high probability. Moreover, the absolute correlation with the spike approaches $\\sqrt{(1-λ^{-2})(1-β_c(γ,λ)/β)}$ at an exponential rate, up to a finite-size error controlled uniformly over a polynomial time horizon. As $γ\\rightarrow0$, both the critical inverse temperature and the limiting correlation agree with their counterparts for a sample from the invariant Gibbs distribution of the corresponding Langevin diffusion.",
+  "published": "2026-12-15",
+  "authors": [
+   "Yuchen Chen",
+   "George Giapitzakis",
+   "Yandi Shen"
+  ],
+  "cats": [
+   "math.ST",
+   "stat.ML"
+  ],
+  "score": 41.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "dynamical mean field"
+  ]
+ },
+ {
+  "id": "2612.24223",
+  "title": "Sample covariance matrices under quadratic-form concentration: An anisotropic local law and Tracy-Widom fluctuations at a random edge",
+  "abstract": "In this paper, we prove an anisotropic local law for sample covariance matrices near a random right edge and a Tracy-Widom law for the largest eigenvalue centered at that edge, both under the same quadratic-form concentration condition. We consider independent centered observations $\\mathbf{x}_1,\\ldots,\\mathbf{x}_N\\in\\mathbb{R}^n$ with $n\\asymp N$ and a common, possibly singular covariance matrix $\\boldsymbolΣ$, allowing dependence among the coordinates of each observation. Writing $ρ_i=\\|\\mathbf{x}_i\\|^2/\\operatorname{Tr}\\boldsymbolΣ$, we assume $\\bigl|\\mathbf{x}_i^\\top\\mathbf{A}\\mathbf{x}_i-ρ_i\\operatorname{Tr}(\\boldsymbolΣ\\mathbf{A})\\bigr|\\prec\\|\\mathbf{A}\\|_{\\mathrm{F}}$ for deterministic $\\mathbf{A}$, with $|ρ_i-1|\\prec N^{-α}$ for some fixed $0<α\\leq 1/2$. Conditioning on the narrow intervals containing the observed $ρ_i$ yields concentration of quadratic forms around their conditional means on the Frobenius scale, and the conditional second moments determine a random equivalent of the resolvent and the associated right edge. Near this edge, the anisotropic error bound has the same form as for $α=1/2$, and the conditional law of the centered and scaled largest eigenvalue given these intervals converges weakly in probability to $\\mathrm{TW}_1$. When this edge is replaced by a deterministic centering, two phase transitions occur at $α=1/3$ and $α=1/6$.",
+  "published": "2026-12-15",
+  "authors": [
+   "Yunxiao Ma",
+   "Long Yu",
+   "Wang Zhou"
+  ],
+  "cats": [
+   "math.PR",
+   "math.ST"
+  ],
+  "score": 24.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "tracy-widom"
+  ]
+ },
+ {
+  "id": "2612.23876",
+  "title": "Graph-Looped Transformer",
+  "abstract": "The existing LM training stack, spanning model architectures, training algorithms, and scaling laws, assumes compute-optimality as the north star. However, we are approaching a data-constrained, compute-abundant regime in language model training. We posit that compute-optimal model designs are not necessarily the most ideal ones in the data-optimal regime. Inspired by prior works on improving residual connections and incorporating looping (or recurrent-depth), we propose Graph-Looped Transformers. Instead of stacking decoder blocks in a line, GLT arranges them in a complete graph: every block has a learned residual connection to every block, including itself. The same blocks and connections are reused for several cycles. On a fixed token budget and a matched parameter cap, GLT lowers validation loss at every size, by about 0.14 to 0.16 nats, and a 180M GLT scores below the 1.11B sequential baseline and below the recurrent-depth baseline at every size. These results suggest that an architecture suited to the data-optimal regime need not resemble the existing compute-optimal one. We present GLT as one such design, and as a reason to keep searching the space of possible architectures.",
+  "published": "2026-12-15",
+  "authors": [
+   "Michael K. Chen",
+   "Samip Dahal",
+   "Akshay Vegesna"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI",
+   "cs.CL"
+  ],
+  "score": 17.0,
+  "topic": "scaling_law",
+  "hit": [
+   "scaling law",
+   "scaling laws",
+   "compute-optimal",
+   "data-constrained"
+  ]
+ },
+ {
+  "id": "2612.24408",
+  "title": "Critical Batch Size and the Single-Sample Rule for Zeroth-Order SGD under Interpolation",
+  "abstract": "Modern overparameterized models interpolate their training data, a regime known to accelerate first-order SGD. We study mini-batch zeroth-order SGD (ZO-SGD) under interpolation, with two-point estimators that give each sampled component its own random direction, and measure cost in function evaluations (NFE). With constant step sizes, ZO-SGD converges at an $\\mathcal{O}(d/k)$ rate for smooth convex objectives and linearly for strongly convex and Polyak-Lojasiewicz (PL) objectives, matching first-order interpolation rates up to a factor $d$. For strongly convex and PL objectives, our NFE guarantees depend on the batch size $m$, up to a constant factor, only through $DL_{\\mathrm{ES}} + (m-1)B$, where $D = Θ(d)$ and $L_{\\mathrm{ES}}$ is an expected-smoothness constant. When $L_{\\mathrm{ES}} \\le nL$, which holds for convex components, this yields a critical batch size $m_{\\mathrm{crit}} = DL_{\\mathrm{ES}}/B$, below which the guaranteed NFE barely depends on $m$ and above which it grows linearly. The single-sample choice $m = 1$ is a safe default: its guarantee is within a factor $1+(4d)^{-1}+\\mathcal{O}(d^{-2})$ of that of the best batch size, and within $d/(d-1)$ when $L_{\\mathrm{ES}} > nL$, whereas that of the full batch can be $1+Θ(n/m_{\\mathrm{crit}})$ times worse, a penalty that a worst-case lower bound shows to be intrinsic to constant-step ZO-SGD, up to a constant factor, in the strongly convex case. Without interpolation, the guarantee of $m = 1$ stays within a factor $d/(d-1)$ of that of the best batch size in the strongly convex case. We also show that sharing a single direction across the mini-batch, as in MeZO, divides the critical batch size of our guarantees by $D$. Experiments on synthetic problems, including a non-convex PL objective, are consistent with these predictions.",
+  "published": "2026-12-15",
+  "authors": [
+   "Killian Guillaume",
+   "Julien Chhor"
+  ],
+  "cats": [
+   "stat.ML",
+   "cs.LG",
+   "math.OC"
+  ],
+  "score": 16.0,
+  "topic": "scaling_law",
+  "hit": [
+   "critical batch size"
+  ]
+ },
+ {
+  "id": "2612.23884",
+  "title": "Initializing Kolmogorov-Arnold Networks by Weight-Space Programming",
+  "abstract": "Kolmogorov-Arnold Networks (KANs) learn a univariate function on every edge, and where their training ends depends strongly on where it starts. Rigas et al.\\ showed this dependence and improved training by choosing the scale of the initial weights, which they linked to a well-conditioned neural tangent kernel (NTK). A scale, however, carries no information about the target, so every random start must still find the univariate pieces the target is made of. We instead initialize KANs by weight-space programming (WSP): a large language model (LLM) sees 40 samples of the target and writes all KAN weights in one reply, without tools or gradients, and standard training starts from these weights. In exploratory experiments on 57 random compositions generated for this study, with 100 training points, WSP initialization makes KAN training more reliable. Under L-BFGS, 2\\% of written runs end above half the error of a constant predictor, against 10\\% from the \\texttt{pykan} default and 13--27\\% from our reimplementation of the schemes of Rigas et al., and a single written start ends at 1.09$\\times$ the error of the best of ten random restarts (95\\% CI [0.74, 1.61]), so neither is clearly better. Under Adam, the optimizer Rigas et al.\\ used, it beats that best of ten (0.36$\\times$). KANs are also easier to write than MLPs: in a pre-registered contrast at equal parameter count and equal structural information, written KANs have 0.71$\\times$ the error of written MLPs before training; after training, both with L-BFGS, WSP-initialized KANs have 0.11$\\times$ the error of WSP-initialized MLPs (exploratory).",
+  "published": "2026-12-15",
+  "authors": [
+   "Tomoyasu Shimada",
+   "Shogo Sato",
+   "Kazuhiko Murasaki",
+   "Takashi Sano"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI"
+  ],
+  "score": 15.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "olmo"
+  ]
+ },
+ {
+  "id": "2612.24853",
+  "title": "How recurrent networks learn from many patterns: a forward-backward dynamical mean-field theory",
+  "abstract": "Recurrent networks learn by reshaping the weights that govern their dynamics, and how they do so, when the number of training patterns is comparable to the number of neurons, has remained beyond the reach of existing theories. In this work, we develop a dynamical mean-field theory of Bayesian learning in this regime. For linear networks trained on sequences of T steps, learning is described by a single T x T matrix, the covariance of the readout weights carried backward through the dynamics, whose size does not depend on the number of patterns. This matrix is determined by a forward-backward self-consistency that balances the fit to the targets against the cost of generating these back-propagated readouts with the same recurrent weights at every step. Our theory explains how learning imprints a low-rank structure on the full-rank recurrent weights, predicts this structure together with the generalization error, and for linear units gives the exact distribution of this covariance at any finite number of neurons. Good generalization does not require outliers in the spectrum of the recurrent weights, since the learned time scales can also stay hidden in its random bulk. Further, through a Gaussian equivalence on the given training data, we extend the theory to nonlinear networks. Several earlier approaches to linear recurrent networks and to deep feedforward networks are recovered as special cases.",
+  "published": "2026-12-15",
+  "authors": [
+   "Mauricio Diaz-Ortiz",
+   "Christian Keup",
+   "Pietro Rotondo",
+   "Alessandro Ingrosso"
+  ],
+  "cats": [
+   "cond-mat.dis-nn",
+   "cond-mat.stat-mech",
+   "q-bio.NC"
+  ],
+  "score": 14.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "mean-field theory",
+   "generalization error"
+  ]
+ },
+ {
+  "id": "2612.24072",
+  "title": "MIND-EEG: Scaling EEG Foundation Models with 800k Hours of Heterogeneous Data",
+  "abstract": "Whether electroencephalography (EEG) foundation models (FMs) improve consistently with increasing pretraining data and model capacity remains an open question. Recent benchmarks support the benefits of data scaling but reveal no consistent relationship between parameter count and downstream performance across existing models. Here, we introduce MIND-EEG, a topography-aware EEG FM, and demonstrate favorable scaling along both dimensions. We pretrain MIND-EEG on approximately 800,000 hours of heterogeneous EEG data from 353 datasets, constituting, to our knowledge, the largest reported multi-domain pretraining corpus for a general-purpose EEG FM. Across 20 downstream datasets and 20 comparison models, MIND-EEG achieves the highest performance of both cross-subject and within-subject evaluations. Scaling experiments reveal that increasing pretraining data from 56k to 800k hours improves cross-subject balanced accuracy by 3.5\\%, while increasing model capacity from 18M to 108M parameters improves balanced accuracy by 5.1\\%. These gains demonstrate that both larger pretraining datasets and greater model capacity can strengthen downstream generalization. Together, our findings establish large-scale heterogeneous pretraining as an effective approach to EEG representation learning and provide empirical support for further scaling EEG FMs. We will release the code and pretrained checkpoints to support reproducible evaluation and further investigation of EEG scaling at https://mind.eeg.fm.",
+  "published": "2026-12-15",
+  "authors": [
+   "Zhige Chen",
+   "Zehao Liu",
+   "Chengxuan Qin",
+   "Rui Yang",
+   "Kay Chen Tan",
+   "Jibin Wu"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 12.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "pretraining data",
+   "checkpoint",
+   "downstream performance",
+   "pretraining corpus"
+  ]
+ },
+ {
+  "id": "2612.24366",
+  "title": "HotSwap-VLM: Adaptive Token Reactivation via Dynamic Masking for Video-LLMs Under Extreme Compute Budgets",
+  "abstract": "Video large language models process a massive number of visual tokens, incurring high prefill costs. This can be mitigated by pruning less important visual tokens. However, existing training-free compression methods suffer from a large accuracy drop: pre-LLM compression prunes tokens without considering their relevance to the question, while in-LLM compression risks removing important tokens based on unreliable text-to-image attention in early decoder layers. In this paper, we propose HotSwap-VLM, a dynamic token masking method that substantially reduces in-LLM computation while keeping a larger pre-LLM token pool under the same compute budget. Instead of permanently removing low-attention visual tokens, HotSwap-VLM retains them as cold tokens and re-evaluates their importance for their reactivation as hot tokens. At each layer, cold tokens are removed from the query to reduce their associated FLOPs, while their contributions are considered via key-value paths. Also, the hidden states at cold token positions are estimated using the state changes of hot tokens to minimize the accuracy loss. Across three models and six baselines, HotSwap-VLM achieves the highest benchmark-average accuracy at every budget from 1% to 10% of dense prefill FLOPs. On LLaVA-Video-7B at an extreme 1% budget, it retains 87.6% of dense-model accuracy, whereas the best baseline retains 81.6%. At the same budget, HotSwap-VLM achieves a 29.2x speedup in LLM prefill latency over the dense model on MLVU.",
+  "published": "2026-12-15",
+  "authors": [
+   "Seunghun Lee",
+   "Junsang Park",
+   "Duhyeon Kim",
+   "Dahoon Park",
+   "Kyonghwan Jin",
+   "Jaeha Kung"
+  ],
+  "cats": [
+   "cs.CV",
+   "cs.AI"
+  ],
+  "score": 12.0,
+  "topic": "scaling_law",
+  "hit": [
+   "compute budget"
+  ]
+ },
+ {
+  "id": "2612.24538",
+  "title": "Dimension-Uniform Sharpness in Rényi Entropy Power Inequalities",
+  "abstract": "We establish the dimension-uniform sharpness of two forms of the Rényi entropy power inequality. For Rényi orders $1<r<\\infty$, we construct asymptotically extremizing sequences using uniform densities on Euclidean balls of suitable radii. For $0<r<1$, we use radial exponential densities to establish sharpness for inputs with full-dimensional log-concave densities. In both Rényi order regions, neither of the two forms of the Rényi entropy power inequality admits equality in any finite dimension, and the constructions above approach equality as the dimension grows.",
+  "published": "2026-12-15",
+  "authors": [
+   "Hao Wu",
+   "Yonglong Li"
+  ],
+  "cats": [
+   "cs.IT",
+   "math.PR"
+  ],
+  "score": 12.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "sharpness"
+  ]
+ },
+ {
+  "id": "2612.24419",
+  "title": "Spectral and Directional Approximation in Sparse Variational Gaussian Processes",
+  "abstract": "How many inducing variables does it take to approximate a Gaussian process posterior once the data are known? Under Gaussian noise, a single inducing subspace must capture a spectrum and approximate a vector. Let $L$ be the spectral mass missed by this subspace when each eigenvalue $λ$ of the noise-scaled covariance is weighted by $λ-\\log(1+λ)$. Let $d$ be the distance of the posterior mean to the subspace in the posterior precision norm. We show that twice the optimal reverse Kullback--Leibler divergence lies between $L+d^2$ and $2L+d^2$, with both constants sharp. For noiseless inducing variables, $d$ is the largest error in a predictive mean over all linear queries of unit exact posterior variance. If the inducing variables can be arbitrary linear functionals chosen after observing the data, one real scalar beyond the covariance budget always suffices. With point evaluations, even a mean of tensor rank one can require as many inducing sites as there are observation sites. In a two-output Szegő process, varying the response alone gives exact separations at fixed covariance and tolerance. For integrated prior variance on a narrow band, sampling the outputs together can nearly double the cost. On six interconnect models, using the response in greedy point selection reduces posterior divergence in every case despite a larger covariance loss.",
+  "published": "2026-12-15",
+  "authors": [
+   "Huaiqi Xun"
+  ],
+  "cats": [
+   "cs.LG",
+   "stat.ML"
+  ],
+  "score": 10.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral",
+   "eigenvalue"
+  ]
+ },
+ {
+  "id": "2612.24439",
+  "title": "Multivariate Functional Approximation Neural Networks",
+  "abstract": "We present the Multivariate Functional Approximation Neural Network (MFANN), an architecture that combines the principles of multivariate functional approximation (MFA) with iterative optimization techniques from the neural network literature. MFA is a data modeling, compression, and visualization tool that uses the tensor product of B-spline functions to build continuous and differentiable representations of input data. We extend MFA to a stochastic, mini-batch optimization setting, periodically updating spline-based models rather than numerically solving for the representation. MFANN maintains the sparsity and finite support of MFA while enabling the stochastic mini-batch training used for neural networks. Our analyses show that MFANN models can competitively fit complex analytical functions and real-world scientific data, while exhibiting a distinctive spectral bias and locality induced by the underlying splines. We further show that MFANN is less prone to overfitting and to forgetting under shifts in its training data, both problems common to implicit neural representations.",
+  "published": "2026-12-15",
+  "authors": [
+   "Daniel Grzenda",
+   "David Lenz",
+   "Kyle Chard",
+   "Ian Foster",
+   "Tom Peterka"
+  ],
+  "cats": [
+   "cs.LG",
+   "stat.ML"
+  ],
+  "score": 6.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral",
+   "spectral bias"
+  ]
+ },
+ {
+  "id": "2612.23864",
+  "title": "Warnan: Large-Scale Nepali Language Adaptation through Continual Pretraining and Instruction Tuning",
+  "abstract": "Despite their multilingual capabilities, large language models (LLMs) continue to underperform on low-resource languages such as Nepali, which is spoken by over 30 million people. In this work, we investigate the effectiveness of large-scale parameter-efficient continual pretraining (CPT) for low-resource language adaptation. We introduce Warnan, a family of Nepali-adapted LLMs comprising Warnan-Lite (12B) and Warnan-Large (31B). We construct a deduplicated corpus of 12.14B Nepali tokens and select Gemma 4 as our base model family following a comparative tokenizer analysis. We perform LoRA-based CPT followed by supervised instruction tuning on 120K samples spanning question answering, summarization, and English-to-Nepali translation. At both model scales, CPT reduces held-out Nepali bits-per-byte by approximately 31%, improves Nepali Global-MMLU accuracy by 2.3 percentage points and NeCCo accuracy by 2.5-3.5 percentage points, while reducing English MMLU accuracy by less than one percentage point. Both instruction-tuned models outperform their official Gemma 4 counterparts in chrF++ and LLM-based evaluation scores across all three tasks. Controlled ablations establish the contribution of CPT to downstream performance and characterize the effect of LoRA rank. A human preference study involving 20 native Nepali speakers further supports these findings, with Warnan-Large preferred in 418 of 600 judgments across 30 questions. Finally, FP8 and INT4 quantization reduce checkpoint size by up to 3.3x with limited degradation in downstream performance. Our results demonstrate the effectiveness of large-scale parameter-efficient continual pretraining for improving low-resource language capabilities while largely preserving existing English knowledge as measured by MMLU.",
+  "published": "2026-12-15",
+  "authors": [
+   "Sagar Giri",
+   "Haitz Sáez de Ocáriz Borde",
+   "Saksham Sapkota",
+   "Yash Raj Shrestha",
+   "Prashnna K Gyawali",
+   "Binod Bhattarai"
+  ],
+  "cats": [
+   "cs.CL"
+  ],
+  "score": 5.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "mmlu",
+   "checkpoint",
+   "downstream performance"
+  ]
+ },
+ {
+  "id": "2612.23764",
+  "title": "Last-iterate convergence of non-convex online SGD with dependent data",
+  "abstract": "Stochastic gradient descent (SGD) is usually analyzed under the assumption that data samples are independent and identically distributed. In practice, however, samples collected over time are often correlated, which can bias stochastic gradients and slow down the training process. We study online SGD for non-convex optimization problems when the data follow a temporally dependent $φ$-mixing process. Our analysis explains how the sampling strategy, the rate at which data correlations decay, and the optimization dynamics together determine last-iterate convergence. In particular, we investigate how subsampling and mini-batch sampling methods mitigate the effects of data dependence and how their effectiveness depends on the mixing rate.",
+  "published": "2026-12-15",
+  "authors": [
+   "Jing An",
+   "Xirui Liao",
+   "Zihao Ma"
+  ],
+  "cats": [
+   "cs.LG",
+   "math.OC",
+   "stat.ML"
+  ],
+  "score": 4.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "optimization dynamics"
+  ]
+ },
+ {
+  "id": "2612.23851",
+  "title": "Multi-Step Data Forging and Sequential Auditing for Machine Unlearning",
+  "abstract": "Machine unlearning seeks to remove the influence of designated training data from an already trained model. Since retraining can be costly and may change the model, a provider may be perversely incentivized to retain the original model while presenting false evidence of unlearning. Data forging enables such deception by replacing the designated data in a reported training trajectory with other samples that produce nearly the same model. We study $k$-step forging, where replacement samples generate $k$ stochastic gradient descent updates that may depart from the original parameter trajectory, creating the appearance of removing the data point, before returning to the original trajectory. We bound the volume of the set of data sequences that achieve this return using a second variation matrix $\\mathbf{M}_k$ associated with the map from data sequences to the parameter obtained after $k$ updates. Under smoothness assumptions and a uniform lower bound $γ_k>0$ on at least $q_k$ singular values of $\\mathbf{M}_k$, we show that this set has relative volume at most $C_{k,γ_k}ε^{q_k/2}$ in a compact domain, where $ε$ is the tolerance on the parameter discrepancy. This yields a bound on the probability of successful forging by random sampling that decreases as $ε$ tends to zero. These estimates motivate a sequential audit that accumulates evidence whenever the reported parameter trajectory lies unusually close to the original trajectory and raises an alarm when this evidence crosses a threshold. We show how to calibrate the audit so that, under independent sampling from the data distribution, the probability of any alarm over a prescribed finite horizon is at most a chosen level. Finally, we give classes of losses satisfying our singular value assumption.",
+  "published": "2026-12-15",
+  "authors": [
+   "Yuan Hui",
+   "Rishabh Dixit",
+   "Rayan Saab"
+  ],
+  "cats": [
+   "stat.ML",
+   "cs.LG"
+  ],
+  "score": 3.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "singular value"
+  ]
+ }
+]
