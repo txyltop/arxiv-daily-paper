@@ -1,0 +1,311 @@
+[
+ {
+  "id": "2612.25899",
+  "title": "Two-Sided Excess-Risk Bounds and Scaling Properties for Pretraining with One-Block Causal Transformers",
+  "abstract": "Scaling laws provide a fundamental framework for understanding and guiding the pretraining of large language models (LLMs). However, existing theoretical studies often focus on simplified models, regression regimes, specific data distributions, or generalization bounds that increase with model size, leaving open how the excess risk of next-token prediction decreases jointly with parameter count and sample size. We address this question by analyzing one-block causal transformers equipped with pre-LayerNorm and rotary positional embeddings. The key idea is to relate the approximation capabilities of transformers under a finite parameter budget to the probability distribution of contexts. We first establish distribution-dependent upper and lower bounds for general data distributions, showing that the expected excess risk tends to zero as both parameter count $P$ and sample size $N$ increase. We then specialize our analysis to Markov distributions of order at most $r$ whose average input-token frequencies follow a Zipf law with exponent $s>1$, deriving explicit scaling exponents $α=(s-1)/(2r)$ and $β=(s-1)/(s+r-1)$ for the parameter and sample-size upper bounds, respectively. Finally, we extend our analysis to approximate empirical risk minimization over a suffix-dependent transformer class with parameter norm bounds independent of $P$ and $N$, recovering the same scaling exponents up to smoothing and optimization errors. Our results provide a theoretical foundation for scaling properties in transformer-based language-model pretraining.",
+  "published": "2026-12-16",
+  "authors": [
+   "Junqing Cao",
+   "Xiao-Shan Gao"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI"
+  ],
+  "score": 19.0,
+  "topic": "scaling_law",
+  "hit": [
+   "scaling law",
+   "scaling laws",
+   "scaling exponent"
+  ]
+ },
+ {
+  "id": "2612.27067",
+  "title": "MolmoWeb2: Advancing Open Visual Web Agents with Reinforcement Learning",
+  "abstract": "Web agents automate complex online workflows by directly operating a web browser. The strongest agents today are built on proprietary models behind closed APIs, and the few open alternatives do not release the full details of their training procedures, leaving practitioners without a clear picture of what drives performance. To address this gap, we present MolmoWeb2, a family of fully open visual web agents at 2B, 4B, 9B, and 27B parameters that sits on the Pareto frontier of size and performance. MolmoWeb2-27B is competitive with GPT-6.2 Astra and Fable 5.2, reaching 75.3% on Online-Mind2Web and perfectly solving 46.0% of tasks on the long-horizon Odysseys benchmark, while MolmoWeb2-2B, the smallest released web agent, needs 8GB of GPU memory and runs on consumer hardware. We analyze every stage of the recipe: training data, harness design, supervised fine-tuning (SFT), reinforcement learning (RL), and safety. RL on live websites drives the largest gains. An asynchronous training loop with a single-call LLM judge as reward makes each RL step about 3x faster than the synchronous OpenWebRL loop it builds on, and RL fixes the main failure modes of the SFT model: repetition loops drop by up to 3.7x, and the agent finishes with an answer far more often (64.7% to 84.2% on DeepShop) while requiring fewer steps. RL also brings out behaviors SFT does not: the agent backtracks to recover from mistakes and reasons 3-4x more per step, lifting the 27B model from 32.7% to 41.6% on WebTailBench2. Safety is cheap to add and robust to RL: a small amount of refusal data in SFT is enough for the 2B model to refuse 96.7% of harmful tasks on WebTailBench-Refusals, and RL, which rewards task success alone, lowers this rate only slightly. We release the final models, intermediate checkpoints, data, and code, along with a Chrome extension for running MolmoWeb2 directly in the browser.",
+  "published": "2026-12-16",
+  "authors": [
+   "Peter Sushko",
+   "Guang Yang",
+   "Mingqian Zheng",
+   "Shakti Senthil",
+   "Zixian Ma",
+   "Harsh Trivedi",
+   "Taylor Blanton",
+   "Taira Anderson",
+   "Ranjay Krishna",
+   "Noah A. Smith",
+   "Ashish Sabharwal",
+   "Pradeep Dasigi"
+  ],
+  "cats": [
+   "cs.AI",
+   "cs.LG"
+  ],
+  "score": 17.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "checkpoint",
+   "olmo",
+   "intermediate checkpoints"
+  ]
+ },
+ {
+  "id": "2612.27209",
+  "title": "Optimal complex eigenvalue shrinkage for cleaning asymmetric covariance matrices and time-series data",
+  "abstract": "Obtaining the best estimate of the temporal correlations of fluctuating variables is a central problem across the quantitative sciences. However, in the study of complex systems of many correlated components (e.g. complex ecosystems, gene regulatory networks, neural networks, or financial markets) the number of measured quantities often rivals the number of samples, and inference efforts become prone to the `curse of dimensionality', whereby sampling noise obscures underlying patterns in the data. To remedy this situation, we develop a new covariance matrix `cleaning' technique for the time-lagged covariance matrix. Our method exploits the high-dimensionality of the system to de-noise empirical time-lagged (or otherwise asymmetric) covariance matrices using a fully general formula that is completely agnostic of the ground truth. We thus extend the notion of optimal eigenvalue shrinkage to complex eigenvalues for the first time. We demonstrate the efficacy of our method by inferring the model parameters of a simulated Ornstein-Uhlenbeck process from limited samples. We also examine temporal cross-correlations in volatilities obtained from the S\\&P500 and Wikipedia page-view data. We therefore show how random matrix theory techniques can significantly improve inference and data analysis involving time-series data.",
+  "published": "2026-12-16",
+  "authors": [
+   "Joseph W. Baron",
+   "Pietro Valigi",
+   "Tim Rogers"
+  ],
+  "cats": [
+   "cond-mat.dis-nn"
+  ],
+  "score": 15.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "eigenvalue"
+  ]
+ },
+ {
+  "id": "2612.26327",
+  "title": "Structural Limits of Parallel Search in Continuous Chain-of-Thought",
+  "abstract": "We introduce a unified theory of single-vector continuous-thought recurrence in Transformers to resolve an apparent contradiction in the 2025--2026 latent-reasoning literature. Constructive analyses prove that continuous thoughts can execute parallel breadth-first search by superposition and learn it under gradient flow, whereas empirical audits report single-threaded collapse, mixture washout, or width-limited search restricted to models trained from scratch. We show that these findings occupy distinct boundary regimes of one structural mechanism governed by two walls: a geometric capacity ceiling of order $d/\\ln n$ with absorbing false positives, and three coupled laws of the column-centered bilinear attention operator $\\Mt = ΠU^{\\top} K^{\\top} Q U$. Law~I proves an exact shift-invariant coverage--interference conservation law unifying head-dimension and representation-anisotropy bottlenecks, showing that $H$ heads ($Hh = d$) cannot remove interference whenever $|\\Voc| > d + H$. Law~II proves $\\keff/k \\convp e^{-c^2}$ directly on uniform spherical codes without Gaussian surrogates and closes the Softmax filtering window under bounded kurtosis, while Law~III proves that once $|\\Voc| > h + 1$, answer-level supervision drives $β(t) \\to \\infty$ and $\\keff(t) \\to 1$ even below the static window, full-frontier supervision stalls at a finite Pareto equilibrium, and bypassing condensation via depth requires $L = Ω(k)$ serial peeling layers. Existing measurements on shortcut-free graphs, permuted-label ProsQA, and pretrained Pythia and Qwen2.5 models ($\\reff \\in [15, 24]$) align with all three laws, closing single-vector parallel search at $|\\Voc| > d$, establishing causal evaluation criteria, and isolating single-path compression and multi-vector memory as the regimes that remain open.",
+  "published": "2026-12-16",
+  "authors": [
+   "Dinh Minh Hai",
+   "Pham Tien Kha"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI"
+  ],
+  "score": 14.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "anisotropy",
+   "isotropy",
+   "superposition"
+  ]
+ },
+ {
+  "id": "2612.26644",
+  "title": "Time Is a Rotation: JEPA with Unitary Spectral Dynamics for Multivariate Time Series",
+  "abstract": "Joint-embedding predictive architectures (JEPAs) learn representations by predicting one latent view from another, but existing time-series JEPAs use black-box predictors that cannot compose across horizons, are undefined between samples, and fail opaquely on stochastic data. We propose PhaseJEPA, a spectral JEPA that replaces the learned predictor with a closed-form unitary phase rotation $z \\mapsto e^{iωτ} z$ (optionally damped) on complex, frequency-indexed latents. Staying on the unit circle drives extrapolation: at 5x the training range, PhaseJEPA beats a matched damped diagonal state-space control by 2.6x and a dense linear generator by 6.1x. PhaseJEPA predicts at any continuous horizon, supports irregular sampling through a nonuniform discrete Fourier transform (NUDFT) set encoder, and recovers frequencies and lead-lag delays with no model order supplied. In the noiseless realizable setting, per-mode phase codes minimize prediction loss, and we observe an empirical rank law: effective rank (active latent dimensions) tracks the predictable components a window can resolve. Across nine training recipes on stochastic real data, regularizers shift effective rank ninetyfold without turning higher rank into downstream gains, graded against a randomly initialized encoder. Across 18 real and simulated systems, effective rank also serves as a method-specific diagnostic against linear baselines ($r = -0.68$): ambient data yield low-rank representations where linear baselines win, whereas on high-rank deterministic dynamics (Lorenz-96) PhaseJEPA achieves 2x lower error.",
+  "published": "2026-12-16",
+  "authors": [
+   "Gary Simethy",
+   "Daniel Ortiz-Arroyo",
+   "Petar Durdevic"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI"
+  ],
+  "score": 13.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral",
+   "effective rank"
+  ]
+ },
+ {
+  "id": "2612.25854",
+  "title": "Tensor Restriction and Next-Token Response in Power Law Graph Attention",
+  "abstract": "Power Law Graph Attention forms a query Gram matrix by contracting the token index. We use OpenAI's Euclidean and arithmetic tensor geometries to study how to recover $X^T Y$ from the polarized Gram map for matrices with $s\\ge 2$ rows and $d\\ge 3$ columns. For regrouped $N$-fold tensor powers with $N\\ge 1$, the minimum size of an index shared only by the first input and the output is $\\lceil(d^2/r)^N\\rceil$. Here $r=d(d+1)/2$ for ordinary polarization and one less after row centering. Real local linear maps and integer maps on rational coefficients attain this bound. In a final-layer head, we hold the last query, keys and values fixed and perturb the earlier query matrix in directions orthogonal to its column space. The first variation of next-token log odds vanishes. The mixed second variation is a linear image of the centered polarization. In the tied and untied decoders studied, $\\lfloor d/2\\rfloor+1$ prefixes are generically necessary and sufficient for full rank. In five PLDR-LLMs, we fitted one Gram direction per head on 64 validation prefixes of 128 tokens. On 64 test prefixes of the same length, recomputing the centered-logit derivative along this direction retained a median 87.21% of squared derivative energy across 70 heads. On the eighth target sampled per test article, a lower-cost tensor fitted on test retained more energy for one head. Freezing the full map at its validation mean gave a median gain of -0.64% over predicting zero. Reusing the validation mean operator and mean tangent while recomputing attention and the suffix derivative gave 86.37% median gain. At 512 tokens with the same 64 targets and rotary positions restarting at zero, reusing the unscaled 128-token tangent gave negative gains on 69 of 70 heads. Halving the predictions post hoc gave positive gains on all 70. These local measurements do not estimate generation accuracy.",
+  "published": "2026-12-16",
+  "authors": [
+   "Burc Gokden"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.CL"
+  ],
+  "score": 12.0,
+  "topic": "scaling_law",
+  "hit": [
+   "power law"
+  ]
+ },
+ {
+  "id": "2612.26251",
+  "title": "The Geometric Origin of Grokking: Accelerating Generalization via Active Structural Reorganization",
+  "abstract": "Grokking, the phenomenon where models suddenly generalize long after overfitting training data, remains a puzzling challenge in neural network dynamics. Through mechanistic analysis, we find that this transition is fundamentally driven by a structural reorganization of token representations, with the onset of grokking entailing a shift toward a well-defined geometry, and reveal the model's distinct understanding of data's dual characteristics. Building on these geometric insights, we propose R2G (Repel-to-Grokking) Loss, an active intervention that reshapes the representation manifold by enforcing structural repulsion. The versatility of R2G is empirically validated in both algorithmic and linguistic tasks, while our theoretical analysis and ablation studies jointly demonstrate that angular reorganization is the primary driver of grokking. Our work offers a novel mechanistic perspective on the evolution of grokking and provides a useful tool for enhancing model efficiency and reliability.",
+  "published": "2026-12-16",
+  "authors": [
+   "Kefei Tao",
+   "Zhang Zhang",
+   "Mingze Qi",
+   "Xiaojun Duan"
+  ],
+  "cats": [
+   "cs.LG",
+   "stat.ML"
+  ],
+  "score": 12.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "grokking"
+  ]
+ },
+ {
+  "id": "2612.26494",
+  "title": "Q-MORBO-Mix: A Hybrid Quantum-Classical, GPU-Accelerated Framework for High-Dimensional, Low-Data, Mixed-Variable Multi-Objective Bayesian Optimization",
+  "abstract": "Expensive engineering simulations in aerospace, turbomachinery, and computer experiments frequently combine heterogeneous mixed variables (continuous, ordinal integer, unordered categorical, and binary), non-convex multi-objective Pareto fronts, dimensionalities D = 2-200+, and tight budgets (N = 10-100). Existing Bayesian optimization (BO) and QUBO methods fail when all six demands coexist due to high-dimensional distance concentration, bit explosion from binary-expanding continuous coordinates, O(2^n) statevector QAOA memory walls, and non-convex Pareto omission under linear scalarization. We introduce Q-MORBO-Mix, a unified PyTorch CUDA framework integrating: (i) a four-type variable space with a Mercer-PSD three-scale mixed kernel under dimension-scaled LogNormal priors (DSP-MixedGP) and an automatic Bayesian Factorization Machine (BFM-QUBO) branch for D_disc >= 100; (ii) parallel dual-space (Euclidean + Hamming) trust regions; (iii) two-stage decoupled acquisition pairing normalized Augmented Tchebycheff batch QUBO solving with GPU projected Adam continuous refinement, feasibility repair, and exact qLogNEHVI/qLogNParEGO screening with Phase-I recovery; and (iv) a ComputeRouter spanning CPU small-sample GP fitting (N <= 128), GPU Exact Enumeration (n <= 16), CUDA Simulated Bifurcation (16 < n <= 4096), and VRAM-guarded QAOA/Sub-QUBO plugins. Across a B1-B9 suite (14 benchmarks, 8 seeds) on an NVIDIA GeForce RTX 3090, Q-MORBO-Mix passes 9/9 gates (0 crashes, 0% duplicates), outperforms BoTorch on 4D ZDT1/ZDT2 (+5.0%/+9.1%) and ctGP on 5D mixed design (+3.7%), boosts HV by +46.1% (200D) and +21.3% (80D 4M mixed), cuts evaluations by 61.9% vs random search (ratio 0.381), and delivers up to 21.3x GPU-SB speedup (0.00% median gap to exact/best-found; up to 2.13% over CPU-SA) within 24.0 MB default B1-B9 peak VRAM (1316 MB / 1.29 GiB under 8192-cand. stress).",
+  "published": "2026-12-16",
+  "authors": [
+   "Shang-Chih Lin",
+   "Ray-Bing Chen",
+   "Chih-Yung Wu"
+  ],
+  "cats": [
+   "cs.LG",
+   "quant-ph"
+  ],
+  "score": 8.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "high-dimensional"
+  ]
+ },
+ {
+  "id": "2612.26074",
+  "title": "Waiting-time tails and the long-lag memory kernel of renewal-driven systems",
+  "abstract": "The master equation of a system driven linearly by a zero-mean stochastic forcing has a memory kernel whose coefficients are the totally time-ordered cumulants of the forcing. For intermittent forcing with independent amplitudes and durations, these cumulants separate exactly into Boolean cumulants of the jump law and renewal weights, and for power-law waiting times they are known to cross over at long lags to the moments of the jump law. We ask which property of the waiting-time law governs the crossover, and which closure of the kernel a slow dynamics requires. At fourth order one index of the renewal process decides both: its long-lag limit the first, its average over lags the second. An exact identity expresses this index through histories in which two epochs tile the observation span, and a residual-time representation extends it to all orders. Stretched-exponential waiting times, although their correlation time is finite, cross over at all orders; exponential tails, including phase-type laws, return to the Boolean structure when the renewal process relaxes faster than a long epoch ends, and need not have a limit otherwise. The crossover is thus a signature of heavy tails, not of long memory. For slow dynamics and a finite fourth moment of the waiting time, the averaged index, an explicit combination of its first four moments, decides whether the moment-weighted or the Boolean kernel is the better closure, as an exactly solvable model confirms. The two criteria differ: a stretched exponential can cross over while the Boolean closure remains preferable.",
+  "published": "2026-12-16",
+  "authors": [
+   "Marco Bianucci",
+   "Riccardo Mannella"
+  ],
+  "cats": [
+   "cond-mat.stat-mech",
+   "math-ph",
+   "math.ST",
+   "stat.OT"
+  ],
+  "score": 7.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "solvable model"
+  ]
+ },
+ {
+  "id": "2612.25743",
+  "title": "Numeral Base Determines the Fourier Features of Language Models",
+  "abstract": "If a language model were trained on text with numbers written in a different base, how would it represent them? Typical language models are trained on base-10 numbers and learn representations that consist of Fourier features with periods matching this numeral base, i.e., 10, 5, 10/3, 10/4, and 2. We investigate how the numeral base in data influences the learned representations of numbers by rewriting every number in a pretraining corpus to be expressed in an alternative base. For each alternative language model, we (1) input an addition problem, (2) identify subspaces in the residual stream that contain the harmonics of the sum, and (3) patch in counterfactual representations from a different addition problem. For example, to replace a sum in a base-7 language model we patch subspaces for Fourier representations of periods 7, 7/2, and 7/3. Across the bases 6, 7, 8, 9, and 10, we find that patching the full harmonic family gives the strongest control over which sum the model outputs. We identify a sparse set of MLP neurons (about 1% per layer) by their contributions to the sum's Fourier harmonics and patch their activations to control the predicted digit in all five models. Finally, we leverage our analysis to understand how models implement a \"carry\" operation, and find that when the sum of the units digits reaches the base, the phase encoding the next digit shifts to reflect the carry. Together, our results provide a demonstration of how pretraining data shapes the representations learned by language models.",
+  "published": "2026-12-16",
+  "authors": [
+   "Alper Yıldırım",
+   "Patrick Lutz",
+   "Atticus Geiger"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI",
+   "cs.CL"
+  ],
+  "score": 7.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "pretraining data",
+   "pretraining corpus"
+  ]
+ },
+ {
+  "id": "2612.26069",
+  "title": "Multi-Dimensional Graph Fourier Transform on the Cartesian Product of Directed Graphs",
+  "abstract": "This paper develops multidimensional Graph Fourier Transforms (GFTs) for signals defined on the cartesian product of directed graphs. Such signals arise in numerous real-world applications, including video data, sensor time series, traffic networks, recommendation systems, and climate data. Unlike conventional GFTs, which provide one-dimensional and sometimes multivalued spectral representations, the proposed transforms yield multidimensional frequency representations that capture directional frequency characteristics along each factor graph. By employing the Hermitian Laplacian, Hermitian random walk Laplacian, and the algebraic structure of Cartesian product graphs, the proposed framework facilitates efficient spectral analysis, filtering, and comparative studies between SVD-based GFTs and Hermitian Laplacian-based GFTs for graph signals.",
+  "published": "2026-12-16",
+  "authors": [
+   "Mukesh Chandra Karmi",
+   "Nabin Kumar Sahu"
+  ],
+  "cats": [
+   "stat.ML",
+   "math.FA",
+   "math.SP"
+  ],
+  "score": 6.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral analysis",
+   "spectral"
+  ]
+ },
+ {
+  "id": "2612.26415",
+  "title": "Two-Time-Scale Weight Adaptation and Evolutionary Genome Search for Pareto Front Coverage",
+  "abstract": "Many problems in science and engineering require minimising several conflicting objectives at once. Where gradients are available, as in multi-task learning, preference alignment and adjoint-based design, scalarisation reduces the vector problem to a family of weighted sub-problems that gradient methods can solve. The difficulty then moves to the weights: the distribution that spreads solutions evenly over the Pareto front is induced by a solution map that is non-injective and often discontinuous. We propose TWARD (Two-time-scale Weight Adaptation and Repulsion Descent), a gradient-based method for multi-objective optimisation. Placing the weights so that their solutions cover the front is a bilevel problem. Two time scales replace it with one loop, in which the weights move slowly enough for the decision variables to track them. On the fast scale, the decision variables descend an entropic reference-point scalarisation: a smoothed Tchebycheff achievement function whose reference point is set by the logarithm of the weights, with sharpness controlled by a parameter $τ$. On the slow scale, entropic mirror descent moves the weights on the simplex under a repulsion measured between solutions in objective space. Inverting the scalarisation, rather than the solution map, turns that repulsion into a closed-form weight update. Where a single gradient flow stays on one connected piece of the front, an evolutionary outer loop searches the $m$-dimensional scalarisation genome $(λ,τ)$. At a matched budget of Jacobian evaluations, TWARD or its inner solver attains the best IGD on most of the synthetic benchmarks we compare with gradient-based baselines, with the largest margins on disconnected and degenerate fronts, and it remains competitive on two neural-network tasks.",
+  "published": "2026-12-16",
+  "authors": [
+   "Rafael Athanasiades",
+   "Andrew B. Duncan"
+  ],
+  "cats": [
+   "stat.ML",
+   "cs.LG"
+  ],
+  "score": 6.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "gradient flow",
+   "sharpness"
+  ]
+ },
+ {
+  "id": "2612.27038",
+  "title": "The Density of Yule's Nonsense Correlation",
+  "abstract": "The Pearson correlation of two independent random walks does not concentrate near zero as the walks grow long. It stays widely dispersed and often large, an effect Yule called nonsense correlation. Its limit is the empirical correlation of two independent centered Wiener paths. The joint transform of the two integrated squares and the integrated product is known, as are the variance and moments of the limit, and its density has been approximated by fitted polynomials. This paper derives the density from the fact that these three quadratic functionals form a random matrix with a rotation-invariant law. The correlation is a function of the eccentricity of this matrix and an independent uniform angle, and the eccentricity is tied by an Abel transform to the ratio of the difference to the sum of two independent Cramer-von Mises variables. The density of the correlation is an elliptic-integral transform of the density of that ratio, and a convergent expansion in polynomials with rational coefficients and an inverse-square-root factor, whose coefficients have an explicit asymptotic form. A rearrangement of this expansion in cosines converges uniformly up to the ends. The even moments of the eccentricity are rational linear combinations of one and the odd zeta values. The same form holds for Gaussian walks of four or more samples. Near the ends the limiting density vanishes faster than any power, by an explicit law. For walks with correlated increments the density follows from the same eccentricity law, and at independence the limiting correlation carries finite Fisher information about the increment correlation.",
+  "published": "2026-12-16",
+  "authors": [
+   "Unnikrishna Pillai"
+  ],
+  "cats": [
+   "math.PR",
+   "math.ST"
+  ],
+  "score": 5.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "random matrix"
+  ]
+ },
+ {
+  "id": "2612.27133",
+  "title": "The Capacity of a One-Bit MIMO Channel Almost Never Has an Exact Expression: Non-Analyticity in the Power",
+  "abstract": "We study the capacity $C(H,P)$ of the MIMO channel with one-bit output quantization, $Y=\\mathrm{sign}(Hx+Z)$, with channel knowledge at the transmitter, as a function of the power $P$. We call a function an exact expression if it equals $C(H,\\cdot)$ on $(0,\\infty)$ and is real-analytic there; every formula that composes analytic functions inside their domains of analyticity, without case distinctions, is of this kind, and so are the known closed forms. We prove that for real channels that split into orthogonal blocks with simple largest singular values, and for complex channels under one further condition, an exact expression exists if and only if the rows of $H$ are orthogonal with equal norms. This covers almost every channel matrix with at least two rows. The proof determines the optimal input at low power, continues it to all powers by a parity argument based on Sullivan's theorem on the local Euler characteristic of real-analytic sets, and contradicts a high-power bound. On the remaining set of measure zero we give a criterion for single channels and settle five of them by validated numerics. We show that an analytic capacity would force the optimal constellation to lose mass points at some power, and for channels with three rows we exclude this, under a uniqueness hypothesis, with a matrix inequality proved by interval arithmetic. Results proved by hand, proved with a computer, proved conditionally, and merely tested are kept strictly apart.",
+  "published": "2026-12-16",
+  "authors": [
+   "Ahmad Khan"
+  ],
+  "cats": [
+   "cs.IT"
+  ],
+  "score": 3.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "singular value"
+  ]
+ },
+ {
+  "id": "2612.25978",
+  "title": "Noise Warm-up and Confidence Calibration in Residual Networks",
+  "abstract": "Noise warm-up can improve calibration after supervised training, yet directly rescaling the initial output head can yield a larger gain. We study finite residual networks trained by population gradient flow, first on noise with uniform class targets and then on the task. Under local smoothness, we expand the expected calibration error in the scale of a bounded, centered, row-exchangeable random head with isotropic second moment. At second order, head contraction and representation displacement contribute separately. In a tanh network initialized with zero branch output matrices and scaled identity inner maps, Gaussian, uniform and Rademacher product laws with matching means and covariances induce the same leading contraction. Assume compact task support, uniform score and posterior margins and a positive feature signal. For a small activation scale, short supervised time and sufficiently small head, all three warm-ups reduce expected error relative to training without warm-up. They increase mean confidence in an underconfident regime while preserving predicted classes almost surely for each head in the support. Relative to direct rescaling by the common contraction factor, representation displacement raises expected error, least for Gaussian noise and most for Rademacher noise. Arbitrarily small smooth perturbations at fixed mean and covariance can further improve on Gaussian warm-up.",
+  "published": "2026-12-16",
+  "authors": [
+   "Yuzhong Cheng"
+  ],
+  "cats": [
+   "cs.LG",
+   "stat.ML"
+  ],
+  "score": 3.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "gradient flow"
+  ]
+ }
+]
