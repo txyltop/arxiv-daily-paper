@@ -1,0 +1,323 @@
+[
+ {
+  "id": "2612.29368",
+  "title": "A High-Dimensional Theory of PCA in Spatial Population Genetics",
+  "abstract": "Principal component analysis (PCA) is a central tool in genetics, used both to study population history and to adjust for population structure in genome-wide association studies. In a striking example, Novembre et al. (2008) obtained an approximate map of Europe by plotting the first two PC scores, although the data contained no explicit geographical information. While the observed spectra in such studies resemble those of spiked covariance models, it remains unclear how this spectral structure emerges from migration and genetic drift. We investigate this question through a spatial Wright--Fisher model with migration and mutation, a classical model in both population genetics and probability. Shared ancestry induces a complex dependence structure that is not captured by the standard spiked covariance model in random matrix theory. We show that the high-dimensional behavior of the sample covariance matrix depends on the mutation rate. For a fixed mutation rate and sufficiently rapid migration, the empirical spectral distribution converges to a scaled Marchenko--Pastur law. Above a critical threshold, outlier eigenvalues separate from the bulk, and the corresponding eigenvectors carry information about migration. For nearest-neighbor migration on a two-dimensional grid, the leading principal components retain geographic information. As the mutation rate vanishes, the spectral bulk collapses to zero. After rescaling, two distinct limiting non-Marchenko--Pastur laws arise, depending on the expected number of mutations per locus and generation. To our knowledge, this is the first high-dimensional analysis of the sample covariance matrix arising from a population-genetic model of genetic drift, migration, and mutation.",
+  "published": "2026-12-17",
+  "authors": [
+   "Michael J. Feldman",
+   "Saharon Rosset"
+  ],
+  "cats": [
+   "math.ST"
+  ],
+  "score": 31.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "random matrix",
+   "marchenko",
+   "spiked",
+   "empirical spectral distribution"
+  ]
+ },
+ {
+  "id": "2612.28397",
+  "title": "Replica approach to top-eigenvalue large deviations: localization transition in diluted Gaussian Wigner matrices",
+  "abstract": "We study the right large deviations of the largest eigenvalue $λ_{\\max}$ of $N \\times N$ Wigner matrices with diluted Gaussian entries, with a fixed dilution parameter $0<p\\leq 1$. The case $p=1$ corresponds to the classical Gaussian Orthogonal Ensemble (GOE). Using a functional version of the replica method, we obtain an explicit (parametric) expression for the rate function $I(x)$, defined by $\\mathrm{Prob}(λ_{\\max}\\simeq x)\\asymp \\mathrm{e}^{-NI(x)}$. For any $0<p<1$, we find that $I(x)$ coincides with the GOE rate function for $x<x_c(p)$, while a different branch emerges for $x>x_c(p)$. In the former regime, the eigenvector associated with $λ_{\\max}$ is delocalized, while in the latter a single component carries a finite fraction of its norm. This fraction jumps discontinuously from zero to a finite value at $x=x_c(p)$, where the rate function exhibits a discontinuity in its slope and becomes non-convex. We compute the transition point as well as the jump of the localized weight as a function of $p$. We also study in detail the limits $p\\to 0$ and $p\\to 1$, where we obtain nontrivial scaling functions. Finally, we show that, for this model, our replica-symmetric saddle-point equations coincide with the stationarity conditions of the rigorous variational formula recently obtained by Cook, Ducatez and Guionnet for sub-Gaussian random matrices, which we thus solve explicitly.",
+  "published": "2026-12-17",
+  "authors": [
+   "Davide Venturelli",
+   "Pierre Le Doussal",
+   "Grégory Schehr",
+   "Pierpaolo Vivo"
+  ],
+  "cats": [
+   "cond-mat.stat-mech",
+   "cond-mat.dis-nn",
+   "math-ph",
+   "math.PR"
+  ],
+  "score": 28.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "wigner",
+   "replica"
+  ]
+ },
+ {
+  "id": "2612.28447",
+  "title": "Robust Transmission Optimization for Multi-RIS-Assisted Cell-Free Networks via Operator-Valued Free Probability",
+  "abstract": "This paper investigates robust transmission optimization in multi-RIS-assisted cell-free networks under uplink-downlink channel uncertainty. To address the challenges posed by non-centered channels, complex spatial correlations, and multi-link coupling in ergodic SINR analysis, an asymptotic deterministic equivalent expression for the user ergodic SINR is derived using operator-valued free probability theory under the Weichselberger channel model. The derived expression transforms expectations involving high-dimensional random matrices into a computationally tractable deterministic form. Based on this expression, a joint optimization problem for AP precoding and RIS phase configurations is formulated to maximize the minimum user ergodic SINR. To tackle the nonsmooth objective function and strong coupling among optimization variables, an alternating optimization algorithm is developed, employing the Moreau-Yosida approximation and exponential smoothing to solve the RIS phase and AP precoding subproblems, respectively. Corresponding approximation error bounds and approximate first-order stationarity conditions are also established. Numerical results demonstrate that the derived asymptotic expression closely matches Monte Carlo simulations. Compared with optimization based on finite-sample Monte Carlo estimation, the proposed method achieves a higher minimum user SINR while significantly reducing computational overhead. Furthermore, it consistently outperforms existing benchmark algorithms under different channel uncertainty levels and system configurations, demonstrating its effectiveness in enhancing transmission robustness and user fairness.",
+  "published": "2026-12-17",
+  "authors": [
+   "Jialong Lu",
+   "Kai Wan",
+   "Ke Yin",
+   "Robert Caiming Qiu"
+  ],
+  "cats": [
+   "cs.IT"
+  ],
+  "score": 27.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "free probability",
+   "deterministic equivalent"
+  ]
+ },
+ {
+  "id": "2612.28402",
+  "title": "MARINER: Measuring and Modeling Repetition Harm for Multi-Epoch Data Mixing",
+  "abstract": "Pretraining a language model requires choosing a data mixture: a set of weights that determine how much to train on each of many sources. Upweighting small, high-quality sources relative to their natural proportions is often beneficial, but excessive upweighting results in repetition that makes the model overfit. Regression-based data mixing trains small proxy runs on different mixtures, fits a data-mixing model that predicts loss from the mixture weights, and proposes the mixture with the lowest predicted loss to use for the full-scale run. Common parametric models, such as log-linear ones, predict a loss that changes monotonically as the weight on a source increases, so they cannot represent a task loss that first falls and then rises. We introduce MARINER to capture this effect, modeling each source's contribution to the loss as a benefit that levels off and a harm that grows with repetition. We fit MARINER to small proxy runs trained on downsampled data, so that each proxy repeats every source as often as the full-scale run does. On three sets of proxy runs over 39 data sources, MARINER predicts mixture performance more accurately than log-linear regression and boosted trees. MARINER needs no hyperparameter tuning to regularize its proposed mixtures, such as caps on repetition or penalties on divergence from the sources' natural proportions. Proportional mixing needs an estimated 3.2 and 5.9 times the training compute to match MARINER's loss on two objectives at $10^{21}$ FLOPs, and the tuned log-linear baseline 1.6 and 1.3 times. At that compute, MARINER also raises mean downstream accuracy to 36.4%, from 30.1% (proportional) and 35.1% (tuned log-linear).",
+  "published": "2026-12-17",
+  "authors": [
+   "Pinlin Xu",
+   "Suhas Kotha",
+   "Kaiyue Wen",
+   "William Held",
+   "Percy Liang"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI",
+   "cs.CL"
+  ],
+  "score": 16.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "data mixture",
+   "data mixing"
+  ]
+ },
+ {
+  "id": "2612.28622",
+  "title": "MolToken: Scaling a Molecular Foundation Model with Unified Graph Tokenization across Chemical and Biological Space",
+  "abstract": "A central goal of molecular foundation modeling is to jointly model chemical and biological space. However, existing molecular foundation models often retain class-specific representations and encoding schemes even in joint modeling, while scaling behavior under a unified chemical representation remains underexplored. We introduce MolToken, a molecular foundation model with unified graph tokenization across chemical and biological space. MolToken maps small molecules, peptides, proteins, DNA, and RNA into a unified atom-level graph space. Strictly reversible Frequency Dual Depth First Search (FDDFS) serialization and Byte Pair Encoding (BPE) yield a unified vocabulary for joint pre-training with a single autoregressive Transformer. BPE reduces the total length of FDDFS sequences by a factor of approximately 71.8, making atom-level modeling more tractable. We systematically compare joint and single-domain pre-training across model sizes and data scales. Within the evaluated range, compute-optimal model and data scales follow power laws, while optimal loss decreases approximately linearly with log compute. Out-of-sample experiments support loss prediction at substantially larger compute. Cross-domain comparisons reveal domain-dependent benefits and trade-offs of joint training and suggest that single-domain scaling cannot substitute for cross-domain data coverage. Downstream fine-tuning further demonstrates the adaptability of the unified pretrained backbone to molecular generation and design.",
+  "published": "2026-12-17",
+  "authors": [
+   "Shanyuan Cui",
+   "Zeyuan Guo",
+   "Enmao Diao",
+   "Xinhao Song",
+   "Chunchen Wang",
+   "Li Sun",
+   "Philip S. Yu",
+   "Chuan Shi"
+  ],
+  "cats": [
+   "cs.AI"
+  ],
+  "score": 14.0,
+  "topic": "scaling_law",
+  "hit": [
+   "power law",
+   "compute-optimal",
+   "scaling behavior"
+  ]
+ },
+ {
+  "id": "2612.29411",
+  "title": "What Your Policy Cannot See: Robot Data Curation via Observability Estimation",
+  "abstract": "Robot imitation learning performance depends critically on the quality of demonstration data. Even successful demonstrations may omit action-relevant information, an aspect of data quality that remains underexplored in robot data curation. We introduce FOCUS, an information-theoretic framework for quantifying observability in offline robot demonstrations, defined as the extent to which policy observations contain the action-relevant information needed to determine an appropriate action. Our key idea is to test whether an auxiliary observation provides information about the demonstration action beyond what is contained in the policy observation. We instantiate this idea using conditional mutual information between the auxiliary observation and actions given policy observations. We use the resulting observability scores to rank demonstrations, filter those with low observability, and train imitation learning policies on the retained data. Empirically, our scores generally rank demonstrations in agreement with human observability judgments across two simulated and four real-robot manipulation tasks. Across six manipulation tasks, FOCUS improves closed-loop policy success by an average of 20.5 percentage points over training on the full dataset while retaining only 60% of the demonstrations.",
+  "published": "2026-12-17",
+  "authors": [
+   "Tian Gao",
+   "Zhengxu Yan",
+   "Anubha Mahajan",
+   "Rohan Tan Bhowmik",
+   "Joey Hejna",
+   "Dorsa Sadigh",
+   "Chelsea Finn"
+  ],
+  "cats": [
+   "cs.RO",
+   "cs.AI"
+  ],
+  "score": 14.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "data quality",
+   "data curation"
+  ]
+ },
+ {
+  "id": "2612.27910",
+  "title": "Accelerated-JKO: Discretizing Wasserstein Accelerated-Information Gradient Flow",
+  "abstract": "Wasserstein gradient flows (WGF), discretized by the Jordan-Kinderlehrer-Otto (JKO) scheme, are widely used in optimization, sampling, and generative modeling. For geodesically strongly convex energies, WGF admit an exponential convergence rate $O(e^{-βt})$ for $β$-convex energy function. Accelerated Information Gradient Flow (AIGF) augments the density with a momentum for improved convergence rate, but existing realizations integrate the accelerated particle ODE explicitly which does not fully leverage the well-posed benefit of the JKO proximal step. We introduce Accelerated JKO (A-JKO), momentum-augmented JKO scheme that discretize the AIGF momentum dynamics while keeping each step a well-posed variational problem, and prove its convergence to the Wasserstein AIGF as step size vanishes. Building on this scheme, we construct a neural sampler that transports a prior to the target through a flow-based velocity field, trained with an off-policy matching loss. On generative modeling task and synthetic sampling benchmarks (DW-4, LJ-13, LJ-55), A-JKO outperforms its JKO-based counterparts and is competitive with recent neural samplers.",
+  "published": "2026-12-17",
+  "authors": [
+   "Sujong Lee",
+   "Atsushi Nitanda"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 12.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "gradient flow"
+  ]
+ },
+ {
+  "id": "2612.29209",
+  "title": "Attention Regulates Resolution, Not Sharpness: A Diffraction Limit for the Softmax Scale",
+  "abstract": "Scaled dot-product attention divides its logits by $\\sqrt{D}$, chosen to preserve variance at initialization. With gain-free normalized queries and keys, the logits factor exactly into a cosine similarity and an explicit scale $s$, and the canonical choice becomes $s=\\sqrt{D}$. Sweeping $s$ with all else fixed, we find that the loss-optimal scale does not follow the head dimension. It sits at $s=16$ for 64- and 128-dimensional heads, from 25M to 393M block parameters, across model shapes, contexts of 512 to 8K tokens and vocabularies of 6 to 32K tokens, on text and RNA, with one slight exception, and moves one step sharper by 32K tokens. The canonical scale therefore pays a penalty set by the head dimension: a fifth of a percent of the loss at $D=128$ and one percent at $D=64$, still paid at 864M block parameters, and four to five times larger at 32K tokens. Under $\\sqrt{D}$, a wide network with large heads beats a deep one with small heads by 2.2 times the gap between them at the optimal scale, so comparisons across head sizes mix a scale artifact into architectural capacity. Learned global, per-layer or per-head scales do not beat the fixed value; learnable per-channel gains absorb the scale and remove the penalty, so we recommend gain-free normalization. To read where a model sits, we divide the top-key logit margin by $\\ln N$, the threshold at which one key takes half the attention against $N$ equal competitors, known from normalized-softmax classification; we call it the diffraction limit. This ratio, the resolution, reads 1.00 to 1.08 at 24 text optima. Where the scale itself moves, with context or under learned gains, the margin stays near the threshold: the optimum is fixed more nearly in resolution than in sharpness, a regularity we measure and do not derive. Setting $s=16$ removes a sweep and makes the head dimension a nearly free choice between 64 and 128 at 2K tokens.",
+  "published": "2026-12-17",
+  "authors": [
+   "Meiying Xue",
+   "Yu Wang",
+   "Bing Zhou"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.CL"
+  ],
+  "score": 12.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "sharpness"
+  ]
+ },
+ {
+  "id": "2612.28432",
+  "title": "Gauss Inequality for Star-Unimodal Random Vectors: A Direct Proof and Sharpness",
+  "abstract": "A multivariate generalization of the Gauss inequality bounding the probability of radial deviations from the mode for star-unimodal distributions in $\\mathbb{R}^n$ is revisited. A new, more direct proof of the inequality is given, without recourse to Choquet theory or semidefinite programming. The sharpness of the inequality is established by constructing an explicit family of distributions whose tail functions have the bound as their upper envelope, with the bound attained at every point.",
+  "published": "2026-12-17",
+  "authors": [
+   "Dmitrii Bedin"
+  ],
+  "cats": [
+   "math.PR",
+   "math.ST"
+  ],
+  "score": 12.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "sharpness"
+  ]
+ },
+ {
+  "id": "2612.28787",
+  "title": "Black-Box Parameter Recovery of Multilayer Transformers in FP16: Attack on Pythia-14M",
+  "abstract": "We demonstrate end-to-end black-box parameter extraction of a pretrained multilayer Transformer under native FP16 inference. Our attack requires only continuous input embeddings and the corresponding residual outputs before the final LayerNorm. To overcome FP16 rounding errors, we introduce zero-carrier and asymmetric-scale probing to isolate attention signals and reconstruct intermediate hidden states. We further exploit the even--odd decomposition of GELU to recover feed-forward parameters. Using $408,640$ query sequences on Pythia-14M, we recover the exact six-layer ordering, correctly assign all $24$ attention heads, and match $94.89%$ of feed-forward neurons with both input and output cosine similarities above $0.95$. The recovered model achieves a relative residual error of only $0.866%$ on held-out random embeddings.",
+  "published": "2026-12-17",
+  "authors": [
+   "Jiaqi Zheng",
+   "Shi Tang",
+   "Zirui Chen",
+   "Xiaoyang Dong"
+  ],
+  "cats": [
+   "cs.CR",
+   "cs.LG"
+  ],
+  "score": 12.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "pythia"
+  ]
+ },
+ {
+  "id": "2612.28041",
+  "title": "Don't Put All Your Trust in One Bucket: Support-Preserving LLM-Guided Restarts for High-Dimensional Bayesian Optimization",
+  "abstract": "High-dimensional scientific design is central to materials discovery and formulation optimization, but often permits only tens to hundreds of expensive evaluations, making it difficult to localize promising regions from sparse initial observations. Large language models (LLMs) can provide useful semantic guidance at this stage, but such guidance may be incomplete or misleading. We introduce Bucket-TRBO, a semantic-prior-guided restart framework that preserves support over the full search space while using LLMs to propose candidate regions rather than predict objective values or make direct optimization decisions. It combines LLM-guided bucket proposals, verified objective observations, and global exploration to adaptively select restart locations. LLM guidance is limited to selecting regions to explore at initialization and restart, while surrogate modeling, acquisition optimization, and trust-region adaptation remain grounded in objective observations. We show that global exploration guarantees a lower bound on hitting probability despite misleading guidance, while score-based reweighting can improve it under score-utility alignment. Experiments on five high-dimensional scientific composition-design benchmarks show that Bucket-TRBO improves both early-stage optimization efficiency and the final solution quality over the evaluated baselines. These results demonstrate that using LLM knowledge to guide regional exploration at initialization and restarts can improve the efficiency of high-dimensional Bayesian optimization.",
+  "published": "2026-12-17",
+  "authors": [
+   "Yuxin Li",
+   "Xinzhe Yuan",
+   "Jianshu Zhang",
+   "Nanyang Ye",
+   "Tianhang Zhou",
+   "Qinying Gu"
+  ],
+  "cats": [
+   "cs.LG",
+   "math.OC"
+  ],
+  "score": 8.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "high-dimensional"
+  ]
+ },
+ {
+  "id": "2612.28320",
+  "title": "Where Does the Alignment Lie? What Language Models and Reading Brains Actually Share",
+  "abstract": "Language models can predict neural activity recorded during reading, and this is frequently interpreted as evidence that models and human brains process language in similar ways. However, prediction alone does not explain what is being shared. We therefore ask which model features are responsible for this predictive alignment, testing the question at the word level where semantic effects can be distinguished from sentence-level topic. We evaluate Pythia and Gemma-3 against word-level EEG recorded during natural reading (ZuCo 2.0), and use sparse autoencoders (SAEs) to decompose the observed alignment while applying confound controls, permutation tests, held-out validation, and a language-free baseline. Three main findings emerge. First, a position-and-word-rate baseline (PWR), containing no linguistic information, predicts EEG at least as well as every model we evaluate. Second, the band with the strongest raw score, beta2 (r = 0.19), loses 76% of its score after confound control, indicating that the apparent effect primarily reflects word position rather than linguistic processing. Third, the features that remain after all controls are structural: they correspond to sentence boundaries and grammatical function words, which are not explained by tokenization, and carry part of the score, since ablating them lowers it while ablating random features does not. Within Gemma-3, this structural component increases with model scale before reaching a plateau, but it never becomes semantic and never outperforms PWR. Thus, word-level EEG-LLM alignment is genuine and interpretable, but its content is structural rather than semantic, and it does not surpass a language-free baseline even for modern models.",
+  "published": "2026-12-17",
+  "authors": [
+   "Maria K. Tzevelekou",
+   "Alexandros Barmperis",
+   "George K. Matsopoulos"
+  ],
+  "cats": [
+   "cs.CL",
+   "cs.LG",
+   "q-bio.NC"
+  ],
+  "score": 7.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "random feature"
+  ]
+ },
+ {
+  "id": "2612.28409",
+  "title": "Combining Neural Networks and Physics-Based Analysis for Elemental Identification in X-Ray Fluorescence Spectra",
+  "abstract": "Elemental identification in X-ray fluorescence (XRF) spectra can be challenging due to overlapping emission lines, weak signals and detector artefacts. This study presents a method combining synthetic spectrum generation, deep learning and physics-based spectral analysis. A convolutional neural network (CNN), a Vision Transformer (ViT) and a hybrid CNN-ViT were trained on synthetic spectra covering 87 elements in the energy range of 1-16 keV. On a common synthetic benchmark, the three architectures achieved micro-F1 scores of 0.870, 0.877 and 0.876, respectively. The method was also evaluated on seven experimental steel reference samples. Peak and shoulder detection, combined with physical verification, provided additional information for identifying characteristic emission lines and spectral artefacts. Ambiguous interpretations were retained for user review. A collective supervision method was developed to analyse campaigns of comparable spectra. On a separate synthetic test set, applying the proposed corrections increased the detectable micro-F1 score of the ViT from 0.894 to 0.943, precision from 0.936 to 0.988 and recall from 0.856 to 0.902. These results highlight the potential of combining neural networks with physical knowledge and information from multiple measurements. Further experimental validation is needed to assess the reliability of the method across different materials and measurement conditions.",
+  "published": "2026-12-17",
+  "authors": [
+   "Thomas Ammendola"
+  ],
+  "cats": [
+   "eess.IV",
+   "cond-mat.dis-nn"
+  ],
+  "score": 6.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral analysis",
+   "spectral"
+  ]
+ },
+ {
+  "id": "2612.27942",
+  "title": "STAC-R: Subspace-Tracked Activation Compression with Residuals",
+  "abstract": "We formalize saved-activation compression as a target-surface prediction problem. Before training, we estimate the volume of saved tensors a compressor can replace and the resulting parameter-gradient error. We introduce STAC-R (Subspace-Tracked Activation Compression with Residuals), a saved-tensor wrapper that stores activations as persistent low-rank coefficients plus a sparse quantized residual and computes weight gradients directly from these factors without full decompression. The Saved-Surface Predictor ($\\mathrm{SSP}=A_C^+/P$) estimates peak-memory savings. A gradient bridge links reconstruction error to parameter-gradient cosine similarity. Full STAC-R reduces peak memory by 7.2-11.8% on GPT-2 Medium/Large and Pythia-1.4B. Mean gradient cosine is at least 0.98 in the GPT-2 Medium replay and the Pythia-1.4B 10k-step cohort (5 seeds, +1.14% validation perplexity). In BERT fine-tuning (SST-2), peak memory falls by 12.45% and accuracy by 0.15 percentage points. Same-surface replays give 0.9813 mean gradient cosine versus 0.9236 for iso-byte SVD and 0.6949 for an untracked subspace. On GPT-2 Medium, the Turbo-fast variant reduces peak memory by 9.50% at $0.99\\times$ baseline wall time (+1.82% perplexity at 400 steps). At sequence length 4096, it saves 6.65-7.46% on Qwen-2.5-7B, Llama-3.1-8B and Mistral-7B at $0.90$-$0.92\\times$ baseline wall time (memory and runtime only). Applying Turbo-fast to uncheckpointed blocks raises GPT-2 Medium savings from 33.84% to 38.58% at similar wall time. The perplexity penalty rises from 0.02% to 0.61%. Per-GPU savings stay near 8.9% under DDP on up to eight GPUs and rise with FSDP2 world size on Qwen-2.5-1.5B. Full recomputation leaves nothing to compress ($\\mathrm{SSP}\\to 0$). On Qwen-2.5-1.5B and Llama-3.2-1B, peak memory increases against checkpointed baselines but falls by 7-8% against uncheckpointed baselines in a controlled sweep.",
+  "published": "2026-12-17",
+  "authors": [
+   "Manar Hamed",
+   "Yassine Yaakoubi"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.CL",
+   "cs.PF"
+  ],
+  "score": 6.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "checkpoint",
+   "pythia",
+   "perplexity"
+  ]
+ },
+ {
+  "id": "2612.28739",
+  "title": "FastRebase: Online Low-Rank State Compression for Linear-Attention Decoding",
+  "abstract": "Linear attention replaces the growing key-value cache of Transformers with a fixed-size recurrent state, but repeatedly accessing this state can still incur substantial memory traffic during batched decoding. Low-rank approximation offers a natural way to reduce this cost. However, maintaining such representations online is challenging due to the cost of repeated singular value decompositions (SVDs). To address this, we introduce FastRebase, which selectively compresses recurrent states into a hybrid low-rank representation throughout inference without online SVDs. Our key insight is that rank allocation and subspace tracking can be decoupled. FastRebase uses decay-aware offline calibration to select heads for compression and determine their ranks. Its hybrid state combines a low-rank history with a residual buffer of recent key-value associations, enabling periodic rebasing that amortizes the cost of subspace updates over multiple decoding steps. At each rebase, FastRebase adapts the subspace to the input sequence using GPU-efficient projections and small-matrix solves. We implement FastRebase with custom Triton kernels and evaluate it on four linear attention models spanning scalar decay, diagonal decay, and delta-rule transitions. FastRebase reduces recurrent-state traffic by 67.1-86.8% while closely matching the dense baselines in zero-shot accuracy, long-context perplexity, and retrieval accuracy. At batch size 128 on an H100 GPU, the traffic reduction translates into 2.42-5.32x speedups for linear-attention recurrence and 1.49-2.39x for end-to-end decoding. These benefits extend to the Qwen3.5-9B hybrid model, where FastRebase accelerates decoding while maintaining near-dense quality.",
+  "published": "2026-12-17",
+  "authors": [
+   "Sangheon Lee",
+   "Hyuk-Jae Lee"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 5.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "singular value"
+  ]
+ }
+]
