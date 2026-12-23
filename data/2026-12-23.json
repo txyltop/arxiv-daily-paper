@@ -1,0 +1,326 @@
+[
+ {
+  "id": "2612.36285",
+  "title": "ADIS-Law: Unified Scaling Laws for Annealing-Phase Domain Injection in Large Language Models",
+  "abstract": "Continual pre-training (CPT) enables injecting domain-specific knowledge into large language models during the learning rate annealing phase. However, this compute-efficient paradigm forces practitioners to navigate a challenging optimization space: simultaneously choosing the injection fraction $λ$, the data mixture ratio $r$, and the re-warmup peak learning rate $η$. Because existing scaling laws have yet to comprehensively integrate and couple these interacting variables, they cannot reliably forecast the resulting trade-offs and final convergence outcomes across unseen injection configurations. To bridge this gap, we introduce the Annealing-phase Domain Injection Scaling Law (ADIS-Law), a parametric framework that explicitly models late-stage distribution shifts as physical perturbations applied to the base pre-training trajectory. ADIS-Law formalizes two opposing macroscopic behaviors: general-domain performance follows a linear forgetting-recovery process, whereas target-domain adaptation adheres to a power-law adaptation trend. Across data-budget and model-scale extrapolation, ADIS-Law predicts target-domain trajectories with an average Spearman correlation of $0.951$ and forecasts tail losses with relative error below $5\\%$. We further show that ADIS-Law can predict optimal injection strategies at extrapolated scales: it ranks target-scale candidate policies with a mean Spearman correlation of $0.936$. By replacing blind grid search over $(λ, r, η)$ with a single fitted law, ADIS-Law offers a data-driven approach for strategy selection in annealing-phase domain injection.",
+  "published": "2026-12-22",
+  "authors": [
+   "Lyuxin Xue",
+   "Hui Cai",
+   "Xiaoyun Feng",
+   "Xuanwei Hu",
+   "Jiangming Yang",
+   "Wei Wu",
+   "Xin Zhang"
+  ],
+  "cats": [
+   "cs.AI"
+  ],
+  "score": 54.0,
+  "topic": "scaling_law",
+  "hit": [
+   "scaling law",
+   "scaling laws",
+   "power-law"
+  ]
+ },
+ {
+  "id": "2612.37375",
+  "title": "How Communication Shapes Convergence and Generalization in Decentralized Training: A Feature Learning Perspective",
+  "abstract": "As data, model, and client populations continue to grow, decentralized learning has emerged as an important paradigm for training without a central server. Despite its practical relevance, existing theory has largely focused on optimization and consensus, with generalization typically studied through algorithmic stability. It remains unclear how decentralized communication shapes feature learning in neural networks and, in turn, affects the generalization of individual client models. To fill this gap, we analyze decentralized gradient descent for two-layer convolutional neural networks from a feature learning perspective. The derived dynamics of signal and noise coefficients characterize how communication propagates predictive signals and sample-specific noise across clients. The corresponding topology-aware quantities yield early generalization bounds and reveal client-placement effects that graph spectra and feature similarity alone cannot capture. Our analysis further establishes training convergence and client-level risk guarantees at a common fitted iterate. An extension to periodic local updates identifies a sufficient local-update budget under which the early generalization guarantee retains the well-mixed scale. Experiments on synthetic and real-world datasets under IID and non-IID settings support the predicted effects of communication topology, client placement, and communication frequency.",
+  "published": "2026-12-22",
+  "authors": [
+   "Guangyu Li",
+   "Meng Ding",
+   "Youming Tao",
+   "Shaopeng Fu",
+   "Yi Chen",
+   "Di Wang"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 16.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "feature learning"
+  ]
+ },
+ {
+  "id": "2612.37620",
+  "title": "Quality- and Difficulty-Aware Data Selection for Multilingual Extraction",
+  "abstract": "Training on translated data is widely used to improve multilingual capabilities, particularly for low-resource languages. However, translated data can contain noise, making effective data selection crucial. While data quality can help identify noisy instances, it does not indicate how informative an instance is for learning. We therefore propose selecting translated data by jointly considering data quality and example difficulty. We study this approach in extraction tasks, where predictions are made over words or phrases and must be precisely grounded in the input text. Such tasks pose a particular challenge for translation: label annotations may become invalid after translation even when sentence-level translation quality is high. We find that standard machine translation metrics fail to capture such errors, motivating the use of label transfer accuracy, which we assess using an LLM-as-a-judge. We evaluate our selection strategies by fine-tuning an LLM on English extraction tasks and their translations into 20 languages. Our results show that selection based on quality alone generally outperforms random selection, while additionally prioritizing high-quality instances within a target difficulty range yields further improvements on 8 evaluation datasets. Finally, fine-tuning on translated data remains beneficial even for LLMs with strong multilingual capabilities, outperforming few-shot prompting on 6 of 8 datasets.",
+  "published": "2026-12-22",
+  "authors": [
+   "Duong Minh Le",
+   "Wei Xu",
+   "Alan Ritter"
+  ],
+  "cats": [
+   "cs.CL"
+  ],
+  "score": 14.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "data quality",
+   "data selection"
+  ]
+ },
+ {
+  "id": "2612.37605",
+  "title": "Learning from Partially Corrected Labels: A Framework for Human-in-the-Loop Data Curation with Statistical Guarantees",
+  "abstract": "Large language models rely heavily on high-quality data, making annotation and curation central to their development. As models become more capable, curation is increasingly shifting from labeling from scratch toward reviewing, correcting, or rejecting existing outputs. These workflows naturally produce before/after correction records, a structure largely overlooked in conventional learning from noisy labels. We formalize this setting as \\emph{Learning from Partially Corrected Labels} (PCL), where every instance has a potentially noisy label and a subset additionally reveals its correction. We show that this additional observation fundamentally changes identifiability under instance-dependent label noise: while the noise process is generally non-identifiable from noisy labels alone, partial correction pairs make the underlying correction process identifiable under mild audit conditions. Building on this result, we develop a learning framework with finite-sample guarantees, yielding an $O(1/\\sqrt{n_e})$-type correction estimation rate under an additional estimation-rate condition. We evaluate PCL across image and text settings, including human-noise benchmarks and historical curation data, and further translate the approach into a real annotation pipeline through a prospective user study. Our results show that correction histories provide reusable supervision for improving downstream learning and data curation, suggesting a promising direction for future human-AI annotation systems.",
+  "published": "2026-12-22",
+  "authors": [
+   "Ren Yin",
+   "Katsuhiko Ishiguro",
+   "Masaharu Hirose",
+   "Keita Higuchi"
+  ],
+  "cats": [
+   "cs.AI",
+   "cs.HC"
+  ],
+  "score": 12.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "data curation"
+  ]
+ },
+ {
+  "id": "2612.36467",
+  "title": "BridgeSQL: Bridging the Synthesis-Execution Gap in Text-to-SQL with Execution-Grounded Data Curation",
+  "abstract": "From-scratch data synthesis has emerged as a promising approach for training Text-to-SQL models, yet a critical Synthesis-Execution Gap persists: existing pipelines produce structurally rich schemas and candidate queries but often lack sufficiently informative populated databases, limiting execution-grounded data curation and training. We propose BridgeSQL, a pipeline-agnostic, execution-grounded framework for data curation designed as a downstream stage of from-scratch synthesis pipelines. BridgeSQL introduces two core mechanisms: (1) Code-Driven Database Population, which transforms empty schemas into realistic, large-scale databases via LLM-generated code, and (2) Execution-Grounded Peer Review, which uses multi-model agreement over execution results to screen candidates and construct training targets. The resulting curated datasets naturally support both Supervised Fine-Tuning and Reinforcement Learning from Verifiable Rewards. Using the same SFT recipe on a 7B model, BridgeSQL-48k achieves 60.1% average execution accuracy across seven cross-domain benchmarks, surpassing the 58.2% achieved by SynSQL-2.5M; GRPO-based RLVR further raises its performance to 61.7%.",
+  "published": "2026-12-22",
+  "authors": [
+   "Yin Zhu",
+   "Yifu Liu",
+   "Teng Cao",
+   "Bin Yang"
+  ],
+  "cats": [
+   "cs.CL",
+   "cs.DB"
+  ],
+  "score": 12.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "data curation"
+  ]
+ },
+ {
+  "id": "2612.36744",
+  "title": "Phase Diagram of the two- Dimensional Random Site Coulomb glass Model",
+  "abstract": "In this paper, we investigate the finite-temperature phase transition in a two dimensional random site Coulomb glass model at half-filling using Monte Carlo simulations at small disorders. The disorder is introduced by displacing the sites from their lattice positions. The critical temperature for each disorder strength was determined using the crossing of the Binder cumulant. For both disorders considered, our results indicate the existence of a charge-ordered phase below a disorder-dependent critical temperature Tc. The probability distributions of the staggered magnetization exhibit a characteristic double-peak structure near the corresponding critical temperatures. The observed behavior supports a second-order transition between the fluid and charge-ordered phases for both the disorder considered. Finite-size scaling analysis is employed to estimate the critical exponents and examine their dependence on disorder. The critical exponents associated with the correlation length (nu) and susceptibility (gamma) were found to be independent of disorder and consistent with the corresponding values for the short-range Ising model.",
+  "published": "2026-12-22",
+  "authors": [
+   "Narendra Chhetri",
+   "Vikas Malik"
+  ],
+  "cats": [
+   "cond-mat.dis-nn"
+  ],
+  "score": 11.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "phase diagram"
+  ]
+ },
+ {
+  "id": "2612.37586",
+  "title": "Disorder-Induced Persistence in Reciprocal Heterogeneous Spreading Processes",
+  "abstract": "Rare, strong contacts can determine whether an epidemic persists or dies out. By combining random matrix theory and disordered-systems methods, we study a high-dimensional susceptible-infected-susceptible model with broadly distributed and symmetric transmission rates. We show that the interplay between heterogeneity and symmetry localizes epidemic activity onto strongly coupled pairs, sustaining endemic states even below the homogeneous threshold. We further derive a dynamical mean-field theory that accounts for the feedback generated by reciprocal contacts, providing an analytical description of the stationary infected distribution.",
+  "published": "2026-12-22",
+  "authors": [
+   "Saverio Palazzi",
+   "Simon Coste",
+   "Ada Altieri"
+  ],
+  "cats": [
+   "cond-mat.dis-nn",
+   "cond-mat.stat-mech"
+  ],
+  "score": 10.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "mean-field theory",
+   "high-dimensional"
+  ]
+ },
+ {
+  "id": "2612.36301",
+  "title": "Local Attraction to Every Effective Width in Shallow ReLU Regression",
+  "abstract": "How many distinct break planes can training select if every ReLU unit stays active? We construct a single strongly convex polynomial target on a three-dimensional box for which every effective width from $1$ to $m$ is locally attracting in a shallow network of width $m$. With uniform inputs, trainable biases and signed output weights, population gradient flow and full-batch gradient descent can reach each prescribed allocation of units to planes from an open set of initial parameters with distinct directions. These uniformly suboptimal minima occupy at least $2^{m-1}$ connected components even after removing permutations and positive rescalings, yet stationary paths at fixed effective width join different allocations without changing the predictor. The key is that separating two copies of a unit can lower the loss when both weights are positive but raises it for our signed splits. Within this family, the best condition number on the positive Hessian spectrum grows as the fourth power of the effective width.",
+  "published": "2026-12-22",
+  "authors": [
+   "Lei Huang",
+   "Lingyou Pang",
+   "Tianyu Wang",
+   "Jianyu Lin"
+  ],
+  "cats": [
+   "stat.ML",
+   "cs.LG"
+  ],
+  "score": 8.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "gradient flow",
+   "hessian spectrum"
+  ]
+ },
+ {
+  "id": "2612.36387",
+  "title": "Pareto Variational Autoencoder",
+  "abstract": "This paper introduces a new class of multivariate power-law distributions---the symmetric Pareto (symPareto) distribution---which can be viewed as an $\\ell_1$-norm-based counterpart of the multivariate $t$ distribution, with the motivation of capturing the heavy tail of the target distribution in generative modeling and bringing robustness to noise in downstream tasks such as image denoising. The symPareto distribution possesses many attractive information-geometric properties with respect to the $γ$-power divergence that is a natural alternative to the Kullback-Leibler divergence, the core of the conventional variational autoencoder (VAE) models, for power families. Leveraging the joint minimization view of variational inference, this paper proposes the ParetoVAE, a probabilistic autoencoder that minimizes the $γ$-power divergence between two statistical manifolds. ParetoVAE employs the symPareto distribution for both prior and encoder, with flexible decoder options including multivariate $t$ and symPareto distributions. Empirical evidence demonstrates the effectiveness of ParetoVAE across multiple domains through varying the types of the decoder. The $t$ decoder achieves superior performance in sparse, heavy-tailed data reconstruction and word frequency analysis; the symPareto decoder enables robust high-dimensional denoising.",
+  "published": "2026-12-22",
+  "authors": [
+   "Mincheol Cho",
+   "Yedarm Seong",
+   "Joong-Ho Won"
+  ],
+  "cats": [
+   "stat.ML",
+   "cs.LG"
+  ],
+  "score": 7.0,
+  "topic": "scaling_law",
+  "hit": [
+   "power-law"
+  ]
+ },
+ {
+  "id": "2612.36109",
+  "title": "CoverPipe: A New Communication Protocol for Low-Bandwidth Pipeline Parallelism",
+  "abstract": "Pipeline parallelism partitions large models across multiple accelerators to overcome single-device memory limits, but inter-stage communication poses a severe bottleneck under bandwidth-constrained networks. While recent extreme compression techniques show promise in reducing communication volume, we uncover a fundamental structural limitation: they project representations into a static, data-oblivious subspace, which severely restricts representational capacity and starves orthogonal latent dimensions of gradient updates. We formalize this failure mode under a unified analytical framework, demonstrating both theoretically and empirically that fixed projections impair model trainability. To address this issue, we propose CoverPipe, a new pipeline-parallel training scheme based on input-adaptive sparsification. CoverPipe dynamically preserves salient features per sample on the critical path, while asynchronously transmitting residual components during idle communication windows to restore full representational capacity and gradient flow. Comprehensive evaluations on standard and MoE Transformer workloads across 60-500 Mbps networks demonstrate that CoverPipe outperforms both uncompressed and compressed baselines in wall-clock convergence while maintaining high throughput. Under Chinchilla-optimal training budgets, CoverPipe consistently outperforms existing compression methods across compression ratios from 8x to 128x, demonstrating robust long-horizon optimization. Experiments on models up to 1B parameters further confirm the robustness of CoverPipe, establishing it as an effective and practical solution for pipeline parallelism over commodity networks.",
+  "published": "2026-12-22",
+  "authors": [
+   "Hyunji Jung",
+   "Jinseok Chung",
+   "Namhoon Lee"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI",
+   "cs.DC"
+  ],
+  "score": 7.0,
+  "topic": "scaling_law",
+  "hit": [
+   "chinchilla"
+  ]
+ },
+ {
+  "id": "2612.37439",
+  "title": "BioSerenity-H1: Pretraining EEG Foundation Models with Entropy-Based Deep Clustering",
+  "abstract": "Foundation models pretrained without labels on large EEG corpora promise representations that transfer to clinical tasks, where labeled recordings are scarce. Most of them are pretrained by masked reconstruction, which gives no explicit control over the structure of their embedding space. We introduce BioSerenity-H1, a family of EEG foundation models that adds an entropy-based clustering regularizer of the embeddings to masked reconstruction. The clustering loss treats each embedding as cluster assignment logits. It lowers the entropy of each assignment and raises the entropy of their batch mean. We pretrain four model sizes, from 7.1M to 109.2M parameters, on up to 36k hours of clinical and sleep EEG. The clustering loss is compared with an effective-rank regularizer and with reconstruction alone. Both regularizers raise the effective rank for a few percent of the compute cost. The clustering loss reorganizes the embedding space into many small, tight groups. It keeps more of the spectral content of the patches than the effective-rank regularizer. Probing on 13 downstream tasks shows that a regularized backbone is the best at every size. The gain of the clustering loss over reconstruction alone grows with model size, up to +0.024 AUPRC for our largest model. On 20 tasks of the NeuralBench benchmark, with its leaderboard protocol, our largest model has the best average rank of 19 models (4.8, against 5.5 for LaBraM). On the 7 clinical tasks, it is second to BioSerenity-E1. It ranks first on sleep staging.",
+  "published": "2026-12-22",
+  "authors": [
+   "Antoine Honoré",
+   "Mohamed Rahmouni",
+   "Samuel Graepler",
+   "Ruggero G. Bettinardi",
+   "Ulysse Gimenez"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI"
+  ],
+  "score": 7.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral",
+   "effective rank"
+  ]
+ },
+ {
+  "id": "2612.36159",
+  "title": "Matching Subsequence Counts Does Not Determine Whether a Network Learns",
+  "abstract": "When a model trains on several data sources, an order with lower prediction risk (expected squared error) at a checkpoint can lose its lead later. Once two runs switch to the same data mixture and continue forever, how much of their earlier order determines the limiting risk? We count all subsequences of source labels up to a fixed length, adjacent or not. We prove that for any such length the counts can agree while the limiting risks differ. Two Gaussian sources and one hidden unit suffice, and the result extends to any fixed width. Both runs follow periodic orders under population gradient flow, starting from the same arbitrarily small weights. Small weights grow or shrink exponentially, at a rate that depends on the order. The rates of the two orders differ by at most a constant times a power of the time per visit to a source. The exponent is the matched length rounded up to an even integer, and our examples attain it. We set weight decay so that small weights grow under the faster order but shrink under the slower order and on the mixture. After any sufficiently late switch to the mixture, the slower run's weights tend to zero. The faster run keeps its risk below that of always predicting zero by at least a fixed amount. In an explicit example we guarantee both outcomes for 70% of initial directions. With another target function the growth rates stay the same, yet both runs end up predicting zero, so the lead is lost.",
+  "published": "2026-12-22",
+  "authors": [
+   "Jiaxuan Guo",
+   "Jingxin Yang",
+   "Youran Sun",
+   "Fritz B. Prinz"
+  ],
+  "cats": [
+   "cs.LG",
+   "math.DS",
+   "stat.ML"
+  ],
+  "score": 7.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "data mixture",
+   "checkpoint"
+  ]
+ },
+ {
+  "id": "2612.36122",
+  "title": "When Good Brain Predictors Make Bad Brain Controllers: A Regression Theory of Prediction-Control Dissociation",
+  "abstract": "Deep neural networks are increasingly used both as encoding models of visual cortex and as controllers that synthesize images to drive neural responses toward desired states. Recent in vivo experiments reveal a striking dissociation: models with nearly identical held-out accuracy can generate qualitatively different stimuli and differ sharply in control; across models, control performance is more closely associated with input-gradient structure than with predictive accuracy. We develop a geometric and analytical account of this phenomenon in a linear teacher-student model. The key is that control creates a self-generated distribution shift. Natural-image generalization, self-accentuation, and peer review evaluate the same fitted predictor under three different input distributions; correspondingly, their equal-error sets in weight space are ellipsoids, spheres, and hyperplanes. Using deterministic equivalents for ridge regression, we show that prediction-optimal and control-optimal regularization satisfy different spectral conditions, so cross-validation can leave large control error when responses are noisy and inputs are anisotropic. Extending the analysis to fixed linear feature maps, we construct a prediction-preserving gauge family with identical generalization and cross-validated regularization but arbitrarily different control. Control is most fragile when feature directions that survive regularization backpropagate into low-variance, high-spatial-frequency image directions. The resulting gradient-geometry factor extends to nonlinear networks as a Jacobian-based diagnostic and predicts across-model variation in in vivo control better than held-out prediction error. Thus predictive accuracy alone cannot certify control; the model's gradient geometry or generated stimuli must also be evaluated.",
+  "published": "2026-12-22",
+  "authors": [
+   "Binxu Wang",
+   "Jacob S. Prince",
+   "Margaret S. Livingstone",
+   "Talia Konkle",
+   "Cengiz Pehlevan"
+  ],
+  "cats": [
+   "q-bio.NC",
+   "cond-mat.dis-nn",
+   "cs.CV"
+  ],
+  "score": 7.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "deterministic equivalent"
+  ]
+ },
+ {
+  "id": "2612.37392",
+  "title": "Correlation structures in English through the lens of large language models",
+  "abstract": "The conditional entropy of a character given the $N$ characters that precede it is a classical probe of the statistical structure of language, and its dependence on $N$ discriminates among qualitatively different classes of models. We use large language models (LLMs) as instruments to bound this conditional entropy for English texts out to $N\\sim 10^4$ characters, and we complement these model-based bounds with direct, model-independent estimates of the mutual information between characters. For most corpora of text, we find that the model code length $L(N)$, an upper bound on the conditional entropy, agrees well with a power-law-plus-floor decay, where the exponent of the power law resides in the range $0.5 < γ< 1.0$ and the asymptotic entropy rate $L_\\infty$ is genre dependent. A series of controls, including shuffled and stitched texts, fixed-target truncation, variation of position within documents, and synthetic text of known entropy, demonstrate that the contextual information giving rise to decreasing $L(N)$ can be removed and distorted. We also characterize how these features emerge over training and how the full distribution of code lengths develops a near-certain component at long contexts.",
+  "published": "2026-12-22",
+  "authors": [
+   "Colin Scheibner",
+   "Lindsay M. Smith",
+   "William Bialek"
+  ],
+  "cats": [
+   "cond-mat.stat-mech",
+   "cs.CL",
+   "physics.bio-ph",
+   "q-bio.NC"
+  ],
+  "score": 6.0,
+  "topic": "scaling_law",
+  "hit": [
+   "power law",
+   "power-law"
+  ]
+ },
+ {
+  "id": "2612.36338",
+  "title": "Weak noise large deviations of the 2d stochastic heat equation",
+  "abstract": "We study the weak-noise large deviations of the stochastic heat equation $\\partial_tZ=\\frac12\\nabla^2Z+β_\\varepsilonξ_\\varepsilon Z$ in its marginal dimension $d=2$, with space-time white noise $ξ_\\varepsilon$ mollified on scale $\\varepsilon$; equivalently, of the 2d directed polymer and KPZ equation. We consider $H=\\log\\int f(x)Z(T,x)dx$ for a fixed test function $f$. In the subcritical regime $β_\\varepsilon^2=β_0^2/\\log\\varepsilon^{-1}$, $β_0^2<2π$, we argue diagrammatically that, once ultraviolet bubble chains are resummed, the leading cumulants of $e^H$ are tree diagrams, so that $P(H)\\sim\\exp[-(1-β_0^2/2π) Φ_0(H)/β_\\varepsilon^2]$ as $\\varepsilon\\to0$. The tree rate function $Φ_0$ is given by an imaginary-time 2d nonlinear Schrödinger system, equivalently an optimal-control problem; it also governs the weak-disorder limit $θ\\to-\\infty$ of the Critical 2d Stochastic Heat Flow, at speed $|θ|/4π$. For flat initial data we prove that $Φ_0(H)=c_{\\rm gd}H+O(\\log H)$ as $H\\to+\\infty$, with $c_{\\rm gd}=5.8504\\ldots$ the mass of the Townes soliton. This yields a power-law upper tail for $Z$; $c_{\\rm gd}$ is also the threshold for large bound states of the attractive 2d Bose gas. For the lower tail, a collapsing optimal fluctuation gives $Φ_0(H)\\leq(\\frac{4π}{3}+o(1))|H|^3/(\\log|H|)^2$, which we conjecture to be sharp. Exact symmetries and numerics show that the optimal upper-tail history is a Townes profile with a time-dependent scale, and suggest no $\\log H$ term. Physically, the subcritical regime and the weak-disorder limit are two windows of a single renormalization-group flow. We use this picture to discuss typical fluctuations, cumulants and the crossover to strong coupling, with implications for coarse-grained KPZ heights, the Critical 2d KPZ Process, vortex lines and exciton-polariton condensates.",
+  "published": "2026-12-22",
+  "authors": [
+   "Pierre Le Doussal"
+  ],
+  "cats": [
+   "cond-mat.dis-nn",
+   "cond-mat.stat-mech",
+   "math-ph",
+   "math.PR",
+   "nlin.SI"
+  ],
+  "score": 6.0,
+  "topic": "scaling_law",
+  "hit": [
+   "power-law"
+  ]
+ }
+]
