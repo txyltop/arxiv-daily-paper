@@ -1,0 +1,323 @@
+[
+ {
+  "id": "2612.40846",
+  "title": "Depth beats Breadth: Rethinking Data Curation for SSL",
+  "abstract": "Self-supervised learning (SSL) models have demonstrated strong generalization capabilities, yet pre-training in specific target domains still yields considerable in-domain gains. To this end, current data curation practices often aim to cover as many concepts as possible and to balance them. In this work, we show that, once the coarse regions of a domain are covered, training on fewer concepts with more distinct samples per concept improves both downstream performance and generalization. We conduct controlled experiments on dataset composition using iNaturalist 2024 and ImageNet-21K-P, leveraging their hierarchical class labels to estimate concept proximity. Across four SSL architectures (DINOv3, VISReg, iBOT, and MAE), we consistently observe improvements when allocating more samples to fewer concepts at a fixed image budget, in-domain, on concepts left out of the training data, and on nearby natural image datasets, while on far out-of-domain data such as medical or satellite images both setups generalize equally. Which concepts are included still matters: performance on unseen concepts depends on their proximity to related concepts represented in the training data. Yet, if nearby regions of the concept space are sufficiently covered, depth beats breadth. Moreover, despite the theoretically motivated preference for balanced data distributions under a hidden uniform cluster prior, we find that long-tailed distributions in themselves are often not detrimental in practice when compared with balanced counterparts of equivalent size and class coverage. In some settings, they can even improve overall performance, as features learned from frequent classes may be sufficiently rich for rare classes to \"ride shotgun.\" Thus, when curating datasets for SSL, one should first cover the target domain coarsely, then go deep on a sparse set of concepts.",
+  "published": "2026-12-24",
+  "authors": [
+   "Nick Lechtenboerger",
+   "Peter Hirsch",
+   "Lisa Mais",
+   "Dagmar Kainmueller"
+  ],
+  "cats": [
+   "cs.CV",
+   "cs.LG"
+  ],
+  "score": 15.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "downstream performance",
+   "data curation"
+  ]
+ },
+ {
+  "id": "2612.40643",
+  "title": "Attribution Vergence: A Mechanistic Indicator across Grokking and Adversarial Transfer",
+  "abstract": "Connecting internal computational mechanisms to macroscopic model behaviors, such as grokking and adversarial transfer, is one of the central goals of mechanistic interpretation. However, while existing methods analyze isolated components or global representations, whether the structure of attributed contributions supporting model decisions admits a general macroscopic observable remains fundamentally open. We introduce Attribution Vergence, a measure that quantifies this structural reorganization across feature aggregation by measuring the change in Rényi-2 effective dimensionality. Under a unified Aggregation Node formulation encompassing attention and convolution, we ground the measurement via attribution preservation, axiomatic attribution compatibility conditions, an information-theoretic interpretation, and analysis on invariance, bounds, stability, and computation. Experiments on grokking and generative adversarial transfer show stronger behavioral responses than prior analysis tools and additional gains from the formulation. The profiles reveal source-model indicators shared across transfer targets and help formulate intervention-validated hypotheses about underlying computational mechanisms in grokking. Together, these results establish a computable measurement framework linking attribution organization to computational mechanisms and macroscopic behaviors, as a step toward a scientific understanding of AI models.",
+  "published": "2026-12-24",
+  "authors": [
+   "Jin Hu",
+   "Jiakai Wang",
+   "Ke Xu",
+   "Xianglong Liu"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 12.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "grokking"
+  ]
+ },
+ {
+  "id": "2612.41307",
+  "title": "Fisher-Informed Neural Operators for PDE-Constrained Inversion",
+  "abstract": "Scientific inverse problems often require repeated evaluations of high-dimensional PDE forward models, motivating neural surrogates as efficient alternatives to accurate numerical solvers. However, even when a surrogate closely approximates a numerical solver in $L^2$, using it as the forward model can yield highly inaccurate parameter estimates. Here, we study gradient-based minimization of observation error for parameter inversion and propose training neural surrogates using the leading eigenvectors of an amortized Fisher information matrix. The resulting Fisher-informed Neural Operator (FINO) is a derivative-informed neural operator that learns the forward model Jacobian only along directions relevant to maximum likelihood optimization. For computational efficiency, FINO uses randomized SVD to obtain an amortized set of Fisher-information eigenvectors. Our theoretical analysis relates Fisher directions to maximum-likelihood estimate recovery and characterizes how the effective rank of the inverse problem Jacobian enters through spectral truncation and conditioning. We evaluate FINO across seven inverse problems spanning Darcy flow, Navier--Stokes at different Reynolds numbers, Burgers at multiple grid resolutions, and seismic imaging. The results highlight the value of derivative supervision at high effective Fisher rank, where inverse sensitivity spans many parameter directions. On Navier--Stokes at $Re=100$, FINO reduces mean parameter RMSE by $42.8\\%$ relative to FNO trained only with $L^2$ and achieves lower RMSE than all five baselines. Controlled spectral decay experiments support this mechanism, while training set sweeps show that informative supervision directions enable better recovery from fewer training examples. The additional offline cost can be spread across repeated inversions.",
+  "published": "2026-12-24",
+  "authors": [
+   "Jeongjin Park",
+   "Grant Bruer",
+   "Huseyin Tuna Erdinc",
+   "Richard Rex Arockiasamy",
+   "Nisha Chandramoorthy",
+   "Felix Herrmann"
+  ],
+  "cats": [
+   "cs.AI"
+  ],
+  "score": 9.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral",
+   "effective rank"
+  ]
+ },
+ {
+  "id": "2612.40790",
+  "title": "PC-LeanQR: Partially Collapsed Lean Gibbs Sampling for High-Dimensional Quantile Regression",
+  "abstract": "Bayesian quantile regression provides a rigorous probabilistic framework to model quantile-specific predictor effects and quantify their uncertainty. In this article, we propose PC-LeanQR, a computationally efficient Bayesian method for high-dimensional quantile regression. The method integrates a continuous spike-and-slab prior with a partially collapsed thinned Gibbs sampler to achieve both computational scalability and estimation accuracy. The sampler targets a thinned joint posterior that retains the full precision block for active coefficients while permitting conditionally independent updates for inactive ones. Meanwhile, it explores alternative active sets by sequentially updating each inclusion indicator alongside its corresponding coefficient. Under regularity conditions, we establish model selection consistency within the hierarchical Bayesian framework. Extensive simulations demonstrate that PC-LeanQR outperforms both Bayesian and frequentist penalized competitors in parameter estimation and prediction. Furthermore, compared to other MCMC methods, it achieves greater sampling efficiency and produces the narrowest credible intervals. Finally, an application to rat eye TRIM32 data confirms its predictive performance at extreme quantiles and its ability to identify predictors whose importance differs across quantile levels. The \\texttt{R} code that implements our method is available on GitHub at \\href{https://github.com/jhwu9603-sketch/PC-LeanQR}{\\texttt{PC-LeanQR}}.",
+  "published": "2026-12-24",
+  "authors": [
+   "Jiahao Wu",
+   "Shanshan Qin",
+   "Archer Gong Zhang"
+  ],
+  "cats": [
+   "stat.ME",
+   "stat.CO",
+   "stat.ML"
+  ],
+  "score": 8.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "high-dimensional"
+  ]
+ },
+ {
+  "id": "2612.40958",
+  "title": "CoLES: A Continual Learning Evaluation Suite for Forgetting and Plasticity in LLM Post-Training",
+  "abstract": "Large language models (LLMs) must continually acquire new capabilities during post-training without eroding prior ones. However, current continual learning benchmarks often rely on limited training data and narrow task formulations, leaving the post-training dynamics of complex capabilities poorly understood. To bridge this gap, we introduce \\textbf{CoLES}, a continual learning evaluation suite spanning six heterogeneous tasks with 520K curated training examples. Building on CoLES, we investigate forgetting and plasticity across four LLMs, evaluating both classical continual learning methods and modern post-training paradigms. Our experiments yield four main findings: (i) shared LoRA learns less and forgets more than full fine-tuning; (ii) sequential full fine-tuning can yield positive backward transfer and outperform joint training by 1.31 points on Qwen3-4B; (iii) \\emph{format hijacking} can mask retained capabilities, causing apparent forgetting without knowledge loss; and (iv) our proposed update-free, length-normalized gradient-based metric for task-specific plasticity exhibits an overall negative correlation with task performance.",
+  "published": "2026-12-24",
+  "authors": [
+   "Peng Mi",
+   "Zhaoqing Wang",
+   "Enneng Yang",
+   "Li Shen",
+   "Tongliang Liu"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI"
+  ],
+  "score": 6.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "training dynamics"
+  ]
+ },
+ {
+  "id": "2612.40486",
+  "title": "Existence of a Spin-Glass Phase in Ising Spin Glasses with Long-Range Interactions in Arbitrary Dimensions",
+  "abstract": "The existence of a finite-temperature spin-glass phase in finite dimensions has long been an open question in statistical physics. In this paper, we consider an Ising spin glass with long-range interactions on $\\mathbb{Z}^d$, where the couplings $J_{xy}$ are independent Gaussian random variables with mean zero and variance $|x-y|^{-α}$. For every integer $d\\geq1$ and every $α$ satisfying $d<α<2d$, we prove that the model exhibits long-range spin-glass order in zero external field at all sufficiently low temperatures. Our proof uses a hierarchical decomposition of the lattice into blocks, inspired by Dyson's analysis of the one-dimensional Ising ferromagnet. To control cancellations between block overlaps of opposite signs, we derive a quantitative upper bound on the expected negative part of an overlap under a linear Gaussian perturbation. Whether the droplet picture or the replica symmetry breaking picture describes the low-temperature phase remains open.",
+  "published": "2026-12-24",
+  "authors": [
+   "Manaka Okuyama",
+   "Masayuki Ohzeki"
+  ],
+  "cats": [
+   "cond-mat.dis-nn",
+   "math-ph"
+  ],
+  "score": 6.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "statistical physics"
+  ]
+ },
+ {
+  "id": "2612.40712",
+  "title": "Beyond Ranking: How Score Spacing Shapes Visual Token Pruning",
+  "abstract": "Visual token pruning increasingly balances query relevance against visual diversity. We show that changing only the spacing between relevance scores can alter which tokens are retained and even reverse which selection rule performs better, despite leaving the ranking unchanged. We analyze two representative selection rules, determinantal point processes (DPP) and maximal marginal relevance (MMR). DPP relies on score ratios while MMR relies on score differences, so a rank-preserving transformation can shift them in opposite directions and swap their choices on the same candidates. Across five models, three benchmarks, and two pruning budgets, switching from Min-Max to rank-based spacing replaces an average of 15-29% of DPP's retained tokens and 50-54% of MMR's. The performance gap between DPP and MMR changes significantly in seven of ten model-budget settings after correction for multiple comparisons, with reversals observed in both directions. At both budgets, changing score spacing produces a larger mean absolute change in downstream performance than switching between the two rules. Comparing rules under a single or mismatched score mapping therefore conflates rule design with score scaling, so score spacing should be evaluated explicitly alongside the selection rule. Code is available at https://github.com/zju-SWJ/ScoreSpacing.",
+  "published": "2026-12-24",
+  "authors": [
+   "Wujie Sun",
+   "Can Wang",
+   "Defang Chen"
+  ],
+  "cats": [
+   "cs.CV",
+   "cs.CL",
+   "cs.LG"
+  ],
+  "score": 6.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "determinantal"
+  ]
+ },
+ {
+  "id": "2612.40754",
+  "title": "Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices",
+  "abstract": "Reasoning models answer better when they spend more compute at inference: a larger model, a longer chain of thought, or several samples combined by voting. Advice on how to split this compute comes from cost models built for large-batch serving, where reading the model weights is shared across many requests. Kinetics, a recent scaling law of this kind, notes that its conclusions may not hold for local use, where weight reads can dominate. We test this on Apple Silicon laptops. Across 11 configurations of Qwen3 and DeepSeek-R1-Distill (0.6B-14B parameters) on hard MATH problems, eight parallel samples cost 2.7-6.1x one sample rather than 8x. Yet for Qwen3, majority voting remains the weakest use of time: on the full MATH-500 and GPQA-Diamond, at equal wall-clock time, a larger model or longer reasoning answers more questions. To plan for a specific machine, we fit a three-term per-step cost model and transfer it with a two-minute hardware probe. Under rules fixed before data collection, the probe predicts decoding speed on three unseen Macs with 7.5-18.8% mean error, two to four times better than a bandwidth roofline. In a pre-registered test on held-out problems on an unseen 8 GB laptop, the planner's choices met every time limit on average, while choices from a Kinetics-style cost model overran the two main limits by 44-49%. Predicted times matched measured totals within 1.5%, partly because an over-prediction of decoding time (13-17%) offset the time for reading the prompt and forcing the answer, which the model omits.",
+  "published": "2026-12-24",
+  "authors": [
+   "Sneha Deshmukh"
+  ],
+  "cats": [
+   "cs.CL",
+   "cs.LG"
+  ],
+  "score": 5.0,
+  "topic": "scaling_law",
+  "hit": [
+   "scaling law"
+  ]
+ },
+ {
+  "id": "2612.41253",
+  "title": "Bandwidth Overshoot in Quantum Feature Maps Under Distribution Shift",
+  "abstract": "Quantum feature-map bandwidth controls the geometry and sensitivity of quantum representations, yet it is typically selected using validation data from the source distribution. Whether this bandwidth remains suitable under distribution shift is less understood. We investigate this question using periodic ($R_Y$) and Gaussian radial basis function (RBF) fidelity kernels across three medical imaging distribution shifts and four same-source controls. All experiments used noiseless simulations, with preprocessing fitted exclusively on source data and hyperparameters selected through source validation. Across all three shifts, both kernel families exhibited bandwidth overshoot. The source-selected bandwidth exceeded the best-performing target bandwidth within the tested grid. The resulting loss in area under the receiver operating characteristic curve (AUC) ranged from 0.004 to 0.010 for the Organ view shifts and from 0.080 to 0.111 for the external oral-lesion cohort. At source-selected bandwidths, Gram matrices exhibited substantially higher effective ranks than at target-optimal bandwidths, consistent with a preference for smoother representations under shift. Trained four-qubit $R_Y$ and instantaneous quantum polynomial-time (IQP) circuits exhibited the same overshoot direction across five random seeds on the oral task. A retrospective $R_Y$-kernel probe closely tracked the trained circuit's target AUC across bandwidths (Spearman correlation = 0.964), although it required target labels. Logistic regression on the same frozen features outperformed both source-selected quantum kernels across all three shifts. These findings reveal a limitation of source validation for quantum encoding-scale selection. Bandwidths that perform well in distribution can produce overly sharp representations under distribution shift.",
+  "published": "2026-12-24",
+  "authors": [
+   "Akshay Bhagwan Sonawane",
+   "Sophie Choe",
+   "Lakshman Tamil"
+  ],
+  "cats": [
+   "quant-ph",
+   "cs.LG"
+  ],
+  "score": 5.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "effective rank"
+  ]
+ },
+ {
+  "id": "2612.41191",
+  "title": "Improving Plasticity in Continual Reinforcement Learning via Orthogonal Equivalence Transformation",
+  "abstract": "In continual reinforcement learning (CRL), an agent's ability to learn new tasks can gradually decline as training progresses, a phenomenon known as loss of plasticity. Recent studies have explored orthogonal regularization to mitigate this decline. However, our analysis of several such methods reveals a trade-off between enforcing orthogonality in the weight matrices and adapting to new tasks. We also find that (1) regularization can preserve plasticity even when the target singular values come from a randomly initialized matrix and (2) keeping update magnitudes consistent across hidden layers can improve performance. Motivated by these observations, we propose COET, a framework for CRL based on orthogonal equivalence transformations. Concretely, COET applies orthogonal transformations to both sides of each hidden weight matrix, preserving its initial singular values without adding a spectral penalty to the task loss. We construct these transformations using the exponential map, the Cayley transform, or the polar retraction. To reduce computational cost, we present efficient approximations to all three maps and derive their local error bounds under a common budget of matrix multiplications. We also incorporate a consistent update rule that to keep weight updates comparable in magnitude. Finally, we conduct experiments on MetaWorld, the DeepMind Control Suite, and Procgen to evaluate COET's ability to preserve plasticity.",
+  "published": "2026-12-24",
+  "authors": [
+   "Guodong Zheng",
+   "Qiyang Zhou",
+   "Enneng Yang",
+   "Sijie Yang",
+   "Yihan Chen",
+   "Yan Sun",
+   "Peng Wang",
+   "Xiaochun Cao",
+   "Li Shen"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 5.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral",
+   "singular value"
+  ]
+ },
+ {
+  "id": "2612.40287",
+  "title": "Dual-Interaction Wave Dynamics: Phase-Coherent Interference and Dissipative Integration in Computational Wave Systems",
+  "abstract": "Simulating driven-dissipative wave systems and modeling asynchronous continuous-time sequences share a core computational challenge. Both tasks must preserve phase-coherent relational interactions across distributed modes. At the same time, they must integrate external forcing across irregular temporal intervals ($Δt_n$). Unfortunately, existing methods suffer from major conceptual limitations. Standard numerical integrators incur step-size stiffness or operator-splitting errors across coarse irregular intervals. Heuristic neural sequence layers conflate oscillatory phase mixing with dissipative amplitude decay. In this paper, we attack these limitations by introducing Dual-Interaction Wave Dynamics (DIWD). The guiding idea is to decouple wave evolution into two complementary operators: (1) an internal phase-coherent interference operator (PadongInterference), motivated by unitary superposition, that modulates modal squared-modulus intensities across coupled sub-waves without collapsing wave amplitudes; and (2) an external continuous-time integration operator (DAWINLinear) based on exact zero-order-hold (ZOH) propagation under a non-Hermitian effective generator. We establish exact norm-preservation conditions for the interference kernel. We also prove sampling-independent spectral boundedness and perturbation contraction for the exact ZOH recurrence, and formalize its correspondence to driven conditional non-Hermitian wave equations. Numerical experiments across a 32-mode stiff linear lattice and an independent spatially coupled nonlinear wave lattice with heterogeneous damping demonstrate stable exact propagation for the specified linear dynamics and lower prediction error than classical Strang operator splitting and complex-valued recurrent baselines.",
+  "published": "2026-12-24",
+  "authors": [
+   "Byunggu Yu"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI",
+   "physics.comp-ph",
+   "quant-ph"
+  ],
+  "score": 5.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral",
+   "superposition"
+  ]
+ },
+ {
+  "id": "2612.40275",
+  "title": "The Limits of Quadratic Intuition: Hessian Rotation in Large-Step LLM Optimization",
+  "abstract": "Quadratic models have explained many phenomena in deep learning optimization, motivating us to exploit quadratic theory to design better optimization algorithms. Surprisingly, several natural prescriptions derived from quadratic intuition fail to deliver their expected benefits in LLM pretraining. These failures motivate us to investigate the limits of quadratic intuition in large-step optimization. We identify four striking phenomena: (i) the learning rate multiplied by the maximal Hessian eigenvalue can remain far above the classical stability threshold of 2, while its directional counterpart continues to oscillate around 2; (ii) projecting out the leading Hessian eigenvector to suppress oscillations either triggers severe loss spikes or fails to accelerate optimization; (iii) moving along the leading Hessian eigenvector achieves surprisingly little loss reduction; and (iv) model merging fails to replace learning rate decay despite its superior asymptotic convergence rate on noisy quadratic models. To understand these phenomena, we turn to one of the simplest nonquadratic models, logistic regression with only two training examples. We prove that gradient descent can sustain arbitrarily large supercritical sharpness over any prescribed horizon while more than halving the loss. The key insight is that while sharpness remains high, the samples dominating the local curvature change at every step, inducing dramatic Hessian rotation. We further discover a strong dependence of Hessian rotation on the learning rate in LLM pretraining. Under full-batch gradient descent, the sharpest Hessian eigendirection remains nearly fixed at small learning rates but rotates by up to $79.2^\\circ$ per step at large learning rates. We conjecture that rapid Hessian rotation at large learning rates poses a fundamental challenge to developing second-order optimizers that outperform large-step first-order methods.",
+  "published": "2026-12-24",
+  "authors": [
+   "Huanran Chen",
+   "Kaiyue Wen",
+   "Haodong Wen",
+   "Ke Shen",
+   "Kaifeng Lyu",
+   "Jun Zhu"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 5.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "sharpness"
+  ]
+ },
+ {
+  "id": "2612.41421",
+  "title": "Learning to Trade Efficiently with Financial World Models",
+  "abstract": "Given a fixed compute budget, can learning to predict the world outperform directly learning to act in it? We investigate this question in financial markets, where decision-making decomposes into predicting market outcomes and optimizing a portfolio given that knowledge. Despite known downstream objectives and readily available supervision, the signal-to-noise ratio is exceptionally low. We derive an optimal compute allocation between task-agnostic predictive learning and task-specific policy learning under a local gradient-estimation criterion, showing that the separation can be computationally advantageous even without improving the signal-to-noise ratio of the task-specific objective. We introduce LeJEPA-WM, a financial world model that autoregressively predicts pretrained, frozen market representations, and subsequently train a lightweight policy head to maximize portfolio Sharpe ratio net of transaction costs. Across ten years of backtesting with a robust transaction cost model, our approach achieves higher out-of-sample Sharpe ratios than both direct supervision and a return-prediction baseline at a fraction of their training compute at their largest evaluated compute budgets.",
+  "published": "2026-12-24",
+  "authors": [
+   "Humzah Merchant",
+   "Bradford Levy",
+   "Randall Balestriero"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 3.0,
+  "topic": "scaling_law",
+  "hit": [
+   "compute budget"
+  ]
+ },
+ {
+  "id": "2612.41283",
+  "title": "HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models",
+  "abstract": "While large vision-language models scale to ultra-long sequences, the quadratic complexity of softmax attention becomes a severe bottleneck for both multimodal understanding and video generation. Existing inter-layer hybrids retain expensive full-attention layers, uniform intra-layer hybrids ignore modality-specific structure, and sparse video methods often preserve the full KV cache. We argue that efficient attention must combine global context compression with exact token-level retrieval. Our analysis reveals substantial heterogeneity across modalities, heads, and depth: visual rows are often diffuse and compressible, whereas text rows motivate exact token-level retrieval, and heterogeneous cross-modal mass makes universal replacement unsafe. We therefore propose HyLin, a Hybrid Linear architecture centered on a modality-routed hybrid attention module, HLWA. In replaceable VLM layers, HLWA routes visual queries through a constant-state global Linear Attention stream and applies causal softmax attention over the full text prefix, and then restores multimodal row order. Theory-guided calibration and downstream sensitivity identify high-risk layers, with 25% retained as full attention. A four-stage curriculum performs operator alignment, layer selection, vision-language distillation, and supervised fine-tuning. For video DiTs, we instantiate the principle of combining global compression with exact retrieval with a distinct bidirectional operator. HyLin-7B closely tracks its full-attention teacher on numerous benchmarks while delivering $2.1\\times$ prefill and $3.6\\times$ decode speedup together with $3.4\\times$ memory reduction at 64K tokens; the video-DiT variant accelerates HunyuanVideo-13B by $1.94\\times$ with competitive VBench quality.",
+  "published": "2026-12-24",
+  "authors": [
+   "Xuerui Qiu",
+   "FangZhi Zhong",
+   "Shaowei Gu",
+   "Jianing Liu",
+   "JiaKui Hu",
+   "Jiabo Tong",
+   "Anjie Hu",
+   "Yitong Duan",
+   "Bo XU",
+   "Guoqi Li"
+  ],
+  "cats": [
+   "cs.AI"
+  ],
+  "score": 3.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "gue "
+  ]
+ },
+ {
+  "id": "2612.41241",
+  "title": "DuetQ: Jointly Optimizing Codebooks and Assignments for Low-Bit Post-Training Quantization",
+  "abstract": "Post-training quantization (PTQ) substantially reduces the deployment costs of large language models (LLMs), yet preserving model quality remains challenging at extremely low bit widths. In this paper, we propose DuetQ, an efficient optimization framework that jointly optimizes the codebooks and assignments for PTQ. The key idea is to decouple continuous layer-wise reconstruction loss from discrete quantization by an equivalent reformulation. Importantly, the resulting quantization subproblems admit exact solutions for both affine quantizers and nonuniform scalar codebooks. We establish the convergence of the DuetQ method for PTQ. Moreover, we establish an asymptotic R-linear rate of the sequence generated by DuetQ, which justifies its efficiency for PTQ from the theoretical perspective. Extensive experiments across three LLMs with model parameters from 1B to 14B demonstrate that DuetQ consistently outperforms competing PTQ baselines in both perplexity and average zero-shot task accuracy. We also extend DuetQ to diffusion transformers, achieving superior fidelity to full-precision image generations under 4-bit weight quantization. We release quantized checkpoints for Mistral-7B and PixArt-$Σ$ at https://huggingface.co/Pi-y.",
+  "published": "2026-12-24",
+  "authors": [
+   "Zhexuan Gu",
+   "Zonglin Yang",
+   "Guan Wang",
+   "Yancheng Yuan"
+  ],
+  "cats": [
+   "cs.AI"
+  ],
+  "score": 3.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "checkpoint",
+   "perplexity"
+  ]
+ }
+]
