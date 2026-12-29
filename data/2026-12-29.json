@@ -1,0 +1,346 @@
+[
+ {
+  "id": "2612.44876",
+  "title": "OrgLaw: Bridging Organizational Topology and Context Representation via Scaling Laws",
+  "abstract": "Organizational contexts for large language model agents span heterogeneous sources, intricate role and access structures, and multi-domain tasks, yet existing long-context methods treat context as flat token sequences and overlook how organizational and task structure shape performance and cost. To study this systematically, we build OrgGrid, a controlled benchmark covering 84 organizational worlds, 2,688 tasks, and five context representations, and evaluate ten models to derive OrgLaw, empirical scaling laws for organizational context. We show that both task success and execution cost are closely governed by measurable organizational context dimensions, with regression scaling models achieving an average $R^2 = 0.842$ for success and $R^2 = 0.993$ for cost across six diverse models, while no single representation is universally optimal across regimes. Guided by OrgLaw, condition-aware selection identifies the optimal representation in 85% of unseen regimes, improving success by +3.45 percentage points over raw context on average across six models while outperforming even the per-model best fixed representation at lower token cost, with up to 30.9% token savings on our primary backbone.",
+  "published": "2026-12-28",
+  "authors": [
+   "Yuzhou Chen",
+   "Yifan Zhu",
+   "Yan Wang",
+   "Yu Mi",
+   "Xuekun Zhang",
+   "Runze Jiang",
+   "Shuaike Dong",
+   "Licheng Pan",
+   "Bingyu Zhu",
+   "Longtao Huang",
+   "Zhixuan Chu"
+  ],
+  "cats": [
+   "cs.CL",
+   "cs.AI"
+  ],
+  "score": 40.0,
+  "topic": "scaling_law",
+  "hit": [
+   "scaling law",
+   "scaling laws"
+  ]
+ },
+ {
+  "id": "2612.45126",
+  "title": "Neuro-Fuzzy Kolmogorov's Network: Relation to Kolmogorov-Arnold Networks and Open-Source Code",
+  "abstract": "Neuro-Fuzzy Kolmogorov's Network (NFKN), its predecessor Fuzzy Kolmogorov's Network (FKN), and their generalization, the Multilayer Spline-based Fuzzy Neural Network (MS-FNN), were developed between 2004 and 2011 around Kolmogorov's superposition theorem (KST), with learnable piecewise-linear or B-spline functions on the network connections. Kolmogorov-Arnold Networks (KANs; Liu et al., 2024) share this principle. Such superpositions of univariate functions scale linearly with the input dimension and, with fixed knots, can be trained by direct least squares. This technical note shows that, within the range covered by the membership functions, an NFKN or MS-FNN layer with identity activation is a special case of a KAN layer, with zero residual branch ($w_b = 0$) and knots shared by all neurons of the layer. It compares how these networks match the range of the splines to the outputs of the preceding layer: affine rescaling onto $[0, 1]$ (2004/2007), per-epoch knot tracking to the training-set $[\\min, \\max]$ (2005/2009/2011), and KAN's sample-based grid updates with least-squares refitting of the spline coefficients, which must also accommodate its $\\mathrm{silu}(x)$ residual branch. It also documents the linear growth of the number of fuzzy rules with the input dimension, the native handling of categorical and missing inputs, and the deterministic SVD/PCA initialization. The original MATLAB code is archived on Zenodo, and a new open-source PyTorch package, nfkn, reimplements these networks with current training methods.",
+  "published": "2026-12-28",
+  "authors": [
+   "Vitaliy Kolodyazhniy"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.NE"
+  ],
+  "score": 15.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "olmo"
+  ]
+ },
+ {
+  "id": "2612.44264",
+  "title": "Grokking on Interpolation Fibers: Kernel Tracking and Weight-Decay Clocks in Deep Nonlinear Networks",
+  "abstract": "A neural network trained with weight decay can fit its training data early and generalize much later. This delay is known as grokking, and for deep nonlinear networks it is only partly understood. We study gradient flow with weight decay and derive an exact equation for the network function at every input. For homogeneous networks, the equation says that the function relaxes toward the kernel ridge predictor built from the current tangent kernel of the network. After the data are fitted, the test error therefore follows the error of this predictor, and it keeps falling only as long as the tangent kernel improves. We compute the relaxation rates at the end of training, the sample sizes at which the data leave no freedom in each layer, and bounds on the weight decay at which all weights collapse to zero. For analytic activations, finitely many samples determine every network that fits the data. For ReLU no finite number does, although the equation for the function remains valid along the nonsmooth flow. For modular addition, we solve the dynamics in closed form and prove that the tangent kernel ends up predicting the target. Experiments on small networks confirm the results.",
+  "published": "2026-12-28",
+  "authors": [
+   "Taeyoung Kim"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI"
+  ],
+  "score": 15.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "gradient flow",
+   "grokking"
+  ]
+ },
+ {
+  "id": "2612.44300",
+  "title": "NormGenesis-Evo: Does Multi-Agent Social Simulation Teach Scope-Sensitive Dialogue Adaptation?",
+  "abstract": "A socially competent dialogue system must remember negotiated expectations without overgeneralizing them across people or settings. We test a falsifiable proposition: numeric state convergence during multi-agent simulation is neither a sufficient proxy for interpersonal adaptation nor a guarantee that exported public transcripts improve a downstream learner over episodic memory alone. We introduce NormGenesis-Evo, an auditable longitudinal generation framework pairing an evidence-linked API engine with a 126-world multilingual GPU experiment (English, Chinese, Korean; Qwen3.5-4B and OLMo 3 7B) across five paired controls (full, memory-only, static, shuffled other-agent history, and no interaction). Auditing state trajectories, behavioral probes, 16 LoRA adapters, 28 order-swapped LLM-judge contrasts (1,152 predictions), and blinded 2x2 evaluation establishes four findings. First, internal acceptance rises from 0.375 to 0.698 (Qwen) and 0.901 (OLMo) in full worlds, yet rises comparably under shuffled histories (0.702, 0.840), with only 35.7% inter-judge stance agreement. Second, full and memory-only adapters produce verbatim identical responses in 51.4% (74/144) of pairs, all eight judge intervals include 0.5, and order flips remove 35.9% and 58.2% of judgments. Third, isolating the relevant history segment at inference repairs cross-domain overtransfer. Fourth, blinded evaluation centers full-versus-memory preference near parity (0.556, 0.444), while history-use and overgeneralization ratings separate scope adherence from boundary violations. Our code and datasets will be released publicly.",
+  "published": "2026-12-28",
+  "authors": [
+   "Minki Hong"
+  ],
+  "cats": [
+   "cs.CL"
+  ],
+  "score": 15.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "gue "
+  ]
+ },
+ {
+  "id": "2612.44485",
+  "title": "Stochastic monotonicity of noncentral Wishart eigenvalues",
+  "abstract": "The noncentral chi-square distribution is known to be strictly stochastically increasing in the noncentrality parameter. In this study, we prove its generalization to the noncentral Wishart distribution, conjectured by \\cite{PerlmanOlkin1980}, in a strict form. Specifically, the expectation of a nonconstant nondecreasing function of the eigenvalues of the noncentral Wishart matrix strictly increases if the eigenvalues of the noncentrality parameter increase. This result implies that the power of an invariant test in multivariate analysis of variance with a monotone acceptance region is strictly increasing in each noncentrality parameter, which covers Pillai's trace test. The proof is based on coupling of the singular value processes of matrix Brownian motions.",
+  "published": "2026-12-28",
+  "authors": [
+   "Takeru Matsuda"
+  ],
+  "cats": [
+   "math.ST",
+   "math.PR"
+  ],
+  "score": 11.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "singular value",
+   "eigenvalue"
+  ]
+ },
+ {
+  "id": "2612.44591",
+  "title": "AdaPolar: Noise-Aware Polar Optimization for Deep Learning",
+  "abstract": "A small singular value of a stochastic gradient can reflect either a weak, persistent learning signal or minibatch noise -- two cases calling for opposite updates. Because raw singular energy multiplies cross-batch persistence by directional scale, large-scale noise can outrank weak steady signals and damping raw momentum suppresses the wrong modes. AdaPolar follows one principle: equalize gradient scales first, then shape the singular spectrum. Short-axis preconditioning ($k = \\min(m,n)$) removes scale skew without $\\mathcal{O}(m^2)$ states, turning selective polar shrinkage from hurting raw momentum into improving whitened updates even under optimized learning-rate schedules. Across basis refreshes, one scalar per row keeps rotated moments realizable, while our order-preserving quintic and online noise floor combine implicit and adaptive shrinkage into two tall polar GEMMs under one shared base learning rate. Pretraining LLaMA-1.2B (25.2B tokens), AdaPolar reaches 2.4460 validation loss, matches AdamW using 35% fewer tokens ($1.53\\times$) and 32% less wall time ($1.48\\times$; +3.7% full-run overhead), and transfers with unchanged defaults across heavy-tail noise, vision, 4 kHz nanopore decoding, and LoRA.",
+  "published": "2026-12-28",
+  "authors": [
+   "Mingyu Gao",
+   "Yijun Liu",
+   "Changhong Cai",
+   "Youxin Jiang",
+   "Yilin Wang",
+   "Qingfu Zhu",
+   "Wanxiang Che"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI"
+  ],
+  "score": 6.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "singular value"
+  ]
+ },
+ {
+  "id": "2612.44587",
+  "title": "Selective Wireless Energy Transfer With Nonlinear Rectifier Memory",
+  "abstract": "With a common radio-frequency (RF) excitation, receivers with identical static responses but different response times can deliver different load powers when the order and duration of the transmitted power levels change, even though the fraction of time spent at each level remains fixed. We derive exact periodic powers and switching limits for asymmetric dynamics, and characterize spectral selectivity, peak-feasible waveform synthesis, and joint load-power optimization for symmetric dynamics. Under mean and peak power constraints without a bandwidth restriction, we derive exact individual power bounds for binary excitation and for arbitrary profiles in specified two-rate and prescribed-voltage diode models. For two otherwise identical contractive rectifiers, nested duty-cycle envelopes characterize the exact asymptotic binary power-gap limits as the response-time ratio tends to infinity. We further establish conditions for exact joint optima and a convergent block-based optimization method for finite response-time ratios. For a carrier-averaged nonlinear diode, second-order spectral analysis identifies the voltage threshold for reversal under prescribed terminal voltage. We prove that sufficiently small nonconstant modulation about a static resistance match favors the faster of two otherwise identical receivers, with a uniform selectivity coefficient above 0.56 within the no-breakdown regime at positive operating amplitudes. At equal available RF power, the faster receiver delivers 30% more load power in a matched example. With local threshold calibration and feasible hold power, common activation and reset schedules enable class selection for the evaluated fixed-link gains spanning 20 dB, including reference and response-time uncertainty. These results characterize selectivity through waveform timing without spatial beamforming or explicit address signaling.",
+  "published": "2026-12-28",
+  "authors": [
+   "Ahmed Elshafie"
+  ],
+  "cats": [
+   "cs.IT",
+   "cs.NI"
+  ],
+  "score": 6.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral analysis",
+   "spectral"
+  ]
+ },
+ {
+  "id": "2612.44436",
+  "title": "An Optimality Criterion for Equi-Difference Conflict-Avoiding Codes of Odd Length and Weight Three",
+  "abstract": "Conflict-avoiding codes schedule asynchronous transmissions without feedback. A code of length $L$ and weight $w$ guarantees each of up to $w$ simultaneously active users at least one successful transmission in every $L$ consecutive slots. For odd $L$, multiplication by $2$ induces a permutation of the nonzero residues modulo $L$, taken up to sign. We determine the maximum size of weight-3 codes when this permutation has at most four odd cycles, counting fixed points as cycles of length one. Let $N$ be the largest divisor of $L$ such that $4$ has odd multiplicative order modulo every prime divisor of $N$. The maximum size exceeds that of a maximum equi-difference code by exactly one precisely when $N$ is squarefree and at least three odd cycles have length greater than one; otherwise the two maxima coincide. In the former case a single non-equi-difference codeword suffices. The proof combines an arithmetic classification of the admissible lengths, matching theory, and $p$-adic valuations. For each fixed $N$ we derive an unconditional asymptotic formula for the number of admissible lengths. Under the generalized Riemann hypothesis, the prime lengths covered by our classification have density about $90.38\\%$ among all primes.",
+  "published": "2026-12-28",
+  "authors": [
+   "Mengxiao Han",
+   "Lidong Wang",
+   "Xiuling Shan",
+   "Zihong Tian"
+  ],
+  "cats": [
+   "math.CO",
+   "cs.IT"
+  ],
+  "score": 5.0,
+  "topic": "complex_analysis_zeta",
+  "hit": [
+   "riemann hypothesis"
+  ]
+ },
+ {
+  "id": "2612.45100",
+  "title": "Optimal Rates for Learning $k$-Means",
+  "abstract": "We determine the minimax expected excess risk of $k$-means clustering from $n$ independent samples of an unknown distribution on the unit ball of $\\mathbb{R}^d$. For all $k\\ge 3$, $d\\ge 1$ and $n\\ge 1$ it is, up to absolute constants, $k^{-2/d}\\min\\{1,\\sqrt{k\\min(d,1+\\log k)/n}\\}$. For fixed $d$ and small fixed $\\varepsilon>0$, we also show that estimating the optimal cost up to $\\varepsilon k^{-2/d}$ takes $Θ(k/\\log k)$ samples, whereas finding centers of this accuracy takes $Θ(k)$.",
+  "published": "2026-12-28",
+  "authors": [
+   "Yang Cao",
+   "Haoran Qi",
+   "Hanzhi Wang"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.DS",
+   "math.ST"
+  ],
+  "score": 4.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "excess risk"
+  ]
+ },
+ {
+  "id": "2612.44108",
+  "title": "Universal designs: Optimal algorithms for online D-optimal design of experiments",
+  "abstract": "We study the fully adversarial online D-optimal experimental design problem. In each round, the learner reallocates the experimental budget over $n$ experiments before observing the $r$-dimensional information vectors, and suffers the negative log-determinant of the resulting information matrix. The competition is against the best fixed allocation in hindsight over $T$ rounds. When $r=1$, we recover classical online portfolio selection, with sharp regret bound $O((n-1)\\log T)$. In general, Minkowski's determinant inequality gives regret $O(r(n-1)\\log T)$ for a tempered Gibbsian predictor generalizing Cover's Universal Portfolios. This can be substantially improved near saturation ($n-r$ small): we find an algorithm with regret $O(\\min\\{r,n-r\\}(n-r)\\log(nT))$ for $1\\le r\\le n$, and show tightness up to a factor subpolynomial in $\\min\\{r,n-r\\}$. In particular, for $r=n-1$ the $(n-1)^2$ factor reduces to $1$. We also prove a matching excess risk guarantee for regularized empirical risk minimization in the i.i.d. setting, bypassing online-to-batch conversion. These improvements rely on several observations. First, in the complementary regime $n/2<r<n$, we strengthen $1/r$-mixability of the log-determinant loss to $1/(n-r)$-mixability, by replacing the posterior mean with a certain minimax predictor. Verifying complementary mixability reduces to a sharp inequality for random projectors of a given rank. Its generalization to arbitrary positive-semidefinite matrices extends the sharp lower bound on total variation distance via means and variances, proved by Nishiyama (arXiv:2212.05820, 2022); it also gives a stochastic improvement of the sharp Hadamard-product inequality due to Vybíral (Adv. Math., 2020) and Khare (Proc. Amer. Math. Soc., 2021). Improvement of $n-1$ to $n-r$ is due to a variance reduction technique, emulating the matching improvement in the i.i.d. setting.",
+  "published": "2026-12-28",
+  "authors": [
+   "Ehsan Asadollahi",
+   "Dmitrii M. Ostrovskii"
+  ],
+  "cats": [
+   "cs.LG",
+   "math.OC",
+   "math.ST"
+  ],
+  "score": 4.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "excess risk"
+  ]
+ },
+ {
+  "id": "2612.44163",
+  "title": "Slower Where It Counts: Layer-Selective FlashAttention Under a Fixed Time Budget",
+  "abstract": "In bfloat16 training, FlashAttention processes more tokens per second than PyTorch's Math backend, but Math's gradients can align more closely with a full-precision (FP32) reference. Even when FlashAttention yields lower validation loss than Math in a fixed time, it need not be the best choice for every layer. On Pythia-410M, using Math in just the final three layers beat both uniform backends in the same time. On SmolLM2-360M, the same switch cost nearly as many updates but raised loss relative to FlashAttention. Local gradient errors inside attention were a poor guide to which checkpoints would benefit. Across twelve checkpoints, the five with the highest absolute attention scores before softmax showed the largest loss increases under FlashAttention at equal update counts. Lowering those scores in Pythia-410M's final three layers nearly closed the gap between backends in full-model gradient alignment with FP32. We use gradient alignment to identify the layers on Pythia-410M and to set a peak-score cutoff for reusing that placement on new checkpoints. With the Phi family excluded from calibration, a single forward scan recommended switching Phi-2's final three layers. At matched time, even the worst mixed run on Phi-2 beat the best with either backend alone, both in full-model training and in low-rank adaptation.",
+  "published": "2026-12-28",
+  "authors": [
+   "Chongyi Wang",
+   "Jiarui Zhu",
+   "Changyu Liu",
+   "Hao Zhou",
+   "Jianshan Yang",
+   "Jian Huang"
+  ],
+  "cats": [
+   "cs.CL",
+   "cs.LG"
+  ],
+  "score": 4.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "checkpoint",
+   "pythia"
+  ]
+ },
+ {
+  "id": "2612.44999",
+  "title": "LiveTrainBench: Evaluating AI Agents as Online Training Supervisors",
+  "abstract": "Deep neural network training often encounters mid-run instabilities and regime shifts, including language-model curvature spikes, noisy-label memorization, long-tail classifier skew, continual plasticity loss, and stiff PDE plateaus, that fixed pre-run recipes struggle to handle. We introduce LiveTrainBench (LIVETRAIN), an OSsandboxed benchmark that evaluates closed- and open-weight agents as online training supervisors under a fixed single-run compute budget across eight diverse workloads and six dimensions of control. To prevent dataset memorization and isolate causal effects, agents observe only training and validation telemetry with dataset, model, and task identities anonymized and held-out test splits isolated from memory, while deterministic execution enables exact counterfactual replays from any mid-run decision point. Across twelve model families and 6,780+ trajectories, supervision capability scales with model size, generation, and reasoning effort along a performance-versus-token Pareto frontier, and top single-run agents outperform multi-trial online search, offline hyperparameter sweeps, and task-aware literature baselines on most workloads. However, counterfactual replays also identify failure modes: extra reasoning effort can hurt several mid-tier models or restricted action spaces, frequent shallow pauses underperform sparser deep reasoning on curvature-sensitive runs, and decision-tree rollouts show that causal gains concentrate at mid-tolate transitions with substantial variance across domains.",
+  "published": "2026-12-28",
+  "authors": [
+   "Xinbo Wu",
+   "Yueheng Zhang",
+   "Hongyi Cai",
+   "Alex Xi"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI"
+  ],
+  "score": 3.0,
+  "topic": "scaling_law",
+  "hit": [
+   "compute budget"
+  ]
+ },
+ {
+  "id": "2612.44320",
+  "title": "DyG-LA: Dynamic Graph Learning via Linear Attention and Recurrent Matrix States",
+  "abstract": "Continuous-time dynamic graphs (CTDGs) represent interactions as timestamped events, as in social, e-learning, and decentralized finance (DeFi) networks. Existing models trade sequence cost against memory capacity: Transformer encoders become expensive on long histories unless events are merged into coarse patches, while memory-based models compress each node's history into a single vector where different behaviors can overwrite each other. We propose DyG-LA, which pairs a chunked linear-attention sequence encoder (RWKV-6), whose cost scales linearly on long histories, with multi-head Matrix-Valued Hidden States (MVHS) that store each node's memory in separate matrix subspaces rather than a single vector. DyG-LA also uses recency-weighted shared-neighbor counts, learns adaptive weights over its components for each prediction, and is trained with a causal mix of random and past-edge negative examples (without future leakage). Across twelve DyGLib benchmarks (3 seeds), DyG-LA outperforms eight published baselines trained with random negatives on 9 of 12 datasets under both Historical (87.17% macro AP) and Inductive (83.90%) evaluation, and stays ahead of DyGFormer and GraphMixer retrained with the same objective on UCI and on Wikipedia Historical evaluation. This training also improves frozen-backbone node classification by 1.73 to 2.70 ROC-AUC points over random-only training. On UCI and Wikipedia, DyG-LA trains 2.66-2.80x faster per epoch than DyGFormer, and at history length 2048 its encoder uses 2.86x less GPU memory than unpatched DyGFormer. On the 12.58M-event DeXposure DeFi network, singular value decomposition (SVD) of the learned MVHS matrices enables direct inspection of single-role and multi-role entities without a separate explanation model.",
+  "published": "2026-12-28",
+  "authors": [
+   "Hayatullah Hassanpour",
+   "Josue Obregon"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 3.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "singular value"
+  ]
+ },
+ {
+  "id": "2612.44103",
+  "title": "Identical Mean-Field Predictions,Exponentially Different Width Requirements",
+  "abstract": "How wide must a network be to follow its infinite-width limit throughout training? The limiting predictions alone cannot tell us. We construct two initializations of one two-layer network whose limiting predictions agree at every time. To keep the mean prediction within $ε$ of this path, one needs width of order $ε^{-2}$, but the other needs width exponential in a power of $1/ε$. In the second network, a small sampling imbalance sets two groups of neurons in motion. Their linear effects cancel, but their quadratic effect grows as the training residual shrinks. When the two meet, the finite network fits \\emph{earlier} than its limit. For fixed data, bounded smooth features and limiting training loss $O(t^{-c})$, $0<c<2$, we prove the sharp worst-case bias rate $(\\log N)^{-c/(2-c)}$ in gradient flow and small-step gradient descent. In a tuned tanh network we predict individual training times from initial counts and determine when a spread in the weights erases the advantage.",
+  "published": "2026-12-28",
+  "authors": [
+   "Yuyang Wang",
+   "Jirong Yang"
+  ],
+  "cats": [
+   "cs.LG",
+   "math.PR"
+  ],
+  "score": 3.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "gradient flow"
+  ]
+ },
+ {
+  "id": "2612.44721",
+  "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+  "abstract": "We introduce LLaDA3.0-Live, an open-source full-duplex speech-to-speech model integrating a streaming audio encoder, a 7.9B mixture-of-experts language backbone Thinker (1.3B active), and an expressive streaming audio decoder (Talker). Designed for real-time interaction, it aligns perception, generation, and delegation along a unified causal timeline to handle pauses, backchannels, and interruptions. For advanced delegation such as search and computer-use agents, it decouples dialogue from background execution and information integration. To reduce latency, Thinker jointly optimizes autoregressive and block diffusion objectives in a shared backbone for self-speculative decoding, while Talker achieves ~10~ms first-frame latency with fine-grained control over prosody, emotion, dialects, and paralinguistics. LLaDA3.0-Live scores 94.3 on the Artificial Analysis Intelligence Index Conversational Dynamics benchmark (600~ms interruption and 990~ms resumption latencies) and 53 on Full-Duplex-Bench v3, while surpassing GPT-Realtime-2 in streaming speech synthesis quality.",
+  "published": "2026-12-28",
+  "authors": [
+   "Haoxing Chen",
+   "Kun Chen",
+   "Xueyi Chen",
+   "Zhiyu Cui",
+   "Jinjie Gu",
+   "Zhangxuan Gu",
+   "Yuge Huang",
+   "Yilei Jiang",
+   "Zhenzhong Lan",
+   "Hao Li",
+   "Jianguo Li",
+   "Yuke Li",
+   "Huabin Liu",
+   "Haoxuan Liu",
+   "Kaiyang Liu",
+   "Jian Liu",
+   "Lin Liu",
+   "Zihang Liu",
+   "Yuxuan Lou",
+   "Yuxin Ma",
+   "Guobin Ma",
+   "Xiusong Sun",
+   "Renhe Sun",
+   "Ye Tao",
+   "Qi Wang",
+   "Huanyu Wang",
+   "Weiqiang Wang",
+   "Lingxiao Wei",
+   "Jincenzi Wu",
+   "Rumeng Wu",
+   "Yipeng Xing",
+   "Chenyi Yan",
+   "Kai Yang",
+   "Yingtao Zhang",
+   "Zhihui Zhang",
+   "Yuan Zhou",
+   "Liwang Zhu",
+   "Pengcheng Zhu"
+  ],
+  "cats": [
+   "cs.SD",
+   "cs.AI"
+  ],
+  "score": 3.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "gue "
+  ]
+ }
+]
