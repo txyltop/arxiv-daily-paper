@@ -1,0 +1,318 @@
+[
+ {
+  "id": "2612.45730",
+  "title": "What Does a Training Token Buy? Contextual Information Gain Beyond Perplexity Across Open Model Suites",
+  "abstract": "A held-out loss can fall because a language model uses its context better, or because its expectations before it sees any context improve. A loss curve alone cannot tell the two apart, because the loss sums both contributions. We separate them by scoring each held-out token twice, once given its context and once under the model's own contextual marginal distribution, its next-token prediction averaged over reference contexts. The difference between the two surprisals, contextual information gain (CIG), is the pointwise mutual information between context and token under the model. We measure both terms on 790 public checkpoints from seven model families (14M to 12B parameters) and 206 held-out texts, and we judge every trend against each model's own checkpoint-to-checkpoint noise. Where learning rate and data mixture are documented to be constant, the loss is still falling at 173 times the Chinchilla-optimal budget. At matched training tokens, larger models improve faster per doubling on all four model-size ladders (same data, different sizes). An additive scaling form, by contrast, predicts no dependence on size. Late in training, only the 70M and 160M Pythia models degrade. Models learn the unconditional term early, since it supplies 40 to 54% of the fall in loss in the first thousand steps of twelve Pythia runs. Afterwards, against a reference that covers the evaluated vocabulary, it supplies under 3% in thirteen of fifteen runs. Against a small reference the same term appears to drift, yet this drift is a systematic error of the estimate, proportional to the share of evaluated tokens that the reference lacks. Finally, articles that predate the training corpus hold a per-token advantage over later articles, which we locate in the unconditional term. It appears within a thousand steps at every model size, and token counts without any model reproduce it.",
+  "published": "2026-12-29",
+  "authors": [
+   "Anton Kovalev",
+   "Raphael Anaadumba",
+   "Nazim A. Belabbaci",
+   "Mohammad Arif Ul Alam"
+  ],
+  "cats": [
+   "cs.CL"
+  ],
+  "score": 20.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "data mixture",
+   "checkpoint",
+   "pythia",
+   "perplexity"
+  ]
+ },
+ {
+  "id": "2612.46442",
+  "title": "From Möbius Function Characterization of Riemann Hypothesis to Discrete-State-Space Time Series: A New Bayesian Nonparametrics Bridge on Gaussian Process Pillars",
+  "abstract": "We study a Bayesian nonparametric surrogate for the Möbius function $μ(t)\\in\\{-1,0,1\\}$ and develop a discrete-state nonparametric Gaussian-process state-space framework for discrete time series. The Riemann Hypothesis is equivalent to $M(n)=O(n^{1/2+\\varepsilon})$, where $M(n)=\\sum_{k\\le n}μ(k)$, motivating random-sequence models for $μ$. We model $μ$ using log-Gaussian-process-driven transitions and investigate whether the true function belongs to the prior support, whether posterior prediction concentrates on it, when the surrogate Mertens function satisfies the RH-type bound, and whether the model can verify RH. We show that the truth belongs to the support topologically, but posterior prediction does not concentrate on it: instead, it concentrates on a marginal pseudo-true kernel $q^*$ differing from the true transition mechanism, while the infinite-sequence Kullback--Leibler divergence from the truth is infinite for every parameter value. The surrogate Mertens function satisfies the RH-type bound only under explicit mixing and zero-mean conditions; the model cannot verify RH. We develop a model on any finite state space $S$, with transition and emission mechanisms given by softmax transformations of log-Gaussian processes. Its finite look-up table is exact, and, conditional on the latent field, the state process is a time-inhomogeneous Markov chain admitting an exact forward recursion for posterior prediction. The framework nests the continuous-state Gaussian-process state-space formulation of \\citet{Ghosh2014}, inherits its non-Markovian marginal structure, and accommodates arbitrary finite state spaces. We analyse AR(1), stationary mixing, and long-memory Gaussian latent-field regimes. Finally, we develop and apply a calibrated procedure that matches prior means to empirical transition statistics on a training prefix of the true Möbius sequence.",
+  "published": "2026-12-29",
+  "authors": [
+   "Durba Bhattacharya",
+   "Sourabh Bhattacharya"
+  ],
+  "cats": [
+   "math.ST",
+   "math.PR"
+  ],
+  "score": 20.0,
+  "topic": "complex_analysis_zeta",
+  "hit": [
+   "riemann hypothesis"
+  ]
+ },
+ {
+  "id": "2612.45860",
+  "title": "Calibrating Long-Range Attention with Semantic Needles for Long-Context Pretraining Data Selection",
+  "abstract": "Effective long-context training requires documents with meaningful long-range dependencies, not merely long documents. Existing model-based selectors broadly follow two approaches: prediction-based contrast and attention-based measurement. Prediction-based selectors can measure the contribution of distant context but are costly to apply across a corpus, while attention-based selectors are more efficient yet often aggregate over heads without identifying those responsive to useful distant evidence. We propose SNAS (Semantic-Needle-guided Attention-based data Selection), which uses prediction contrast on a small calibration corpus to identify naturally occurring context-dependent target tokens and localize their distant evidence intervals. SNAS then calibrates model-specific attention heads by their enrichment over these intervals, without synthetic probes or downstream-task labels. For corpus-wide selection, it scores each document in a single forward pass using both distant-attention allocation and retrieved-content signals from the calibrated heads. Across two scoring models and three data domains, SNAS matches or numerically exceeds the strongest baseline in overall score across all six settings. With the Llama-3.1-8B scorer, SNAS achieves 1.8x LongFilter's corpus-scoring throughput and uses 44% fewer GPU-hours; these measurements cover corpus scoring and exclude the one-time calibration cost.",
+  "published": "2026-12-29",
+  "authors": [
+   "Junhao Feng",
+   "Pengtao Ma",
+   "Suyu Zhang",
+   "Jinlin Yu",
+   "Yakun Hu",
+   "Wanru Zhang",
+   "Runlong Li",
+   "Yi Liu",
+   "Weichong Yin",
+   "Dianhai Yu"
+  ],
+  "cats": [
+   "cs.CL"
+  ],
+  "score": 18.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "pretraining data",
+   "data selection"
+  ]
+ },
+ {
+  "id": "2612.47036",
+  "title": "On JEPA Isotropy",
+  "abstract": "We study the empirical risk minimization (ERM) of linear Joint-Embedding Predictive Architecture (JEPA) and identify its key conditions for optimality. By casting the embedding bottleneck as a rank constraint, we formulate JEPA as a reduced-rank regression problem and study ERM via standard oracle inequality. We show that JEPA's oracle risk decreases as its encoder retains more features until it saturates at the bottleneck. Complementarily, JEPA's excess risk is governed by the spectrum of its predictions. JEPA thus reaches optimality at a flat prediction spectrum without requiring an isotropic embedding. We term these conditions predictive isotropy and encoder isotropy, respectively. We establish that the former, enforced by a regularizer, subsumes canonical JEPA designs based on the latter. Experiments corroborate our theory, and our regularizer lowers the test risk and generalization gap of the existing paradigm.",
+  "published": "2026-12-29",
+  "authors": [
+   "Thomas Y. L. Lin",
+   "Han Liu",
+   "Jerry Yao-Chieh Hu"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI",
+   "stat.ML"
+  ],
+  "score": 16.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "isotropy"
+  ]
+ },
+ {
+  "id": "2612.46511",
+  "title": "Intrinsic Dimension of text embeddings as a criterion for LLM model benchmarking",
+  "abstract": "The purpose of our work consists in providing a reliable new topological criterion for benchmarking LLMs' text embedding information content. We benchmark LLM text output by computing the Intrinsic Dimension (ID) of text embeddings and establish that there exists an order relation in the complexity of the output of LLMs, where we show that LLMs generating text with higher text embeddings' ID produce text that has a higher information content, the two information metrics being used are log-perplexity of a Qwen2.5-0.5B evaluator model and compression ratio of the given LLM's generated text. We show a linear relationship between the value of an LLM's text embedding PHD and the information metrics, showing that a text with higher ID contains more information. We use two ID estimation methods on text embeddings: Persistent Homology Dimension (PHD) and Maximum Likelihood Estimation (MLE) techniques. We show that PHD increases over model publication time, from 2023 to 2026, and that within the same family of models, an increasing model parameter count is associated with increasing PHD and MLE values. A reversal process of the findings of \\cite{tulchinskii2023id_robust} is demonstrated: while past models have lower ID than humans, recent models have significantly higher ID. We show that the order relation between different models' ID is invariant to embedding encoder by computing ID values on three different encoders, RoBERTa-base being the main one. Lastly, we show that ID-based orderings of models generally align with the ordering established by classical SOTA benchmarks.",
+  "published": "2026-12-29",
+  "authors": [
+   "Alexandre Caro",
+   "Spiros Georgakopoulos",
+   "Sotiris Tasoulis",
+   "Vassilis Plagianakos"
+  ],
+  "cats": [
+   "cs.CL"
+  ],
+  "score": 14.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "intrinsic dimension"
+  ]
+ },
+ {
+  "id": "2612.45928",
+  "title": "A Variational Principle for Data-Driven Modeling of Gradient Flows: Learning Free Energies from Unpaired Particle Snapshots",
+  "abstract": "We develop a variational approach for data-driven modeling of gradient flows that learns unknown free energies from observations under a prescribed dissipation structure, with applications to learning continuum models from unpaired particle snapshots of microscopic dynamics. Our approach can be viewed as a dual formulation of Onsager's variational principle, which determines the evolution rate from a given free energy and dissipation potential. The Fenchel--Young inequality provides a unified variational framework for both forward modeling and learning, leading to a loss function involving the free-energy change and the dual dissipation potential. The advantage of this formulation is to eliminate the need to reconstruct the evolution rate, enabling direct learning from snapshots. For Fokker--Planck-type dynamics, this leads to an energy--dissipation loss without velocity reconstruction and, through integration by parts, a score-free variant that further eliminates density and score estimation. We analyze the population and finite-sample properties of these loss functions, including identifiability, estimation errors, and lower bounds of the empirical losses. Numerical experiments on external potentials and McKean--Vlasov interactions illustrate their effectiveness and the trade-offs between different loss formulations. Finally, we demonstrate that the variational principle extends beyond quadratic dissipation through a reaction--diffusion system, where the proposed approach enables the recovery of the free energy and the switching rates through detailed balance.",
+  "published": "2026-12-29",
+  "authors": [
+   "Xiaofan Li",
+   "Qi Tang",
+   "Yiwei Wang"
+  ],
+  "cats": [
+   "math.NA",
+   "stat.ML"
+  ],
+  "score": 12.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "gradient flow"
+  ]
+ },
+ {
+  "id": "2612.45975",
+  "title": "Train on the Detour: Forward-Efficient Data Selection from Label-Anchored Flows",
+  "abstract": "In online data selection, estimating training utility from per-example gradients requires costly backward passes through large language models. We therefore examine representations already available from the forward pass. Examples with similar prediction losses can exhibit markedly different representation trajectories across layers. We investigate whether these trajectories can help determine which examples to train on next. We propose Label-Anchored Geodesic Discrepancy (LAGD), a forward-efficient framework for online data selection. To construct a reference, LAGD projects each layer's token states onto a low-rank Grassmannian subspace and defines a label-anchored target subspace; the geodesic from the initial state to this target yields a minimum-energy reference trajectory. For scoring, we compare the observed layer-wise trajectory against this reference, detrend the endpoint-induced shift, and decompose the discrepancy into endpoint mismatch and low-frequency interior deviation. We sum the two standardized components to obtain the selection score without computing model-parameter gradients. Our experimental results demonstrate that training on only the top $10\\%$ of data selected by LAGD can outperform full-data training while requiring substantially less selection time than gradient-based baselines. These results suggest that label-anchored trajectory discrepancies can serve as a useful signal for efficient data selection in instruction tuning.",
+  "published": "2026-12-29",
+  "authors": [
+   "Jingwen Zhang",
+   "Lixin Zhan",
+   "Ke Qi",
+   "Xiaonan Lu",
+   "Zheng Wang",
+   "Yaping Wang",
+   "Kaixuan Zhang"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 12.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "data selection"
+  ]
+ },
+ {
+  "id": "2612.46872",
+  "title": "On the Quenched Free Entropy of Gaussian Random Matrices",
+  "abstract": "We derive differential inequalities for the quenched free entropy of any real symmetric random matrix $X$ that follows the Gaussian series model or, equivalently, has centered jointly Gaussian entries. These differential inequalities yield an upper bound for the quenched free entropy, which also imply upper bounds for the means of the largest eigenvalue and spectral norm of $X$. The main component in our results are certain deterministic functions that depend on the (unfolded) covariance matrix of $X$. These functions implicitly quantify the commutativity of the matrix coefficients in the Gaussian series representation of $X$ and have a closed-form uniform upper bound in terms of the specified matrix coefficients. In particular, our results imply the classic non-commutative Khintchine inequality for the spectral norm of $X$.",
+  "published": "2026-12-29",
+  "authors": [
+   "Sohail Bahmani"
+  ],
+  "cats": [
+   "math.PR",
+   "cs.IT",
+   "math-ph"
+  ],
+  "score": 9.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "random matrix"
+  ]
+ },
+ {
+  "id": "2612.45807",
+  "title": "Physics of interacting agents: fluctuation and phase transition",
+  "abstract": "We analyze the collective behavior of $N$ interacting agents evolving under a fluctuation-extended mean-field equation with quenched symmetric Sherrington--Kirkpatrick (SK) couplings and random intrinsic fields, extending the baseline framework of arXiv: 2608.16578. In the static-coupling regime, linear stability analysis around the homogeneous state reveals an exact bifurcation driven by the Wigner semicircle edge, separating an indifferent homogeneous phase from a heterogeneous polarized (spin-glass-like) phase. Introducing slow Hebbian coupling plasticity causes the quenched disorder to decay exponentially while building a rank-1 memory matrix. Consequently, the fluctuation variance vanishes as $\\mathcal{O}(1/N)$ in the thermodynamic limit, collapsing the steady-state dynamics onto a deterministic mean-field equation exhibiting a saddle-node (fold) bifurcation at a critical adaptation strength. Finally, we derive the exact generating-functional single-agent reduction (highlighting the Onsager reaction kernel induced by symmetric couplings) and benchmark a finite-memory mean-field closure against full $N$-agent simulations.",
+  "published": "2026-12-29",
+  "authors": [
+   "Haiping Huang"
+  ],
+  "cats": [
+   "cond-mat.dis-nn",
+   "cond-mat.stat-mech",
+   "cs.AI"
+  ],
+  "score": 9.0,
+  "topic": "scaling_law",
+  "hit": [
+   "phase transition"
+  ]
+ },
+ {
+  "id": "2612.46695",
+  "title": "Sharp Bounds for High-Dimensional Online Calibration",
+  "abstract": "A forecaster is calibrated if, among the rounds in which it makes the same prediction, the average outcome agrees with this prediction. We study how many rounds are necessary to achieve calibration when the outcomes are high-dimensional vectors chosen by an adversary. Recent work (Peng, 2025; Fishelson et al., 2025; Fishelson and Mohri, 2026) overcame the curse of dimensionality for this problem: for any fixed accuracy $\\varepsilon$, the number of rounds is polynomial in the number of events when many events are predicted simultaneously, and independent of the dimension when the outcomes are in the Euclidean unit ball. However, these upper bounds grow exponentially with $1/\\varepsilon$ in both cases, while the best known lower bound for the Euclidean ball is only $e^{Ω(\\varepsilon^{-1/7})}$. We prove the first matching lower bounds. In sufficiently high dimensions, the optimal number of rounds is $d^{(1+o(1))/\\varepsilon}$ for predicting $d$ events and $Θ(e^{π/\\varepsilon})$ for the Euclidean ball. We also determine the order of the exponent for all $\\ell_p$ balls. Our upper bounds use a variant of the algorithm of Fishelson and Mohri (2026). For the Euclidean ball in high dimensions, we show that no algorithm can achieve the same accuracy in fewer rounds than our variant with optimal parameters. These lower bounds hold even if the adversary has to choose all outcomes before the first round. If the forecaster has to commit to a single random prediction in every round, instead of announcing a distribution, the optimal number of rounds for the Euclidean ball increases by a factor of $Θ(\\varepsilon^{-3})$. A key idea in the lower bound for events is to hide from the forecaster how long each event will last.",
+  "published": "2026-12-29",
+  "authors": [
+   "Jingwu Tang"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.DS",
+   "cs.GT"
+  ],
+  "score": 8.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "high-dimensional"
+  ]
+ },
+ {
+  "id": "2612.45901",
+  "title": "Fast Algebraic Uniform Design and Data-Driven Inverse-Response Double Sampling for Tetrapeptide and Pentapeptide Property Prediction",
+  "abstract": "Motivation: Peptides hold broad promise in drug discovery and materials science, yet predicting their physicochemical properties across vast sequence libraries remains a grand challenge. Viewing all peptides collectively as a physicochemical space embedded in a topological geometric space, we aim to comprehend its global structure and best utilize otherwise isolated observations. Building on Uniform Experimental Design (UD)-embedded machine learning (Yan et al., 2025; Zhu et al., 2026), we audit and refine the one-shot UD pipeline (UD-AI-Peptide), identifying three scaling bottlenecks: input-space UD under-represents rare response tails (e.g., AP > 2.3 at 0.45% of pentapeptides); GenUD scales as O(n^2 s) and can emit duplicate sequences (up to 766 at n=16,000); and the reference Transformer has implementation issues that limit tail extrapolation. Results: (i) Sub-50 ms, duplicate-free constructors (Fast-Algebraic-OA, Fast-GGLP-CF, Fast-O(1)-DD-CE) yield lower DD than GenUD at s=4, n=16,000, and construct exact Strength-3 OA(n, 5, 20, 3) designs at s = 5 in <26 ms. (ii) We prove asymptotic weighted-MSE optimality of a D1-inclusive warped-quantile double-sampling design, which matches one-shot GenUD-3000 on tetrapeptide AP with 33% fewer simulations, cuts pI-cliff RMSE by 61-73%, and on 3.2 million pentapeptides lowers tail RMSE by 30.6% (n=3,200) and 41.4% (n=4,800). (iii) Power-law learning curves show that 0.99% of tetrapeptides (n=1,590) and 0.094% of pentapeptides (n=3,021) suffice for AP MSE <= 0.0049 and 0.0040, respectively. (iv) Full-universe clustering reveals an exploration-prediction duality: one-shot UD recovers cluster shares (ARI=0.960-0.972), whereas double sampling enriches extreme clusters (1.4-2.25).",
+  "published": "2026-12-29",
+  "authors": [
+   "Haojin Zhou",
+   "Jiaqi Wang"
+  ],
+  "cats": [
+   "cs.LG",
+   "q-bio.QM",
+   "stat.AP",
+   "stat.ME"
+  ],
+  "score": 7.0,
+  "topic": "scaling_law",
+  "hit": [
+   "power-law",
+   "learning curve"
+  ]
+ },
+ {
+  "id": "2612.45783",
+  "title": "Simulation-free calibration for detecting common structure in correlation-based PCA",
+  "abstract": "Johnstone's finite-sample threshold is conservative when applied unchanged to correlation-based PCA. At nominal level 1%, the rank-correlation test rejected only 0-0.165% of independent null windows across 18 configurations. We retain the Tracy-Widom threshold's form but use $n_{\\mathrm{eff}}=w(1+3.581/K)$. A spectral moment identity motivates the $1/K$ form; the constant $3.581$ is empirical. At nominal 1%, realized levels across nine previously untested geometries ranged from 0.905% to 1.225% in the first validation run. On the reference grid at nominal $10^{-4}$, realized rank levels were $0.70$-$1.13$ times nominal. The correction avoids simulating a null threshold for every tested geometry, but its calibration has limits: Pearson correlations in an open metabolomics dataset failed the nominal level, and serial dependence required matched prewhitening in the tested autoregressive settings.",
+  "published": "2026-12-29",
+  "authors": [
+   "Albert Nasybullin",
+   "Artem Tuzov",
+   "Artem Mikhailin",
+   "Anna Gromova",
+   "Dmitrii Vizitei"
+  ],
+  "cats": [
+   "stat.ME",
+   "cs.LG"
+  ],
+  "score": 7.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "tracy-widom"
+  ]
+ },
+ {
+  "id": "2612.46119",
+  "title": "Same Checkpoints, Opposite Conclusions: How Evaluation Choices Shape Measured Evidence Use Across Post-Training",
+  "abstract": "Does post-training make language models more likely to repeat a false answer from a passage? We tested OLMo~2 7B on 4,798 PopQA items under two prompt formats and two generation limits. With plain text, the share of responses naming only the false candidate rose by 6.04 percentage points from direct preference optimization to reinforcement learning with verifiable rewards at 32 tokens. Scoring the same continuations at 128 tokens yielded a 1.40-point decline. With native chat, both changes were near zero. The budget effects differed by 7.46 points across formats (95\\% CI [6.65, 8.27]). With native chat at 128 tokens, all three post-trained checkpoints named only the false candidate on 97--98\\% of items. Even when a checkpoint had named only the correct answer without a passage, human raters estimated that it named only the false candidate 89\\% of the time. Our prompt invited passage use. On Tülu~3 8B, scoring against each checkpoint's own answer could relabel unchanged text. Among 53 inspected shifts to a match with only the checkpoint's prior answer, 46 involved identical passage responses. We recommend using native templates, allowing answers to finish, holding candidates fixed and reporting truncation rates.",
+  "published": "2026-12-29",
+  "authors": [
+   "Md Arid Hasan",
+   "Sayeed Shafayet Chowdhury",
+   "Syed Ishtiaque Ahmed"
+  ],
+  "cats": [
+   "cs.CL",
+   "cs.AI"
+  ],
+  "score": 7.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "checkpoint",
+   "olmo"
+  ]
+ },
+ {
+  "id": "2612.46267",
+  "title": "Rate, class, and a pinned token: an exact stability threshold in the attention flow",
+  "abstract": "In the particle model of a transformer with an identity value map, tokens on a sphere are pulled toward their attention-weighted average and, in three or more dimensions, every clustered state except a single cluster is unstable; sharper attention only lengthens its life. We add the smallest structure that changes this: a pinned token, which pulls and is not pulled. For two opposite labels, each held by $m$ pinned tokens and carrying $n$ free ones, the label-keeping state is stable exactly when $\\tanhβ>n/(n+m)$, with $β$ the sharpness (inverse temperature) of attention; with no pinned token the threshold is infinite. Below it, opposite labels lose the state by a subcritical pitchfork and labels at an angle by a saddle-node: no resting point is left, yet the flow lingers for a time that grows as $(β_c-β)^{-1/2}$. The threshold $β_c$ is given at every angle $θ$ between the labels: it grows as $θ^{-2}$ for close labels and rises as $(π-θ)^{2/3}$ near opposite ones. A value map that prefers another direction raises the threshold and can remove it; for labels at an angle to the map's directions there is, in the case computed, a best sharpness, beyond which a weaker value map loses the label. Under the causal mask the pull acts one way and each token is a pinned token for those after it: for opposite labels the threshold is at most that of half the free tokens, and the labels are reached from far more random starts. Without the mask a random start reaches them only well above the threshold, at a sharpness that follows an empirical power law in the dimension and the counts. A slowly moving pinned token gives a long lifetime, not a stable state. Every prediction was fixed before its check; failed ones are reported. Two results without pinned tokens: the exact lifetime of two clusters at an angle, and the spectrum of $k$ equal clusters on a regular simplex.",
+  "published": "2026-12-29",
+  "authors": [
+   "Ron Yellin Bergovoy",
+   "Yaniv David",
+   "Doron Gower"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 6.0,
+  "topic": "scaling_law",
+  "hit": [
+   "power law"
+  ]
+ },
+ {
+  "id": "2612.46765",
+  "title": "Investigating Memorization of Training Data in Large Language Models for Personalized Federated Learning",
+  "abstract": "Large language models (LLMs) are known to memorize portions of their training data, raising confidentiality and copyright concerns. While memorization in federated learning (FL) has recently gained attention, it remains unexplored in personalized federated learning (pFL), where each client learns a model tailored to its local data. Existing FL definitions and measurement techniques do not directly apply to pFL due to the presence of multiple personalized models. To fill in this gap, we propose a framework to quantify memorization in pFL, covering important components in pFL: training data and personalized models. Using this framework, we conduct extensive experiments across multiple NLP tasks, datasets, model architectures and pFL algorithms. Our results show that pFL memorization strongly depends on the origin of the inducing prompt and evaluated text: when both originate from the same client, memorization is consistently higher than when they come from different clients, regardless of the origin of the personalized model used in the evaluation. This indicates that memorization risks persist even in pFL. We further identify key factors influencing memorization, including training dynamics, inference settings, and data similarity. Together, our findings offer a comprehensive understanding of memorization risks across pFL clients.",
+  "published": "2026-12-29",
+  "authors": [
+   "Tinnakit Udsa",
+   "Natnasa Lertmahakul",
+   "Can Udomcharoenchaikit",
+   "N. Asokan",
+   "Sarana Nutanong",
+   "Norrathep Rattanavipanon"
+  ],
+  "cats": [
+   "cs.CL"
+  ],
+  "score": 6.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "training dynamics"
+  ]
+ }
+]
