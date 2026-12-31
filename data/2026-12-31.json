@@ -1,0 +1,314 @@
+[
+ {
+  "id": "2612.48776",
+  "title": "Scaling Laws for Evaluation Ambiguity in AI Control",
+  "abstract": "AI control studies how to use AI agents safely when we cannot fully trust them. Typically, a monitor scores each proposed action for signs of harm, and a supervisor selects a few of them for a trusted reviewer to audit. With a limited audit budget and potentially many harmful actions, the supervisor must carefully decide when to invoke audits. We provide tight bounds on evaluation ambiguity, the worst-case ratio of optimal interception probabilities across systems under identical evaluation settings. With one harmful action, ambiguity grows as audits become scarcer, while recording joint score sequences slows this growth. With multiple harms, we show how the benefit of recording a random sample of action labels depends on the sample size and the audit budget. Our work quantifies how reporting choices affect evaluation ambiguity, and AI control evaluators should thus retain sufficient information about the system for effective evaluation.",
+  "published": "2026-12-30",
+  "authors": [
+   "Cheng-You Ho"
+  ],
+  "cats": [
+   "cs.AI",
+   "cs.LG"
+  ],
+  "score": 30.0,
+  "topic": "scaling_law",
+  "hit": [
+   "scaling law",
+   "scaling laws"
+  ]
+ },
+ {
+  "id": "2612.47955",
+  "title": "Scores Are Not Selections: Sampling Regimes of Score-Based Data Selection",
+  "abstract": "Score-based data selection methods choose pretraining data by scoring examples and then sampling with a temperature or taking the top k. Papers describe these methods by their scores and evaluate them by the trained models. Between the two, the score spread relative to the temperature decides whether the sampler behaves like uniform sampling, a tilt or top-k, and the papers do not report which. We measure this regime for the released implementations of four methods: OPUS, DSIR, QuRating and ODM. OPUS samples almost uniformly, DSIR's importance resampling is close to top-k, and the command documented in QuRating's repository selects exact top-k, whereas the sampling in its paper is a moderate tilt. At 124M parameters, changing the regime with the scores held fixed changes the trained model: QuRating's documented command trains a model 0.16 nats worse than the paper's sampling on SlimPajama and 0.12 nats better on FineWeb-Edu. Rules that share the uniform or the top-k regime train models of equal held-out loss: DSIR resampling matches top-k, and released OPUS matches uniform sampling. Classical order-sampling formulas give the regime of every held-out configuration. A gain reported for a score-based selector should therefore be reported together with the regime of its sampler.",
+  "published": "2026-12-30",
+  "authors": [
+   "Yuxin Zhang"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.CL"
+  ],
+  "score": 14.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "pretraining data",
+   "data selection"
+  ]
+ },
+ {
+  "id": "2612.48837",
+  "title": "Between Randomness and Meaning - Random projections are better than Self-Supervised Pretraining more often than you think",
+  "abstract": "We demonstrate that randomly initialized encoders can outperform self-supervised pretrained models across five data domains, spanning vision, language, tabular data, time series, and event sequences. The extent to which self-supervised learning (SSL) improves downstream performance depends on the task, encoder architecture, and pretraining objective. Even when pretraining is beneficial, the gains are often modest. We further investigate what makes random representations competitive, examining the roles of feature dimensionality, task complexity, and architectural design. We find that random features are particularly competitive in classification tasks with few classes. However, their limitations become apparent when prediction requires capturing relationships within or between inputs, as illustrated by grammatical acceptability judgments and natural language inference. We also find that skip connections can substantially improve downstream performance at initialization. Controlled experiments further demonstrate how SSL can reduce the accessibility of task-relevant features and how skip connections can mitigate this effect. Finally, we show that neither SSL loss nor effective rank reliably identifies the best checkpoint for downstream tasks. Taken together, our findings suggest that the search for the best representation should begin at epoch zero.",
+  "published": "2026-12-30",
+  "authors": [
+   "Arina Bazukina",
+   "Shirokikh Polina",
+   "Georgy Mamarin",
+   "Egor Surkov",
+   "Andrey Savochkin",
+   "Aleksei Shestov",
+   "Egor Shvetsov"
+  ],
+  "cats": [
+   "cs.CL",
+   "cs.AI"
+  ],
+  "score": 13.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "effective rank"
+  ]
+ },
+ {
+  "id": "2612.48107",
+  "title": "Wavelet-Domain Multi-Scale Enhancement and Spectral Regularization for Semi-Supervised Ultrasound Image Segmentation",
+  "abstract": "Ultrasound image segmentation is essential for computer-aided diagnosis owing to its non-invasive, low-cost and real-time advantages. However, accurate segmentation remains challenging due to variable anatomical scales, ambiguous boundaries, speckle noise and limited pixel-level annotations. This work proposes a frequency-decoupled semi-supervised framework named WMSR (Wavelet Multi-Scale Enhancement and Spectral Regularization) to improve cross-scale feature learning and generalization under scarce labels. Built on a teacher-student weak-to-strong consistency scheme with a frozen pre-trained Vision Transformer encoder and a Dense Prediction Transformer decoder, WMSR integrates the Wavelet Low-Frequency Multi-Scale (WLMS) module to aggregate multi-receptive-field features in the low-frequency sub-band of 2D-DWT, together with 2D Spectral Wavelet Dropout (SWD) at the bottleneck to randomly mask high-frequency sub-bands and suppress speckle artifacts. Evaluated on three public ultrasound datasets (BUS-BRA, TN3K, CCAUI), WMSR outperforms eight semi-supervised baselines under both 1% and 5% labeled settings and achieves favorable zero-shot cross-organ generalization. Ablation studies verify the complementary roles of WLMS and SWD. The results show that the joint wavelet-based low-frequency enhancement and high-frequency spectral regularization improves structural completeness and boundary precision for semi-supervised ultrasound segmentation. Our code will be released at [https://github.com/xwdevai/WMSR](https://github.com/xwdevai/WMSR).",
+  "published": "2026-12-30",
+  "authors": [
+   "Xinwei Zhang",
+   "Junyu Wu",
+   "Chunyi Yue",
+   "Jax Luo",
+   "Xiangyu Meng",
+   "Guoping Xu"
+  ],
+  "cats": [
+   "cs.CV",
+   "cs.LG"
+  ],
+  "score": 12.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral"
+  ]
+ },
+ {
+  "id": "2612.47552",
+  "title": "Bayesian Optimization for Full Scaling Analysis of Foundation Models",
+  "abstract": "Large training runs of foundation models are too expensive to tune directly, so how to scale and how to set every hyperparameter has to be extrapolated from smaller runs. Scaling laws and the prescriptions derived from them only cover a part of this: the loss, and the split of compute between model size and data size. Extrapolating the complete configuration, which we refer to as full scaling analysis, has received little attention, and, to the best of our knowledge, the only existing algorithm for it does not consistently outperform random search. In this work, we introduce ScAn-BO, a Bayesian optimization (BO) algorithm for full scaling analysis that combines a joint probabilistic model of scale parameters and hyperparameters, a prior on how the loss and the optimum change with compute, and an acquisition function that selects the runs most informative about the optimum at the target scale. Further, to evaluate beyond language and vision-language models, we introduce ScAn-Bench-TFM, the first surrogate benchmark for scaling tabular foundation models. Extrapolating to $20\\times$ the compute of the largest observed run, ScAn-BO sets the state of the art across all three model families, with the best average rank at every search budget and up to $5.9\\times$ lower regret than the best baseline.",
+  "published": "2026-12-30",
+  "authors": [
+   "Nastaran Alipour",
+   "Donat Sinani",
+   "Johannes Hog",
+   "Steven Adriaensen",
+   "Jenia Jitsev",
+   "Frank Hutter",
+   "Danny Stoll"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI",
+   "stat.ML"
+  ],
+  "score": 10.0,
+  "topic": "scaling_law",
+  "hit": [
+   "scaling law",
+   "scaling laws"
+  ]
+ },
+ {
+  "id": "2612.48549",
+  "title": "When Prediction Errors Are Predictable: Temporal Residual Correction and Numerical Precision in Language Model Fine-Tuning",
+  "abstract": "During language model fine-tuning, the errors made when predicting the effect of one training step can help predict the next. However, an important question remains unresolved. Do these errors contain information about how the model is learning, or do they partly reflect how learning is measured? Distinguishing these possibilities is essential because both can improve apparent prediction accuracy. We investigate this question across 195 short fine-tuning runs involving three language models. We use past prediction errors to correct linear forecasts and independently measure the curvature of the loss landscape. By comparing training histories, removing temporal trends and evaluating unchanged forecasts at different numerical precisions, we examine the sources and limits of predictability. With fresh evaluation examples and FP32 measurements, historical correction reduced mean absolute error by 39.89%. Past errors anticipated changes in curvature, although direct curvature measurement remained more accurate. Predictability beyond training trends varied across datasets, and individual training histories showed no consistent advantage over those of other runs. We further demonstrate that numerical precision alone can reverse the ranking of forecasting methods. In an exploratory comparison using fixed evaluation examples, changing the scoring precision from BF16 to FP32 reversed the preferred method in all 45 runs. Only one reversal occurred when evaluation examples rotated. Our central contribution is to distinguish the predictability of training dynamics from the predictability introduced by their measurement. A forecast can capture genuine information about learning while its apparent superiority depends on numerical precision. These findings establish why evaluating a forecasting method requires examining both what it predicts and how its accuracy is measured.",
+  "published": "2026-12-30",
+  "authors": [
+   "Anis Radianis"
+  ],
+  "cats": [
+   "cs.CL",
+   "cs.LG"
+  ],
+  "score": 8.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "loss landscape",
+   "training dynamics"
+  ]
+ },
+ {
+  "id": "2612.47773",
+  "title": "Enhancing Trustworthiness of Fine-Tuned LLMs via Regularized Subset Selection",
+  "abstract": "Supervised fine-tuning (SFT) improves large language model (LLM) perplexity, but can also degrade trustworthiness -- leading to the generation of untruthful, biased, or unsafe content during user interactions. These issues are often traced back to specific phrases or patterns in the training data. However, correcting them usually requires expensive retraining or new data collection. In this work, we propose a two-stage, compute-efficient repair of the post-SFT models that enhances trustworthiness while preserving the downstream performance. In the first stage, we identify the training samples responsible for failures on trustworthiness metrics like truthfulness, stereotypical bias, and machine ethics -- and select a small, diverse subset of these examples using a determinantal point process (DPP)-based regularization. In the second stage, we repair the model under the framework of proximal Bregman response function (PBRF) using a gradient ascent update, which enhances trustworthiness while preserving downstream task performance (perplexity). We evaluate our method on multiple LLMs of varying sizes and demonstrate up to 21% improvement in trustworthiness metrics with minimal impact ($\\leq 1$%) on perplexity. Our method provides a computationally efficient approach to enhance post-SFT models and offers a practical alternative to hours of retraining required for model repair. Our code is available at https://github.com/kyrs/tracing-llm-trust.",
+  "published": "2026-12-30",
+  "authors": [
+   "Kumar Shubham",
+   "Nishant Sharma",
+   "Karn Tiwari",
+   "Prathosh A. P"
+  ],
+  "cats": [
+   "cs.CL",
+   "cs.AI",
+   "cs.LG"
+  ],
+  "score": 8.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "downstream performance",
+   "perplexity"
+  ]
+ },
+ {
+  "id": "2612.48013",
+  "title": "Graded Sigma-Pi Layers: Optimal Width and Sharp Quadratic Approximation",
+  "abstract": "We study real weighted-homogeneous quadratic Sigma-Pi layers and prove that requiring the factors to respect the grading does not change the minimum exact product width. At every prescribed width, the best graded approximation has squared Frobenius error at most twice the unrestricted optimum, and the constant two is sharp. The optimal graded approximation is constructed explicitly from the singular values of the blocks that pair complementary grades and the eigenvalues of the midpoint block. Applied to the quadratic residuals of a continuous transformer block over $\\mathbb{R}$, it preserves equivariance under weighted dilations and token permutations and gives an explicit output-error bound. For layers of higher order we give a pruning bound that is invariant under rescaling of the factors. Experiments on algebraic targets separate the effects of the grading, of exact scaling, and of low product width. On measured pressure drops in two-phase flow, a graded layer has larger error than both neural baselines within known fluid systems but smaller error than the parameter-matched ordinary MLP on each of five held-out systems. The comparison with the scaling-aware baseline is not conclusive.",
+  "published": "2026-12-30",
+  "authors": [
+   "Ubaida Fatima",
+   "Tanush Shaska"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 5.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "singular value",
+   "eigenvalue"
+  ]
+ },
+ {
+  "id": "2612.47871",
+  "title": "The Topology and Geometry of Error Floors in Learning: SCNNs and Other Causal Learners under Noisy Hodge Laplacian Feedback",
+  "abstract": "We study strictly causal prediction of a drifting cochain when the learner receives only noisy relative Hodge-Laplacian feedback. Detector-wise invariance characterizes local residual energies; for identical quadratic detectors the learning signal is exactly the Hodge-Laplacian gradient. The harmonic nullspace is invisible to this channel and contributes exactly the Betti number times accumulated drift variance to optimal mean-square risk. On positive modes, Gaussian random-walk drift yields a scalar Riccati recursion and a stationary floor controlled per mode by the smallest positive eigenvalue. We prove a sharp noise--tracking-lag product inequality for linear filters and an analogue for causal predictors admitting a uniform noise--lag pair. A shared local gradient update with the prescribed step size is within a factor $4/(1+\\sqrt5)$ of the optimal positive-mode stationary risk under the stated stability condition; the constant is sharp for that step size, not minimax over common step sizes. With common noise and drift laws across degrees, alternating sums of optimal risks equal the Euler characteristic times accumulated drift variance. We also give uniform estimates, trace-defined covariance densities on regular coverings, and reproducible finite-complex checks. The bounds concern the information channel, not the expressivity of arbitrary neural networks.",
+  "published": "2026-12-30",
+  "authors": [
+   "U Jin Choi"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 5.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "gue "
+  ]
+ },
+ {
+  "id": "2612.49118",
+  "title": "Asymptotic Equivalence of Resolvent Statistics with Data-Dependent Probes",
+  "abstract": "We establish a conditional equivalence theorem for two random matrix ensembles with general distributions. The result covers normalized weighted traces and bilinear forms of Gram resolvents for fixed-width column blocks. It also allows dependence across column blocks and replaces each block together with its contributions to the directions under study. We give two applications. First, we analyze the geometry of nonlinear transforms of a common Haar frame. Applying distinct odd Hermite polynomials of degree at least three entrywise yields asymptotically free Gram matrices, and the principal angles between the resulting column spaces have the same limiting distribution as those between independent uniform subspaces. We then study ridge regression on a polynomial approximation to the features of a two-layer network after one gradient step. When the operator norms of the hidden-unit factors are bounded in probability, generalized cross-validation on a mean-corrected Gaussian surrogate consistently estimates the conditional test error of the polynomial model at any fixed positive ridge penalty.",
+  "published": "2026-12-30",
+  "authors": [
+   "Ethan Young",
+   "Guido Montúfar",
+   "Rishi Sonthalia"
+  ],
+  "cats": [
+   "math.ST",
+   "math.PR"
+  ],
+  "score": 5.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "random matrix"
+  ]
+ },
+ {
+  "id": "2612.47858",
+  "title": "ADAPTIVE: Geometry-Aware Compression for Offline Distillation",
+  "abstract": "In offline distillation, we run the teacher once and reuse its predictions across training runs. Storing those predictions can take hundreds of gigabytes. Which information must we retain to preserve what the student learns? We introduce ADAPTIVE, a geometry-aware compression method for offline distillation. With a fixed output layer, we show how the student's token vectors determine the gradient error caused by compression and derive a sharp bound on the change in training-loss differences between checkpoints. ADAPTIVE uses this geometry to choose which tokens to retain and how to divide storage across positions. At 12 bytes per position on Qwen2.5-1.5B, ADAPTIVE reduces predictive divergence from full distillation by 77% relative to Renormalized Top-4, the strongest of three sparse baselines tested. On Qwen2.5-0.5B, it outperforms both Top-4 with student tail and systematic sampling at half the storage. We further show how to correct errors that point in a common direction across positions. On Pythia-1B, reserving just 2.3% of the budget for a single shared vector reduces divergence 20.7-fold relative to uncorrected ADAPTIVE. These results show how the geometry of the student's learning signal can guide the compression of teacher predictions.",
+  "published": "2026-12-30",
+  "authors": [
+   "Sanjukta Krishnagopal"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 4.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "checkpoint",
+   "pythia"
+  ]
+ },
+ {
+  "id": "2612.48579",
+  "title": "MambaMolt: Low-Rank Recurrent State Truncation with Iterative SVD Update for Memory-Efficient Hybrid Mamba Inference",
+  "abstract": "Hybrid language models reduce KV cache growth through recurrent layers, yet per-request recurrent states can dominate GPU memory in large-batch serving. State quantization reduces storage but can discard small updates through repeated rounding. We observe that recurrent state energy concentrates in a few singular directions that evolve during decoding, and that singular values alone do not fully capture their importance for future outputs. We propose MambaMolt, which exploits scalar decay and rank-one writes to update low-rank factors through incremental SVD without dense reconstruction. Readout-Weighted Truncation (RWT) incorporates future readout importance when enabled by model-level calibration, while Head-Wise Rank Calibration (HRC) allocates ranks according to head sensitivity. We combine numerical stabilization with mixed-precision factor storage and implement readout-first kernel fusion to reduce decoding overhead. With HRC at mean rank 4 for Mamba-2 hybrids and 8 for Qwen3.5, MambaMolt requires 1.3-2.0 effective bits per state element across four hybrids. On three hybrids, 64K retrieval and four-task average reasoning accuracy remain within 0.25 and 2.0 percentage points of FP32-state Dense, respectively. At mean rank 4, MambaMolt achieves up to 1.62x matched-batch decoding speedup on Nemotron Nano 9B v2 and 2.59x peak throughput on Nemotron 3 Super 120B (efficiency only), both over FP16-state Dense. Code: https://github.com/artvill040807-ux/MambaMolt_Code",
+  "published": "2026-12-30",
+  "authors": [
+   "Woojin Hyun",
+   "Yongwoo Lee",
+   "Sangjin Kim"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.CL"
+  ],
+  "score": 3.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "singular value"
+  ]
+ },
+ {
+  "id": "2612.48059",
+  "title": "The Precision Trap in Continual Low-Precision Adaptation",
+  "abstract": "Orthogonal continual learning protects prior tasks by keeping new weight updates orthogonal to a protected activation subspace. That guarantee holds before rounding, yet breaks on deployed hardware: on production bf16 and FP8 grids, typical continual updates are tens to hundreds of times smaller than one unit in the last place (ULP). Folding sub-ULP updates onto the base weight grid forces a two-sided precision trap: we prove this tradeoff for coarse rounding rules and confirm it across 858 linear layers from four open-weight language models and on AdamW LoRA updates. Nearest rounding zeroes updates with magnitude below half a grid step at a rate set by a parameter-free curve, whereas unbiased stochastic rounding (SR) preserves the expected update only by jumping to adjacent grid points and injecting variance into the protected subspace. Block-correlated rounding across independent full-rank blocks still leaks error into the protected subspace whenever the block width is at most the subspace rank. Evaluating with fp32 activations removes bf16 activation noise: over 100 synthetic steps, FP8 master exports inflate output Kullback-Leibler (KL) divergence to 9.7-12.4x the unfolded fp32 baseline under SR and up to 15.7x under error feedback or dithering. To escape base-grid folding, we freeze quantized base weights, keep updates in an unfolded fp32 bank of fixed rank, and consolidate tasks via low-rank QR singular value decomposition (QR-SVD). At rank 16, this bank holds protected-subspace leakage near $10^{-15}$, adds ~1.2% serving memory over adapted bf16 linear weights, and preserves continual plasticity (https://github.com/i-svoboda/precision-trap).",
+  "published": "2026-12-30",
+  "authors": [
+   "Igor Svoboda"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.CL"
+  ],
+  "score": 3.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "singular value"
+  ]
+ },
+ {
+  "id": "2612.48629",
+  "title": "Emergent phase from competing order-by-disorder mechanisms",
+  "abstract": "Order-by-disorder denotes mechanisms by which thermal, quantum, or structural fluctuations stabilize a specific ordered state in a system that otherwise has many degenerate states. We report that the competition between two order-by-disorder mechanisms can induce a distinct ordered phase that differs from the phases selected by each mechanism individually. We demonstrate this phenomenon in the frustrated square-lattice $J_1$-$J_2$ XY model. Thermal order-by-disorder selects collinear states, whereas vacancies energetically favor anticollinear states. The competition between these mechanisms produces an intermediate phase between the collinear nematic and anticollinear spin-vorticity density wave phases. This vestigial phase features an oblique vector-chiral order that breaks a $\\mathbb{Z}_2 \\times \\mathbb{Z}_2$ symmetry and changes continuously with temperature. We study this phase via Monte Carlo simulations, supported by a renormalized mean-field theory, and we consider its stability against random field effects. We then discuss general conditions under which this phase can exist as well as applications to other classical and quantum many-particle systems.",
+  "published": "2026-12-30",
+  "authors": [
+   "Vishnu Pulloor Kuttanikkad",
+   "Pranay Patil",
+   "Rajesh Narayanan",
+   "Thomas Vojta",
+   "José A. Hoyos"
+  ],
+  "cats": [
+   "cond-mat.str-el",
+   "cond-mat.dis-nn",
+   "cond-mat.stat-mech"
+  ],
+  "score": 3.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "mean-field theory"
+  ]
+ },
+ {
+  "id": "2612.47585",
+  "title": "Recovering Pruned MoEs by Adapting Expert Outputs",
+  "abstract": "Pruning experts reduces the memory footprint of mixture-of-experts language models but can sharply reduce arithmetic accuracy. We study where to allocate a fixed recovery budget. Training one vector per retained expert matches the router's parameter count. We use next-token knowledge distillation (KD) to learn channel scales or rank-one corrections and merge them into the expert weights before inference. With learning rates tuned separately, both expert output updates outperform router-only distillation (Router KD) in every paired run on GSM8K and SVAMP across three heavily pruned models. On OLMoE, Rank-one KD gains 20.9 percentage points over Router KD on held-out GSM8K questions. For arithmetic recovery, we recommend Channel KD on Qwen3 for its simplicity and parameter-matched low-rank adaptation (Matched LoRA) on OLMoE for higher accuracy. Transfer beyond arithmetic depends on the model, task and learning rate.",
+  "published": "2026-12-30",
+  "authors": [
+   "Fufang Wen",
+   "Xiaoyu Dong",
+   "Yujie Chen",
+   "Zheng Fang",
+   "Guanlin Li",
+   "Chenbo Zeng",
+   "Haotong Qin"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.CL"
+  ],
+  "score": 3.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "olmo"
+  ]
+ }
+]
