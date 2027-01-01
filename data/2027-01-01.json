@@ -1,0 +1,301 @@
+[
+ {
+  "id": "2612.50218",
+  "title": "$μ$AP: Feature Learning with Standard Attention in the Infinite-Width Limit",
+  "abstract": "The maximal update parametrization ($μ$P) enables hyperparameter transfer from smaller to wider neural networks (Yang & Hu, 2021; Yang et al., 2021). It scales initial weights and learning rates with width to control signal propagation both at initialization and during training. In Transformers, however, the original $μ$P formulation uses the attention multiplier $1/n$---i.e., $q^{\\mathsf{T}}k/n$, where $n$ is the head dimension---rather than the standard multiplier $1/\\sqrt{n}$ (Vaswani et al., 2017) to keep attention logits bounded. For single-layer attention trained by SGD, we show that the criteria used to derive $μ$P uniquely select $1/n$, whereas under the same stability criterion, $1/\\sqrt{n}$ scaling forces changes in the input representation to vanish as $n$ grows. To extend $μ$P beyond $1/n$ scaling, we propose the generalized Maximal Feature Learning Principle (generalized $μ$-Principle), which relaxes the requirements on query and key scales and on the contributions of weight updates to attention logits. The resulting $μ$-attention parametrization ($μ$AP) covers all multipliers $n^{-γ}$ with $0\\leγ\\le1$ and recovers $μ$P at $γ=1$. At $γ=1/2$, $μ$AP enables maximal feature learning as in $μ$P by reducing the scale of queries and keys. The generalized $μ$-Principle also recovers $μ$P for deep MLPs and gives sufficient scaling conditions for deep Transformers. We conduct extensive synthetic experiments to support these theoretical findings.",
+  "published": "2026-12-31",
+  "authors": [
+   "Tansheng Zhu",
+   "Jian Li"
+  ],
+  "cats": [
+   "cs.LG",
+   "cond-mat.dis-nn",
+   "cs.AI",
+   "cs.NE",
+   "stat.ML"
+  ],
+  "score": 24.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "feature learning"
+  ]
+ },
+ {
+  "id": "2612.49947",
+  "title": "Understanding Generalization and Memorization in Diffusion Models through Feature Learning",
+  "abstract": "Understanding the interplay between generalization and memorization is a central problem in diffusion models. Recent studies have investigated the transition from generalization to memorization during training, but existing analyses have largely focused on fixed-feature or effectively linearized settings. How diffusion models learn features that shape generalization and memorization remains poorly understood. In this work, we address this gap by analyzing the training dynamics of a softmax network trained by denoising score matching on samples from a nonzero-mean Gaussian distribution. We show that training undergoes a generalization-to-memorization transition characterized by two qualitatively distinct stages of feature learning. In the first stage, gradient descent induces ``feature condensation'': all trainable feature vectors concentrate around a single direction aligned with the Gaussian mean, enabling the network to recover the population score function and achieve good generalization. As training progresses, gradient descent drives ``feature specialization'': features separate to fit individual training samples, collectively approximating the empirical score. This yields vanishing training loss but non-vanishing excess test loss, marking the transition to memorization. Our results provide theoretical insight into how learned features govern the transition between generalization and memorization in diffusion models.",
+  "published": "2026-12-31",
+  "authors": [
+   "Lyumin Wu",
+   "Yuan Cao"
+  ],
+  "cats": [
+   "cs.LG",
+   "stat.ML"
+  ],
+  "score": 22.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "feature learning",
+   "training dynamics"
+  ]
+ },
+ {
+  "id": "2612.50487",
+  "title": "Exact Anomalous Mobility Edges and Spectral Gap Reversal in Dephased Mosaic Quasicrystals",
+  "abstract": "Dephasing can suppress coherent localization, yet its role in shaping localization transitions in relaxation spectra remains poorly understood. Here, we uncover exact anomalous mobility edges and transport-controlled spectral gap reversal in dephased mosaic quasicrystals. In the strong-dephasing regime, the correlated structure of the effective relaxation generator enables an exact determination of the spectral Lyapunov exponent and reveals distinct critical scaling laws for singular and regularized hopping modulations. The singular modulation supports critical and exponentially localized relaxation modes while suppressing normal diffusion through a divergent mean bond resistance. Removing the hopping zeros restores diffusion with an analytically determined diffusivity. Remarkably, the competition between the diffusivity and the uniform transition rate determines which side of a distinguished relaxation eigenvalue is gapped. This spectral gap reversal can occur without shifting the Lyapunov threshold or inducing a transport transition. Our findings reveal a distinct mechanism for spectral reconstruction and clarify the interplay between spectral localization and macroscopic transport in dissipative quasicrystals.",
+  "published": "2026-12-31",
+  "authors": [
+   "Xiang-Ping Jiang",
+   "Kaiyuan Cao",
+   "Lijiong Shen",
+   "Hongsheng Hou",
+   "Lei Pan"
+  ],
+  "cats": [
+   "cond-mat.dis-nn"
+  ],
+  "score": 20.0,
+  "topic": "scaling_law",
+  "hit": [
+   "scaling law",
+   "scaling laws"
+  ]
+ },
+ {
+  "id": "2612.50236",
+  "title": "How Much Is Left to Learn? Predicting Model Accuracy Beyond the Learning Curve",
+  "abstract": "How much would a forecasting model gain from a longer history or more observations per period? We estimate this learning surface from a small labelled pilot. For the population squared bias of ridge regression, we prove a sharp stability exponent for extrapolation. Two such curves can agree to within 0.3% of signal energy throughout the observed range yet differ by 29% at a sixteenfold reduction in penalty. Products of pilot outcomes provide a second source of information. For learners linear in the labels, three types of conditional second moments determine squared prediction risk. We give a rate-optimal estimator of the reduction in ridge bias squared for a known spectrum and independent Gaussian period summaries. To evaluate nonlinear learners, we use these moments to generate equal-difficulty twins and train the learner itself at each target size. In two retrospective evaluations on 27 panels, the twins predict the rolling-test R^2 of ridge regression, boosted trees and a neural network with about half the error of seven curve-based baselines. They select the best learner in 75% of cases, compared with 67% for the strongest baseline. The advantage extends to a transformer on raw histories and to four other pilot sizes.",
+  "published": "2026-12-31",
+  "authors": [
+   "Zhiyan Wang",
+   "Xinyi Xu"
+  ],
+  "cats": [
+   "cs.LG",
+   "stat.ML"
+  ],
+  "score": 12.0,
+  "topic": "scaling_law",
+  "hit": [
+   "learning curve"
+  ]
+ },
+ {
+  "id": "2612.50115",
+  "title": "Rather Than Enforcing Gaussianity, Optimize Noise with Muon",
+  "abstract": "We show that pretrained generators do not need Gaussian noise, and that what does break them leads noise optimization to Muon. Optimizing the initial latent of a diffusion or flow model can raise a reward while degrading the sample, and existing methods counter this by enforcing Gaussianity. Yet across four generators, two-valued noise can work as well as Gaussian noise, while merely rearranging the same token vectors into a coherent pattern can ruin a sample. No known statistic reliably certifies that a latent is free of such patterns. Optimization, however, starts from Gaussian noise, so they can only enter through the updates. There, even an incomplete statistic is useful, because patterns are hard to remove once accumulated but can be weakened one update at a time. We therefore filter each update, not the latent. The simplest such filter, equalizing the update's singular values, turns out to be exactly Muon's orthogonalization, from an entirely different context yet effective here for a new reason. In our experiments across generators and rewards, this drop-in optimizer, named NoiseMuon, improves on prior methods without a Gaussianity penalty or projection.",
+  "published": "2026-12-31",
+  "authors": [
+   "Jisung Hwang",
+   "Heeyeon Hwang",
+   "Minhyuk Sung"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 11.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "muon"
+  ]
+ },
+ {
+  "id": "2612.50269",
+  "title": "Structure-Guided Generative Diffusion: A Dyson Brownian Motion Approach",
+  "abstract": "Generative diffusion models typically learn the underlying structure of a target distribution from data, even when substantial prior knowledge about that structure is available. Encoding this knowledge directly in the dynamics can constrain the states a sampler visits, even when the learned score is inaccurate. We investigate this principle for covariance spectrum generation, where ordering, positivity, spectral bounds, and eigenvalue interactions provide natural structural information. We introduce Truncated Dyson Brownian Motion (T-DBM), a structure-guided generative diffusion framework that builds Coulomb repulsion and logarithmic barriers directly into the stochastic dynamics. By separating analytically specified structural forces from a learned residual score, our approach preserves spectral feasibility while allowing data-driven adaptation to the target distribution. We establish global strong well-posedness, boundary non-attainment, and exponential convergence to an explicit Gibbs equilibrium. Each exact implicit reverse step preserves feasibility, and we establish one-step robustness bounds for errors in the learned score. Experiments on synthetic kernels, image patches and protein spectra illustrate the trade-offs between numerical stability, distributional accuracy and computational cost. Relative accuracy varies with the dataset and training-set size.",
+  "published": "2026-12-31",
+  "authors": [
+   "Ali Mohades",
+   "Hossein Mohades",
+   "Radmehr Karimian"
+  ],
+  "cats": [
+   "cs.LG",
+   "math.PR"
+  ],
+  "score": 9.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral",
+   "covariance spectrum",
+   "eigenvalue"
+  ]
+ },
+ {
+  "id": "2612.50196",
+  "title": "Does Each Fine-Tuning Run Need Its Own Data Selection Strategy?",
+  "abstract": "Under a fixed fine-tuning budget, the choice of training examples affects both what a language model learns and what it forgets. Some selectors use the model's predictions to choose a rule for ranking examples. A selector can outperform a uniform draw over rules simply by favoring one that works well across runs. That comparison leaves open how much the selector gains by matching rules to individual runs. We measure this gain by exchanging final choices among seven rules, preserving their frequencies while each model ranks its own examples. On science questions held out from selection, most of the pooled gain survives the exchange, though the estimated share differs between medicine and law.",
+  "published": "2026-12-31",
+  "authors": [
+   "Xiyang Zhang",
+   "Hongzhi Wang"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "score": 9.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "data selection"
+  ]
+ },
+ {
+  "id": "2612.50891",
+  "title": "Hamiltonian-Informed Neural Network Reconstruction of Spectral Functions in the Impurity Hubbard Model",
+  "abstract": "Calculating single-particle spectral functions in strongly correlated systems is costly because the Hilbert space grows exponentially. We train a convolutional neural network (CNN) on exact-diagonalization (ED) data to predict the momentum-resolved spectrum of a one-dimensional Hubbard model with a local potential impurity. Given the particle-addition and particle-removal Hamiltonians and the half-filled ground-state energy and wave function, the CNN reproduces the broad Hubbard bands and the evolution of a sharp in-gap zeron tied to a Green's-function zero. Once trained, it scans impurity strength rapidly and accurately without repeated diagonalization of the addition/removal sectors. Grad-CAM attribution, however, assigns mixed sector contributions to each Hubbard band, which we trace to rotations that mix the input channels typical of neural networks. These results establish a proof-of-concept for Hamiltonian-informed surrogates while exposing a key vulnerability of neural networks: that speed and accuracy do not imply physics learning.",
+  "published": "2026-12-31",
+  "authors": [
+   "Sayan Mitra",
+   "Shouvik Sur",
+   "Chandan Setty"
+  ],
+  "cats": [
+   "cond-mat.str-el",
+   "cond-mat.dis-nn",
+   "physics.comp-ph"
+  ],
+  "score": 8.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral"
+  ]
+ },
+ {
+  "id": "2612.49824",
+  "title": "Replication and adaptive sampling in tests for representation loss",
+  "abstract": "How should a testing budget be divided between fresh inputs and repeated measurements when validating a compressed representation under population shift? We study tests of whether replacing a raw simulator response by a compressed summary widens the interval of population means compatible with the observed law. Two responses per input identify this loss, yet deeper replication can save a polynomial factor in calls. For counts chosen in advance, we derive the minimax budget uniformly over replication limits and two stability bounds. The budget falls inversely with the limit until variation across inputs, search over probe directions or fitting a projection becomes decisive. An averaged stochastic gradient method attains the bound without restricting feature dimension. In a fixed effects model the test reduces to detecting a within-stratum covariance. For this model we prove a polynomial gain from selecting inputs to revisit. Over the full class, the budgets differ by at most a square root of a logarithm. Two further families exhibit sharp logarithmic savings.",
+  "published": "2026-12-31",
+  "authors": [
+   "Zhiru Zheng",
+   "Yangdi Wang"
+  ],
+  "cats": [
+   "math.ST"
+  ],
+  "score": 8.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "replica"
+  ]
+ },
+ {
+  "id": "2612.50537",
+  "title": "Signal Distortion, ST-Segment Bias, and Waveform Adaptation in Simultaneous Wearable Smartwatch and 12-Lead Electrocardiograms",
+  "abstract": "Consumer wearable smartwatches record single-lead (Lead I) ECGs, whereas reference algorithms rely on diagnostic 12-lead recorders. To quantify the resulting signal gap, this study analyzes 647 thirty-second Garmin Venu 3 Lead I tracings (128 Hz) recorded simultaneously with Mason-Likar 12-lead ECGs (500 Hz) from 32 healthy adults at rest before and after exercise, yielding 601 aligned pairs without clinician-adjudicated diagnoses. Cross-spectral analysis characterizes the effective passband; beat morphology, ST-segment bias, and 30 s HRV are evaluated with Pan-Tompkins and Hilbert-envelope detectors; and 8-fold subject-grouped cross-validation compares robust Wiener filters with a 6,481-parameter 1D residual CNN (ResCNN). Median clinical Lead I energy above 64 Hz is 0.0007% (mean 0.001%), ruling out 128 Hz sampling as the primary limit. Instead, the wearable shows linear midband gain (5-22 Hz, median +0.96 dB, coherence 0.887), a steep low-pass cutoff near 24-25 Hz (-20.6 dB at 30 Hz), and sub-2 Hz drift ($γ^2 \\le 0.10$). Negative ST bias appears in 98.7% of windows (median -40.1 $μ$V), and filtering clinical Lead I to 1.5-25 Hz cuts this bias by 74% (-10.1 $μ$V). Both detectors confirm an HRV threshold, with RMSSD MAE of 0.70-0.71 ms at $F_1 = 1.0$ versus 66.0-81.3 ms at $F_1 < 1.0$. All three unmodified wearable AF labels arise in one 19-year-old with high cyclical RR variability. On held-out subjects, the three-initialization ResCNN ensemble attains median $r = 0.944$, SNR +9.13 dB, LSD 2.68 dB, ST bias -1.1 $μ$V, and beat correlation 0.986. Overall, wearable Lead I distortion stems primarily from a 1.2-25 Hz passband and drift, and passband matching, RR artifact filtering, and lightweight adaptation markedly improve clinical agreement.",
+  "published": "2026-12-31",
+  "authors": [
+   "Sagnik De",
+   "Anil Kumar Gupta"
+  ],
+  "cats": [
+   "eess.SP",
+   "cs.LG"
+  ],
+  "score": 6.0,
+  "topic": "spectral_representation",
+  "hit": [
+   "spectral analysis",
+   "spectral"
+  ]
+ },
+ {
+  "id": "2612.50158",
+  "title": "A divide-and-conquer method for learning convolution kernels in operators",
+  "abstract": "Learning convolution kernels in operators arises in a wide range of applications, where two major challenges are the ill-posedness of the inverse problem and the computational cost of large-scale datasets. A data-adaptive reproducing kernel Hilbert space (DA-RKHS) regularization method was proposed recently to address the ill-posedness without manual kernel selection, but remains computationally demanding for large-scale datasets. This work addresses this challenge by adapting the divide-and-conquer method with the DA-RKHS regularization, in which the full dataset is partitioned into subsets and the global estimator is obtained by averaging the local Tikhonov estimators computed on each subset. We prove minimax convergence rates in sample size under polynomial and exponential spectral decay and source conditions, with theoretically prescribed regularization and sufficiently slow growth in the number of partitions. For implementation, we develop a divide-and-conquer generalized cross-validation (dGCV) method for selecting the regularization parameter. Numerical experiments on discretized models attain the reference convergence rates suggested by the theory, and illustrate how partitioning affects accuracy.",
+  "published": "2026-12-31",
+  "authors": [
+   "Haibo Li",
+   "Fei Lu",
+   "Sichong Zhang"
+  ],
+  "cats": [
+   "math.ST",
+   "math.NA"
+  ],
+  "score": 6.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "source condition"
+  ]
+ },
+ {
+  "id": "2612.50922",
+  "title": "CAWSA: Learning Robust Token-Probability Aggregation for Long-Form LLM Uncertainty",
+  "abstract": "Robust uncertainty quantification (UQ) for long-form LLM generations remains challenging, as uncertainty signals are spread across many tokens. Unsupervised methods aggregating token probabilities are effective for short-form generations, but degrade on longer outputs, where no fixed aggregation rule works well across tasks and models. Supervised hidden-state probes perform well in-distribution (ID), but degrade quickly when tested out-of-distribution (OOD). To address this, we propose Constrained Activation-Weighted Surprisal Aggregation (CAWSA), an intermediate approach that retains token probabilities as the underlying uncertainty signal, but learns from hidden states how to aggregate them into a robust uncertainty score. We introduce ProbeDriftLong as a comprehensive evaluation framework to test the performance and robustness of CAWSA, including under challenging OOD settings that measure generalisation across question answering, summarisation and factual writing tasks. We find that CAWSA, which learns only the aggregation weights from labels, outperforms all training-free probability-based baselines across three models, both ID and on mean OOD. Moreover, CAWSA can easily be used as the token-probability component of existing hybrid methods, which combine probability-based scores with supervised probes. Combined with a hidden-state probe, it achieves the highest mean OOD performance among the methods we evaluate, improving on the strongest probe baseline by 8% (PRR 0.308 to 0.333).",
+  "published": "2026-12-31",
+  "authors": [
+   "Gaia Shen",
+   "Lihu Chen",
+   "Joe Stacey"
+  ],
+  "cats": [
+   "cs.CL"
+  ],
+  "score": 5.0,
+  "topic": "random_matrix_statistics",
+  "hit": [
+   "free probability"
+  ]
+ },
+ {
+  "id": "2612.49844",
+  "title": "Emergent Abstract Word Order Preferences in Language Models and Humans",
+  "abstract": "The rise in usage of large language models has brought with it many questions regarding how human-like their abilities are. One question is to what extent they're actually learning anything aside from surface-level probabilities of their training data. In the present study we examine their abilities to learn abstract ordering preferences of binomials in English (e.g., cats and dogs vs. dogs and cats). In Experiment 1, we extract the ordering preferences of 20 language models across five families on 444 binomials that are unattested in Dolma, the Pile, and BabyLM, and demonstrate that most of the models' ordering preferences for novel binomials are driven by abstract preferences, though the preferences rest almost entirely on two of the ten constraints. In Experiment 2, we compare these preferences to human judgments for the same items and demonstrate that while language models show systematic preferences, they are quite different from humans at the level of individual constraints. Finally, in Experiment 3, we track these preferences across training for seven models that publish intermediate checkpoints.",
+  "published": "2026-12-31",
+  "authors": [
+   "Zachary Nicholas Houghton",
+   "Kenji Sagae",
+   "Emily Morgan"
+  ],
+  "cats": [
+   "cs.CL"
+  ],
+  "score": 5.0,
+  "topic": "data_and_evaluation",
+  "hit": [
+   "checkpoint",
+   "intermediate checkpoints"
+  ]
+ },
+ {
+  "id": "2612.49787",
+  "title": "When More Entities Are Not More Data: Shared-Surprise Regression for Noisy Cross-Sections",
+  "abstract": "How much does a wider cross-section tell us about the next one? Stocks, sensors and shops can share a shock that changes which features predict their outcomes. In a balanced linear Gaussian model, the minimax squared error for estimating the response map is inversely proportional to the effective step count $TN/(N+N^{*})$, where $T$ counts steps, $N$ counts entities per step and $N^{*}$ is a noise variance ratio. Additional entities thus have diminishing value. In an exploratory stock experiment, a proxy for this ratio fits learning curves for rank correlation better than the observation count. We propose shared-surprise regression (SSR). A split-sample objective teaches an encoder which features carry a response. Gaussian process regression predicts how that response varies across steps. Across eleven countries reserved for evaluation, SSR reached a mean daily rank correlation of .0902 against .0851 for the strongest of six tested rivals. The models used historical data from these countries. On ten public panels, SSR improved mean rank correlation by .0216 over a constant response. In a retrospective comparison, averaging the ranks from SSR and a tree model with step features outperformed the tree alone on all ten panels (.6667 vs. .6629 on average).",
+  "published": "2026-12-31",
+  "authors": [
+   "Zhiyan Wang",
+   "Xinyi Xu"
+  ],
+  "cats": [
+   "cs.LG",
+   "stat.ML"
+  ],
+  "score": 4.0,
+  "topic": "scaling_law",
+  "hit": [
+   "learning curve"
+  ]
+ },
+ {
+  "id": "2612.49742",
+  "title": "Target-Specific Semi-Supervised Learning under Complementary Label Coverage",
+  "abstract": "Multi-site predictive models often face complementary label coverage, where each site's labeling propensity vanishes on positive-measure regions while their union covers deployment support. Such structural zeros disable single-site importance weighting and block local baseline extrapolation. In a general multi-site partially linear model, we establish point identification, sharp partial-identification intervals, a fiber $\\mathrm{TV}=0$ minimax lower bound, and the full-rank efficient influence function. In a two-site continuous Missing-At-Random experiment with uneven overlap $(κ_j)_{j=1}^d$, radii $(A,B)$, and a scalar predictor, the minimax excess risk scales as $1/n + \\min\\{A^2B^2, B^2/(nκ_{\\min}) + A^2/T + S_κ/(nT)\\}$. This rate separates $κ_{\\min}$ from the cumulative inverse overlap $S_κ$, which couples labeled and unlabeled samples. We further uncover a sharp adaptation dichotomy: unknown $(κ_j)_{j=1}^d$ and $H_0$ cost zero logarithmic penalty, whereas unknown $(A,B)$ incur a tight worst-case $Θ(\\log n)$ constrained-risk penalty with no extra $\\log d$ factor, attained by a shared-$\\hat{b}$ sign-gated median-of-means estimator. Simulations verify these transitions; same-baseline ablations on nonlinear, ACS, and PovertyMap data map empirical boundaries.",
+  "published": "2026-12-31",
+  "authors": [
+   "Hengyao Xu",
+   "Tao Tan"
+  ],
+  "cats": [
+   "stat.ME",
+   "cs.LG",
+   "math.ST"
+  ],
+  "score": 4.0,
+  "topic": "training_dynamics_theory",
+  "hit": [
+   "excess risk"
+  ]
+ }
+]
